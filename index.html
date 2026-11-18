@@ -81,36 +81,29 @@ details[open] summary::after{content:"\2212"}
 details[open] summary{margin-bottom:8px}
 
 /* hero */
-.hero{position:relative;background:#A8200F url(img/hero/red-paper.webp) center/cover;color:#fff;overflow:hidden;isolation:isolate}
-.hero-scene{position:relative;z-index:-1;aspect-ratio:1260/1785;width:min(100%,620px);margin:0 auto;pointer-events:none;-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}
-.hero-scene img{position:absolute;height:auto}
-.hero-in{padding-top:40px;padding-bottom:28px}
+/* responsive hero (changemakers-responsive-assets): copy left + laptop art right, stacked with mobile art below 768px */
+.hero{position:relative;background:#ba2717 url(img/hero/red-paper.webp) center 38%/cover;color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(16px,3vw,48px);padding-top:clamp(88px,9vw,120px);padding-bottom:clamp(32px,5vw,72px)}
+.hero-art,.hero-art img{display:block;width:100%;height:auto}
+.hero-art img{aspect-ratio:1120/1200}
+@media (max-width:767px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:84px;padding-bottom:32px}
+  .hero-art{max-width:32rem;justify-self:center}
+  .hero-art img{aspect-ratio:720/750}
+}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:999px;margin-bottom:20px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--yel)}
-.hero h1{position:relative;display:inline-block;margin:0 0 22px;line-height:0;container-type:inline-size;width:clamp(260px,40vw,540px)}
+.hero h1{position:relative;display:inline-block;margin:0 0 22px;line-height:0;container-type:inline-size;width:min(100%,clamp(260px,40vw,540px))}
 .hero h1 img{width:100%;height:auto;filter:drop-shadow(0 2px 14px rgba(90,10,4,.45))}
 /* dates sit inside the O ring of the lockup (ring centre at 16.27% / 28.36% of the SVG) */
 .o-dates{position:absolute;left:16.27%;top:28.36%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;font-size:3.6cqw;font-weight:300;line-height:1.1;color:#fff;white-space:nowrap;letter-spacing:.01em}
 .o-dates sup{font-size:.6em;vertical-align:.5em;line-height:0}
 .hero-sub{font-size:16px;max-width:44ch;opacity:.92;margin-bottom:26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.facts-wrap{padding-bottom:28px}
-.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:560px;color:var(--ink)}
+.facts{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:560px;color:var(--ink)}
 .facts li{padding:18px 18px;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);box-shadow:0 14px 32px rgba(0,0,0,.16)}
 .facts b{font-size:32px;font-weight:600;color:var(--navy);line-height:1}
 .facts span{font-size:13px;color:var(--muted);margin-top:4px}
-@media (min-width:900px){
-  .hero{min-height:min(94vh,900px);display:flex;flex-direction:column;justify-content:flex-end}
-  /* art in the right half, text in the left half: no overlap */
-  .hero-scene{position:absolute;right:0;bottom:0;margin:0;width:min(50vw,calc(min(94vh,900px) * 1260 / 1785));-webkit-mask:linear-gradient(90deg,#0000,#000 8%);mask:linear-gradient(90deg,#0000,#000 8%)}
-  .hero-in,.facts-wrap{padding-right:calc(50% + 24px)}
-  .hero-in{padding-top:110px;padding-bottom:40px}
-  .facts-wrap{padding-bottom:48px}
-}
-@media (max-width:899px){
-  .hero-scene{margin-top:56px}
-  .hero-in{padding-top:8px}
-}
 
 /* quote */
 .quote{background:var(--navy);color:#fff;padding:64px 0}
@@ -420,20 +413,23 @@ details[open] summary{margin-bottom:8px}
   </div>
 </div>
 <main id="main"><section class="hero" id="top">
-  <div class="hero-scene" role="img" aria-label="Paper-cut cover art: a collage head of science and city motifs above woodland and the TCG CREST building, with three visitors on the steps."><img src="img/hero/02-cloud-upper-left.webp" alt="" data-d="12" style="left:0.00%;top:11.76%;width:37.14%"><img src="img/hero/03-cloud-left.webp" alt="" data-d="9" style="left:0.00%;top:23.25%;width:20.71%"><img src="img/hero/04-cloud-right.webp" alt="" data-d="13" style="left:56.75%;top:32.27%;width:43.25%"><img src="img/hero/05-paper-profile.webp" alt="" data-d="6" style="left:31.59%;top:7.62%;width:51.51%"><img src="img/hero/06-distant-hill.webp" alt="" data-d="5" style="left:79.92%;top:53.84%;width:20.08%"><img src="img/hero/07-woodland.webp" alt="" data-d="4" style="left:0.00%;top:22.80%;width:100.00%"><img src="img/hero/08-foreground-hills.webp" alt="" data-d="1" style="left:0.00%;top:47.28%;width:100.00%"><img src="img/hero/09-red-tree.webp" alt="" data-d="3" style="left:12.78%;top:48.96%;width:19.13%"><img src="img/hero/10-campus-and-steps.webp" alt="" data-d="2" style="left:15.48%;top:41.68%;width:56.75%"><img src="img/hero/11-cast-shadows.webp" alt="" data-d="4" style="left:39.84%;top:72.49%;width:21.98%"><img src="img/hero/12-visitor-left.webp" alt="" data-d="4" style="left:45.24%;top:65.43%;width:3.49%"><img src="img/hero/13-visitor-centre.webp" alt="" data-d="4" style="left:49.68%;top:66.27%;width:3.57%"><img src="img/hero/14-visitor-right.webp" alt="" style="left:53.97%;top:65.71%;width:3.41%"></div>
-  <div class="wrap hero-in">
+  <div class="wrap hero-grid">
+  <div class="hero-copy">
     <h1><img src="img/hero-title.svg" alt="STT 2026 Changemakers Programme" width="160" height="115"><span class="o-dates"><span>23<sup>rd</sup>–27<sup>th</sup></span><span>Nov</span></span></h1>
     <p class="hero-sub">Partnered by the School of Health, Environment and Sustainability Studies (SHESS), TCG CREST</p>
     <div class="cta">
       <a class="btn btn-y" href="#schedule">See the schedule <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-o" href="#speakers">Meet the speakers</a>
     </div>
-  </div>
-  <div class="wrap facts-wrap">
     <ul class="facts">
       <li><b>5</b><span>days</span></li><li><b>9</b><span>speakers</span></li>
       <li><b>16</b><span>participants</span></li><li><b>7</b><span>places to visit</span></li>
     </ul>
+  </div>
+  <picture class="hero-art">
+    <source media="(max-width: 767px)" srcset="img/hero/hero-mobile.webp" width="720" height="750">
+    <img src="img/hero/hero-laptop.webp" width="1120" height="1200" fetchpriority="high" alt="Paper-cut portrait above a wooded landscape, the TCG CREST campus and three visitors.">
+  </picture>
   </div>
 </section><section class="quote"><div class="wrap"><blockquote><p>The future is not some place we are going, but one we are creating. The paths are not to be found, but made. And the activity of making them changes both the maker and the destination.</p><footer>John Sachar</footer></blockquote></div></section><section class="sec" id="about"><div class="wrap">
   <div class="about-grid">
@@ -764,16 +760,6 @@ details[open] summary{margin-bottom:8px}
     btns.forEach(function(b){ b.addEventListener('click', function(){ stepTo(+b.dataset.dir); }); });
     row.addEventListener('scroll', sync, {passive:true}); window.addEventListener('resize', sync); sync();
   })();
-  // hero parallax: desktop pointer only
-  var scene = $('.hero-scene');
-  if (scene && matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
-    var lay = $$('[data-d]', scene);
-    scene.parentNode.addEventListener('pointermove', function(e){
-      var r = scene.getBoundingClientRect(), k = r.width / 1260,
-          x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
-      lay.forEach(function(i){ var d = i.dataset.d * k; i.style.transform = 'translate(' + x * d + 'px,' + y * d + 'px)'; });
-    });
-  }
 
   // load the WebGL effects only when their section is about to scroll into view
   function lazy(sel, src, mod){
