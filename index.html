@@ -885,7 +885,7 @@ details[open] summary{margin-bottom:8px}
           var x = p.sx + dx * e - dy / len * bow, y = p.sy + dy * e + dx / len * bow;
           // idle flow: a slow, smooth current (low-frequency waves) so neighbouring dots drift together like water;
           // it calms as a dot settles into the icon, so the finished shape stays crisp
-          var amp = (1 - .85 * e) * 7,
+          var amp = (1 - (hovered ? 1 : .85) * e) * 7,   // on hover the settled dots stop flowing, so the entire shape is exact
               fx = Math.sin(y * .017 + tm * .42) + .6 * Math.sin(x * .011 - tm * .27),
               fy = Math.cos(x * .015 + tm * .36) + .6 * Math.cos(y * .012 + tm * .23);
           x += fx * amp; y += fy * amp;
