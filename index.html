@@ -25,8 +25,10 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 section[id],article[id]{scroll-margin-top:calc(var(--bar) + 8px)}
 
 /* header */
-.topbar{position:sticky;top:0;z-index:50;background:#96160A;color:#fff;border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
-.topbar.scrolled{border-color:rgba(255,255,255,.12);box-shadow:0 4px 20px rgba(0,0,0,.18)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(150,22,10,.78);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:#fff;border-bottom:1px solid transparent;transition:background-color .3s,backdrop-filter .3s}
+.topbar.scrolled{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.topbar-in{transition:height .3s,margin .3s,background-color .3s,border-color .3s,box-shadow .3s,border-radius .3s,padding .3s;border:1px solid transparent}
+.topbar.scrolled .topbar-in{height:54px;margin-top:8px;padding:0 8px 0 14px;width:calc(100% - 24px);max-width:calc(var(--wrap) - 24px);border-radius:999px;background:rgba(150,22,10,.58);border-color:rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,26,56,.22),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px)}
 .topbar-in{height:var(--bar);display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
 .mark{width:28px;height:28px;border-radius:8px;background:var(--navy);display:grid;place-items:center;flex:none}
@@ -82,9 +84,8 @@ details[open] summary{margin-bottom:8px}
 .hero-sub{font-size:16px;max-width:44ch;opacity:.92;margin-bottom:26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .facts-wrap{padding-bottom:28px}
-.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--r);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.18);overflow:hidden}
-.facts li{padding:18px 16px;display:flex;flex-direction:column;border-left:1px solid var(--line)}
-.facts li:first-child{border-left:0}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:560px;color:var(--ink)}
+.facts li{padding:18px 18px;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);box-shadow:0 14px 32px rgba(0,0,0,.16)}
 .facts b{font-size:32px;font-weight:800;color:var(--navy);line-height:1}
 .facts span{font-size:13px;color:var(--muted);margin-top:4px}
 @media (min-width:900px){
@@ -100,9 +101,6 @@ details[open] summary{margin-bottom:8px}
   .hero-in{margin-top:-90px;position:relative}
   .hero::after{content:"";position:absolute;left:0;right:0;top:calc(min(62vh,520px) - 200px);height:200px;background:linear-gradient(180deg,rgba(168,32,15,0),#A8200F);z-index:0;pointer-events:none}
   .hero-in,.facts-wrap{position:relative;z-index:1}
-  .facts{grid-template-columns:repeat(2,1fr)}
-  .facts li:nth-child(3){border-left:0}
-  .facts li:nth-child(n+3){border-top:1px solid var(--line)}
 }
 
 /* quote */
@@ -130,6 +128,8 @@ details[open] summary{margin-bottom:8px}
 .mini-stats span{font-size:13px;color:var(--muted)}
 .about-photo{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
 .about-photo img{width:100%;height:100%;object-fit:cover}
+.about-photo--seal{aspect-ratio:1160/1550}
+.about-photo--seal img{object-position:center top}
 .acc{position:absolute;top:12px;left:12px;width:28px;height:28px;border-radius:8px;background:var(--navy);display:grid;place-items:center}
 @media (max-width:899px){.about-grid{grid-template-columns:1fr;gap:28px}.about-photo{aspect-ratio:16/10;order:-1}}
 .tabs{display:inline-flex;background:var(--pale);border-radius:999px;padding:4px;margin-bottom:24px}
@@ -220,6 +220,11 @@ details[open] summary{margin-bottom:8px}
 .spk[hidden]{display:none}
 .spk-photo{grid-row:1/3;margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#E3E8EF;min-height:230px}
 .spk-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.spk-photo{transform-origin:center;will-change:transform;touch-action:pan-y}
+.spk-photo:hover{z-index:3}
+.holo-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s;pointer-events:none}
+.spk-photo[data-holo-ready] .holo-canvas{opacity:1}
+.spk-photo .acc{z-index:2}
 .spk-tile{background:var(--navy);color:#fff;border-radius:var(--r);padding:16px}
 .spk .when{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--yel);margin:0 0 8px}
 .spk h3{font-size:18px;font-weight:800;line-height:1.2}
@@ -235,6 +240,25 @@ details[open] summary{margin-bottom:8px}
 @media (max-width:640px){.speakers{grid-template-columns:1fr}.spk{grid-template-columns:38% 1fr}.spk-photo{min-height:200px}}
 
 /* participants */
+.pcarousel{position:relative;height:clamp(440px,68vh,640px);margin:0 calc(50% - 50vw);width:100vw;outline:none;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.pcarousel[data-dragging]{cursor:grabbing}
+.pcarousel[data-hover="open"]{cursor:pointer}
+.pcarousel:focus-visible{box-shadow:inset 0 0 0 3px var(--yel)}
+.pcarousel canvas{position:absolute;inset:0}
+.flex-carousel__caption{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;width:min(var(--wrap),100%);padding:0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+.flex-carousel__title{display:flex;flex-direction:column;font-size:clamp(22px,2.6vw,30px);font-weight:800;color:var(--navy);line-height:1.1;animation:fcIn .45s cubic-bezier(.2,.8,.2,1)}
+.flex-carousel__subtitle{font-size:14px;font-weight:600;color:var(--red);margin-top:6px}
+@keyframes fcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.flex-carousel__count{display:inline-flex;align-items:baseline;gap:6px;font-size:15px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;transition:opacity .3s}
+.flex-carousel__count[data-hidden]{opacity:0}
+.flex-carousel__digits{display:inline-flex;color:var(--navy);font-size:22px;font-weight:800}
+.flex-carousel__digit{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden}
+.flex-carousel__reel{display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.flex-carousel__reel span{height:1.2em}
+.flex-carousel__live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.people--carousel{display:none!important}
+.pcarousel-hint{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){.flex-carousel__title{animation:none}.flex-carousel__reel{transition:none}}
 .people{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .pcard{border:0;padding:0;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px}
 .pphoto{position:relative;display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--pale)}
@@ -251,9 +275,31 @@ details[open] summary{margin-bottom:8px}
 @media (max-width:700px){.people{grid-template-columns:repeat(2,1fr);gap:12px}.pinfo{padding:12px;min-height:118px}.pinfo b{font-size:15px}.pinfo span{font-size:12px}}
 
 /* places */
-.places{display:flex;flex-direction:column;gap:28px}
+.pmap{margin:0 0 36px;background:#fff;border-radius:22px;padding:12px;box-shadow:0 1px 0 var(--line)}
+.pmap-scroll{overflow-x:auto;border-radius:14px}
+.pmap svg{display:block;width:100%;height:auto;min-width:640px;font-family:inherit}
+.pmap figcaption{font-size:14px;color:var(--muted);padding:12px 8px 4px}
+.m-sea{fill:#DCE8F5}.m-delta{fill:#E2EFE5}
+.m-water{font-size:11px;font-weight:600;letter-spacing:.2em;fill:#7D98B8}
+.m-river{fill:none;stroke:#A9C4E2;stroke-width:4;stroke-linecap:round}
+.m-route{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-dasharray:2 8;stroke-linecap:round}
+.m-lead{fill:none;stroke:#9FB0C6;stroke-width:1.5;stroke-dasharray:4 5}
+.m-tag rect{fill:var(--yel)}.m-tag text{font-size:12px;font-weight:700;fill:var(--deep)}
+.m-hub{fill:var(--navy)}.m-hub-ring{fill:rgba(0,60,123,.12)}
+.m-name{font-size:15px;font-weight:700;fill:var(--navy)}.m-hubname{font-size:18px;font-weight:800}
+.m-sub{font-size:12px;font-weight:500;fill:var(--muted)}
+.m-kick{font-size:11px;font-weight:700;letter-spacing:.16em;fill:var(--red)}
+.m-inset{fill:#F6F8FB;stroke:var(--line)}
+.m-pin{cursor:pointer}.m-halo{fill:transparent;transition:fill .15s}
+.m-pin:hover .m-halo,.m-pin:focus-visible .m-halo{fill:rgba(255,180,25,.35)}
+.m-pin:focus{outline:none}.m-pin:focus-visible .m-name{text-decoration:underline}
+.places{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding:4px 2px 16px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.places > .place{flex:0 0 min(960px,88%);scroll-snap-align:start}
+.places-nav{display:flex;gap:8px;justify-content:flex-end;margin:-16px 0 16px}
+.places-nav button{width:44px;height:44px;border-radius:999px;border:1.5px solid #C7D3E3;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.places-nav button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.places-nav button:disabled{opacity:.35;cursor:default;background:#fff;color:var(--navy);border-color:#C7D3E3}
 .place{display:grid;grid-template-columns:1.05fr 1fr;background:#fff;border-radius:22px;overflow:hidden}
-.place.rev figure{order:2}
 .place figure{margin:0;position:relative;min-height:340px}
 .place figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pnum{position:absolute;left:16px;top:16px;background:var(--yel);color:var(--deep);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:8px}
@@ -270,6 +316,15 @@ details[open] summary{margin-bottom:8px}
 .lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:18px 0 8px}
 @media (max-width:899px){.place{grid-template-columns:1fr}.place.rev figure{order:0}.place figure{min-height:0;aspect-ratio:16/10}.place-b{padding:22px 20px}}
 
+/* partners */
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.logos li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:150px;padding:24px 18px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;transition:border-color .2s,box-shadow .2s}
+.logos li:hover{border-color:var(--yel);box-shadow:0 10px 26px rgba(0,38,81,.08)}
+.logos img{max-height:64px;max-width:100%;width:auto;object-fit:contain}
+.logo-w{font-size:20px;font-weight:800;color:var(--navy);line-height:1.15}
+.logos small{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:899px){.logos{grid-template-columns:repeat(2,1fr)}}
+
 /* organisers + footer */
 .org{position:relative;background:var(--deep);color:#fff;padding:90px 0;overflow:hidden;isolation:isolate}
 .org-art{position:absolute;top:0;bottom:0;right:0;left:48%;background:url(img/index.jpg) 35% center/cover no-repeat;z-index:-1}
@@ -281,14 +336,15 @@ details[open] summary{margin-bottom:8px}
 .org-links{margin-top:28px}
 .foot{background:#001A38;color:rgba(255,255,255,.7);font-size:13px}
 .foot-in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
-.foot a{color:var(--yel);text-decoration:none;font-weight:600}
+.foot a{color:var(--yel);text-decoration:none;font-weight:400}
 @media (max-width:899px){.org::before{display:none}.org-art{left:0;bottom:auto;height:260px;background-position:30% 40%}.org-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,38,81,0) 40%,var(--deep))}.org{padding-top:250px}}
 
 /* mobile tab bar */
 .tabbar{display:none}
 @media (max-width:899px){
   .nav{display:none}
-  .topbar{background:#A8200F}
+  .topbar:not(.scrolled){background:rgba(168,32,15,.8)}
+  .topbar.scrolled .topbar-in{background:rgba(168,32,15,.62);padding:0 6px 0 12px}
   .menu-btn{display:flex}
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 0;border-radius:12px;min-height:48px;justify-content:center}
@@ -365,7 +421,7 @@ details[open] summary{margin-bottom:8px}
       <p class="lead">TCG CREST (The Chatterjee Group Centres for Research and Education in Science and Technology) is a UGC (University Grant Commission)-approved deemed university located in Salt Lake, Kolkata, West Bengal. Its uniqueness is in its &quot;reverse trajectory&quot; model. It has built its cutting-edge research centers first in frontier areas of science and then introduced academic programs around them ensuring that translational research is at the very heart of everything it does. The university houses six specialized research centers focusing on distinct and important area of science and technology each addressing a critical frontier of science and technology. The University has now started four (4) Schools to promote PhD and PG education through curated courses and professional courses that generate real-life translational capability among the students.</p>
       <ul class="mini-stats"><li><b>6</b><span>research centres</span></li><li><b>4</b><span>schools</span></li><li><b>Salt Lake</b><span>Kolkata, West Bengal</span></li></ul>
     </div>
-    <figure class="about-photo"><img src="img/lattice.jpg" alt="The lattice facade of the TCG CREST building against a blue sky" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+    <figure class="about-photo about-photo--seal"><img src="img/crest-seal.jpg" alt="The TCG CREST seal, reading Discovery, Application, Impact, Research, Innovation, Excellence, Specialization, above the lattice-facade building" loading="lazy"></figure>
   </div>
   <div class="tabs" role="tablist" aria-label="Centres and schools">
     <button role="tab" aria-selected="true" aria-controls="pane-centres" id="tab-centres">Research centres</button>
@@ -509,7 +565,42 @@ details[open] summary{margin-bottom:8px}
       <template id="p-michelle-byun"><div class="dlg-head"><img src="img/p-michelle-byun.jpg" alt=""><div><p class="when">Participant 15</p><h3>Michelle Byun</h3><p class="role">Office of International Affairs, Taejae University</p></div></div><h4 class="lbl">About</h4><p>Michelle Byun works in the Office of International Affairs at Taejae University, where she manages international programs and the Taejae Future Education Forum. Before joining Taejae, she worked in fashion merchandising at companies including Louis Vuitton, Marks &amp; Spencer, Ralph Lauren and Converse, in Seoul and Hong Kong. She is glad to support students as they learn and connect with peers around the world.</p></template><button class="pcard alt" data-open="p-gigi-zarrehparvar" aria-label="Gigi Zarrehparvar, Interior Design student, Design Institute of San Diego. Read bio">
       <span class="pphoto"><img src="img/p-gigi-zarrehparvar.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
       <span class="pinfo"><small>Participant 16</small><b>Gigi Zarrehparvar</b><span>Interior Design student, Design Institute of San Diego</span></span></button>
-      <template id="p-gigi-zarrehparvar"><div class="dlg-head"><img src="img/p-gigi-zarrehparvar.jpg" alt=""><div><p class="when">Participant 16</p><h3>Gigi Zarrehparvar</h3><p class="role">Interior Design student, Design Institute of San Diego</p></div></div><h4 class="lbl">About</h4><p>Gigi Zarrehparvar is a student of Interior Design at the Design Institute of San Diego. Her focus is on transformational spaces that promote balance, harmony, and human health. She draws inspiration from her work as a Yoga instructor to explore natural material and light to nurture human senses.</p></template></div></div></section><section class="sec sec-pale" id="places"><div class="wrap"><div class="split-head"><div><p class="kicker">Places you will visit</p><h2 class="h2">From the delta to <span class="hl">College Street</span></h2></div><p class="lead">Seven places across Kolkata, Kharagpur and the Sundarbans.</p></div><div class="places"><article class="place" id="place-iit-kharagpur">
+      <template id="p-gigi-zarrehparvar"><div class="dlg-head"><img src="img/p-gigi-zarrehparvar.jpg" alt=""><div><p class="when">Participant 16</p><h3>Gigi Zarrehparvar</h3><p class="role">Interior Design student, Design Institute of San Diego</p></div></div><h4 class="lbl">About</h4><p>Gigi Zarrehparvar is a student of Interior Design at the Design Institute of San Diego. Her focus is on transformational spaces that promote balance, harmony, and human health. She draws inspiration from her work as a Yoga instructor to explore natural material and light to nurture human senses.</p></template></div></div></section><section class="sec sec-pale" id="places"><div class="wrap"><div class="split-head"><div><p class="kicker">Places you will visit</p><h2 class="h2">From the delta to <span class="hl">College Street</span></h2></div><p class="lead">Seven places across Kolkata, Kharagpur and the Sundarbans.</p></div><figure class="pmap" aria-labelledby="pmap-cap">
+<div class="pmap-scroll"><svg viewBox="0 0 860 500" role="img" aria-labelledby="pmap-t pmap-d">
+<title id="pmap-t">Map of the places you will visit</title>
+<desc id="pmap-d">Kolkata is the base. Day trips go south-east to the Sundarbans on Tuesday 24 November and west to IIT Kharagpur on Thursday 26 November. Presidency University, College Street, the Indian Museum, Victoria Memorial and Eco Park are in Kolkata.</desc>
+<defs><pattern id="pmap-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#E3EAF3" stroke-width="1"/></pattern></defs>
+<rect width="860" height="500" fill="url(#pmap-grid)"/>
+<path class="m-sea" d="M0 452 C120 440 220 462 330 448 S540 436 640 452 S800 470 860 456 V500 H0Z"/>
+<text x="430" y="486" class="m-water" text-anchor="middle">BAY OF BENGAL</text>
+<path class="m-delta" d="M640 300 C690 270 760 268 820 286 C852 300 860 340 856 380 C850 420 800 446 740 448 C690 448 652 430 640 400 C630 370 622 330 640 300Z"/>
+<path class="m-river" d="M612 0 C600 40 585 80 575 118 C566 152 560 190 540 230 C520 272 505 320 492 360 C480 400 470 430 466 452"/>
+<text x="508" y="300" class="m-water" transform="rotate(68 508 300)">HOOGHLY</text>
+<path class="m-route" d="M592 115 C470 120 220 150 79 235"/>
+<path class="m-route" d="M592 115 C680 160 740 230 777 340"/>
+<g class="m-tag" transform="translate(300 150)"><rect x="-58" y="-14" width="116" height="26" rx="13"/><text text-anchor="middle" y="4">Thu 26 · day trip</text></g>
+<g class="m-tag" transform="translate(718 210)"><rect x="-58" y="-14" width="116" height="26" rx="13"/><text text-anchor="middle" y="4">Tue 24 · day trip</text></g>
+<path class="m-lead" d="M592 115 L332 60"/>
+<circle cx="592" cy="115" r="22" class="m-hub-ring"/>
+<circle cx="592" cy="115" r="10" class="m-hub"/>
+<text x="618" y="104" class="m-name m-hubname">Kolkata</text><text x="618" y="122" class="m-sub">Base · TCG CREST, Salt Lake</text>
+<a href="#place-iit-kharagpur" class="m-pin"><circle cx="79" cy="235" r="15" class="m-halo"/><circle cx="79" cy="235" r="9" style="fill:var(--red)"/><text x="79" y="221" text-anchor="middle"><tspan class="m-name">IIT Kharagpur</tspan><tspan x="79" dy="16" class="m-sub">Kharagpur · Place 01</tspan></text></a>
+<a href="#place-the-sundarbans" class="m-pin"><circle cx="777" cy="340" r="15" class="m-halo"/><circle cx="777" cy="340" r="9" style="fill:#1F6B3A"/><text x="761" y="345" text-anchor="end"><tspan class="m-name">The Sundarbans</tspan><tspan x="761" dy="16" class="m-sub">Place 02</tspan></text></a>
+<g transform="translate(24 24)">
+<rect width="308" height="196" rx="16" class="m-inset"/>
+<text x="16" y="26" class="m-kick">KOLKATA</text>
+<path class="m-river" d="M22 196 C26 150 18 110 30 70 C38 44 34 20 40 0" transform="translate(0 0)"/>
+<g transform="translate(14 36)">
+<a href="#place-presidency-university" class="m-pin"><circle cx="58" cy="62" r="12.5" class="m-halo"/><circle cx="58" cy="62" r="6.5" style="fill:var(--red)"/><text x="70" y="54" text-anchor="start"><tspan class="m-name">Presidency University</tspan><tspan x="70" dy="16" class="m-sub">Place 03</tspan></text></a>
+<a href="#place-college-street-book-market" class="m-pin"><circle cx="68" cy="80" r="12.5" class="m-halo"/><circle cx="68" cy="80" r="6.5" style="fill:var(--red)"/><text x="80" y="90" text-anchor="start"><tspan class="m-name">College Street</tspan><tspan x="80" dy="16" class="m-sub">Place 04</tspan></text></a>
+<a href="#place-indian-museum" class="m-pin"><circle cx="42" cy="108" r="12.5" class="m-halo"/><circle cx="42" cy="108" r="6.5" style="fill:var(--red)"/><text x="54" y="122" text-anchor="start"><tspan class="m-name">Indian Museum</tspan><tspan x="54" dy="16" class="m-sub">Place 06</tspan></text></a>
+<a href="#place-victoria-memorial" class="m-pin"><circle cx="26" cy="134" r="12.5" class="m-halo"/><circle cx="26" cy="134" r="6.5" style="fill:var(--red)"/><text x="38" y="144" text-anchor="start"><tspan class="m-name">Victoria Memorial</tspan><tspan x="38" dy="16" class="m-sub">Place 05</tspan></text></a>
+<a href="#place-eco-park" class="m-pin"><circle cx="262" cy="18" r="12.5" class="m-halo"/><circle cx="262" cy="18" r="6.5" style="fill:var(--red)"/><text x="250" y="44" text-anchor="end"><tspan class="m-name">Eco Park</tspan><tspan x="250" dy="16" class="m-sub">Place 07</tspan></text></a>
+<circle cx="196" cy="68" r="6" class="m-hub"/><text x="196" y="94" text-anchor="middle" class="m-sub">TCG CREST</text>
+</g></g>
+</svg></div>
+<figcaption id="pmap-cap">Kolkata is home base. Two day trips, south-east into the Sundarbans and west to Kharagpur. Tap a pin to jump to the place.</figcaption>
+</figure><div class="places-nav"><button type="button" data-dir="-1" aria-label="Previous place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Next place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="places" tabindex="0" aria-label="Places, scroll sideways"><article class="place" id="place-iit-kharagpur">
       <figure><img src="img/iit.jpg" alt="IIT Kharagpur" loading="lazy"><span class="pnum">Place 01</span></figure>
       <div class="place-b"><h3>IIT Kharagpur</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kharagpur, West Bengal</span><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Thu 26 Nov</span></div>
         <ul class="pstats"><li><b>1951</b><span>Established</span></li><li><b>2,100 acres</b><span>Residential campus</span></li><li><b>17,000+</b><span>Students</span></li></ul><p>Established in 1951, IIT Kharagpur is the first of India&#x27;s Indian Institutes of Technology and remains the largest. Over 75 years, it has helped build India&#x27;s science, engineering and industry, and its alumni lead institutions and companies worldwide. The fully residential 2,100-acre campus is home to more than 17,000 students and over 900 faculty members. Teaching and research span 19 academic departments, 13 schools of excellence, and more than 25 central research units. Disciplines span engineering, science, management, law, architecture, humanities and medicine.</p><details><summary>Read more</summary><p>IIT Kharagpur is the first IIT to enter medical education. Its School of Medical Science and Technology has trained doctors and engineers in medical research since 2001. The Dr B C Roy Institute of Medical Science and Research, with the Dr Syama Prasad Mookerjee Superspeciality Hospital beside the campus, brings clinical care, medical education and engineering research together. Today, as an Institute of Eminence, IIT Kharagpur focuses on research that reaches people: affordable healthcare and medical devices, digital health, sustainable and green energy, AI and advanced manufacturing. It works with hospitals, industry, startups, and government to scale laboratory ideas.</p></details></div></article><article class="place rev" id="place-the-sundarbans">
@@ -530,7 +621,15 @@ details[open] summary{margin-bottom:8px}
         <ul class="pstats"><li><b>1814</b><span>Founded</span></li><li><b>9th</b><span>Oldest museum in the world</span></li><li><b>No. 1</b><span>Largest museum in Asia</span></li></ul><p>Founded on 2 February 1814 by the Asiatic Society of Bengal, the Indian Museum on Jawaharlal Nehru Road is the oldest and largest multipurpose museum in India and the wider Asia-Pacific region, and the ninth oldest museum in the world. It began as a small collection of natural history specimens and artefacts, with the Danish botanist Nathaniel Wallich as its first curator, who gave many botanical specimens from his own collection. Today it runs under the Government of India’s Ministry of Culture. Its galleries span art, archaeology, anthropology, geology and natural history. Visitors are greeted in the entrance foyer by majestic sculptures from the Mauryan period, and the collection holds rare antiques, armour and ornaments, fossils, skeletons, an Egyptian mummy, Buddhist relics and fine Mughal miniature paintings. The natural history wing has dedicated botanical, insect, mammal and bird galleries, and the Geological Survey of India is still headquartered in the museum’s buildings.</p></div></article><article class="place" id="place-eco-park">
       <figure><img src="img/ecopark.jpg" alt="Eco Park" loading="lazy"><span class="pnum">Place 07</span></figure>
       <div class="place-b"><h3>Eco Park</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>New Town, Rajarhat</span></div>
-        <ul class="pstats"><li><b>480 acres</b><span>Park</span></li><li><b>100 acres</b><span>Water body</span></li><li><b>1</b><span>Island</span></li></ul><p>The site spreads across 194 hectares (480 acres) and includes a 42-hectare (100-acre) water body with an island. The Central Business District (CBD) lies to the east of the site, and one of the largest convention centres in the country, the Biswa Bangla Convention Centre, has been built to its north. The master plan for the Eco-Park was prepared with the intent to balance its role as a city-level recreational open space with the need for the park to help mitigate some of the adverse impacts of urbanization on the surrounding area. The Eco-Park has been developed to re-establish a healthy, self-sustaining ecosystem.</p></div></article></div></div></section><section class="org" id="organisers"><div class="org-art" aria-hidden="true"></div><div class="wrap org-in">
+        <ul class="pstats"><li><b>480 acres</b><span>Park</span></li><li><b>100 acres</b><span>Water body</span></li><li><b>1</b><span>Island</span></li></ul><p>The site spreads across 194 hectares (480 acres) and includes a 42-hectare (100-acre) water body with an island. The Central Business District (CBD) lies to the east of the site, and one of the largest convention centres in the country, the Biswa Bangla Convention Centre, has been built to its north. The master plan for the Eco-Park was prepared with the intent to balance its role as a city-level recreational open space with the need for the park to help mitigate some of the adverse impacts of urbanization on the surrounding area. The Eco-Park has been developed to re-establish a healthy, self-sustaining ecosystem.</p></div></article></div></div></section><section class="sec" id="partners"><div class="wrap">
+  <div class="split-head"><div><p class="kicker">Partners</p><h2 class="h2">Partners <span class="hl">logo</span></h2></div><p class="lead">The institutions that make the OST Changemakers Programme possible.</p></div>
+  <ul class="logos">
+    <li><span class="logo-w">tcg crest</span><small>Host university</small></li>
+    <li><span class="logo-w">SHESS</span><small>Programme partner</small></li>
+    <li><span class="logo-w">IIT Kharagpur</span><small>Academic partner</small></li>
+    <li><span class="logo-w">Foundation for Innovations in Health</span><small>Field partner</small></li>
+  </ul>
+</div></section><section class="org" id="organisers"><div class="org-art" aria-hidden="true"></div><div class="wrap org-in">
   <p class="kicker k-y">The organisers</p><h2 class="h2">TCG CREST &amp; SHESS</h2><p>TCG CREST (Centres of Research and Education in Science and Technology) is a research institute and Deemed to be University in Kolkata, guided by its motto “Inventing Harmonious Future”. Its School of Health, Environment and Sustainability Studies (SHESS) brings together frugal healthtech innovation and health data science to build evidence-based, climate-resilient public health policy, working where science meets society.</p><p>The OST Changemakers Course brings students and young professionals from around the world to Kolkata and the Sundarbans from 23 to 27 November 2026. Together with researchers, practitioners and local communities, they explore how ideas turn into action on health, climate and society.</p>
   <p class="org-links"><a class="btn btn-y" href="https://www.tcgcrest.org" target="_blank" rel="noopener">www.tcgcrest.org <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 </div></section>
@@ -629,5 +728,23 @@ details[open] summary{margin-bottom:8px}
     if(/^day-/.test(h)){ var b = document.getElementById('dtab-'+h.slice(4)); if(b){ b.click(); document.getElementById('schedule').scrollIntoView(); } }
   }
   window.addEventListener('hashchange', fromHash); fromHash();
+  // places: horizontal row with prev/next
+  (function(){
+    var row = $('.places'); if (!row) return;
+    var btns = $$('.places-nav button');
+    var cards = $$('.place', row);
+    function stepTo(dir){
+      var x = row.scrollLeft, target = null;
+      cards.forEach(function(c){ var l = c.offsetLeft - row.offsetLeft; if (dir > 0 ? l > x + 4 && target === null : l < x - 4) target = l; });
+      if (target === null) target = dir > 0 ? row.scrollWidth : 0;
+      row.scrollTo({left: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }
+    function sync(){ btns[0].disabled = row.scrollLeft < 4; btns[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4; }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ stepTo(+b.dataset.dir); }); });
+    row.addEventListener('scroll', sync, {passive:true}); window.addEventListener('resize', sync); sync();
+  })();
 })();
-</script></body></html>
+</script>
+<script src="holo.js" defer></script>
+<script type="module" src="flex.js"></script>
+</body></html>
