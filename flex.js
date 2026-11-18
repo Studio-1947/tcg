@@ -1,7 +1,7 @@
 // Flex carousel for participants — vanilla port of the FlexCarousel React component (ogl + WebGL2 lens).
 // Items are read from the existing .pcard buttons; selecting the centred card opens that participant's bio.
 // Without WebGL2 the original grid stays visible.
-import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 'https://cdn.jsdelivr.net/npm/ogl@1.0.11/src/index.js';
+import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 'https://cdn.jsdelivr.net/npm/ogl@1.0.11/+esm';
 
 const BEND_PRESETS = {
   liquid: { lensWidth: 0.74, lensHeight: 1.18, tilt: 62, roundness: 1, bend: 0.34, reach: 0.38, curl: 'twist', dispersion: 0.45, liquid: 0, followCursor: false },

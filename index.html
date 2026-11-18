@@ -5,12 +5,12 @@
 <meta name="description" content="OST Changemakers Programme 2026, 23 to 27 November, Kolkata and the Sundarbans. Partnered by SHESS, TCG CREST.">
 <meta name="theme-color" content="#003C7B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..800&display=swap" rel="stylesheet">
 <style>:root{--navy:#003C7B;--deep:#002651;--ink:#0E1E36;--yel:#FFB419;--red:#C60003;--pale:#ECF1F7;--cream:#FFF4E0;--muted:#55657B;--line:#D9E1EC;--r:16px;--wrap:1160px;--bar:64px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6}
+body{margin:0;font-family:"Google Sans Flex",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6}
 img{max-width:100%;display:block}
 a{color:var(--navy)}
 h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.01em}
@@ -73,8 +73,9 @@ details[open] summary::after{content:"\2212"}
 details[open] summary{margin-bottom:8px}
 
 /* hero */
-.hero{position:relative;background:#A8200F;color:#fff;overflow:hidden;isolation:isolate}
-.hero-art img{width:100%;height:100%;object-fit:cover}
+.hero{position:relative;background:#A8200F url(img/hero/red-paper.webp) center/cover;color:#fff;overflow:hidden;isolation:isolate}
+.hero-scene{position:relative;z-index:-1;aspect-ratio:1260/1785;width:min(100%,620px);margin:0 auto;pointer-events:none;-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}
+.hero-scene img{position:absolute;height:auto}
 .hero-in{padding-top:40px;padding-bottom:28px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:999px;margin-bottom:20px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--yel)}
@@ -89,18 +90,14 @@ details[open] summary{margin-bottom:8px}
 .facts b{font-size:32px;font-weight:800;color:var(--navy);line-height:1}
 .facts span{font-size:13px;color:var(--muted);margin-top:4px}
 @media (min-width:900px){
-  .hero{min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:flex-end}
-  .hero-art{position:absolute;inset:0;z-index:-1}
-  .hero-art img{object-position:right center}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(150,22,10,.96) 0%,rgba(150,22,10,.82) 38%,rgba(150,22,10,0) 70%)}
-  .hero-in{padding-top:80px;padding-bottom:56px}
+  .hero{min-height:min(94vh,900px);display:flex;flex-direction:column;justify-content:flex-end}
+  .hero-scene{position:absolute;inset:0 max(-60px,calc(50% - 720px)) 0 auto;width:auto;height:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 24%);mask:linear-gradient(90deg,#0000,#000 24%)}
+  .hero-in{padding-top:96px;padding-bottom:40px}
+  .facts-wrap{padding-bottom:48px}
 }
 @media (max-width:899px){
-  .hero-art{display:block;height:min(62vh,520px)}
-  .hero-art img{object-position:center 30%}
-  .hero-in{margin-top:-90px;position:relative}
-  .hero::after{content:"";position:absolute;left:0;right:0;top:calc(min(62vh,520px) - 200px);height:200px;background:linear-gradient(180deg,rgba(168,32,15,0),#A8200F);z-index:0;pointer-events:none}
-  .hero-in,.facts-wrap{position:relative;z-index:1}
+  .hero-in{margin-top:calc(min(100vw,620px) * -.31);padding-top:0}
+  .hero h1,.hero-sub{text-shadow:0 2px 16px #5a0a048c}
 }
 
 /* quote */
@@ -215,16 +212,15 @@ details[open] summary{margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .chips button{border:1.5px solid #C7D3E3;background:#fff;color:var(--navy);font:inherit;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
 .chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.speakers{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:12px max(20px,calc(50% - 220px)) 20px;margin:0 calc(50% - 50vw)}
+.speakers::-webkit-scrollbar{display:none}
+.speakers>.spk{flex:0 0 min(440px,84vw);scroll-snap-align:center;transform:scale(.9);opacity:.45;transition:transform .35s,opacity .35s;cursor:pointer}
+.speakers>.spk.on{transform:none;opacity:1;cursor:auto}
+@media (prefers-reduced-motion:reduce){.speakers>.spk{transition:none}}
 .spk{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto 1fr;gap:8px;background:transparent}
 .spk[hidden]{display:none}
 .spk-photo{grid-row:1/3;margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#E3E8EF;min-height:230px}
 .spk-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
-.spk-photo{transform-origin:center;will-change:transform;touch-action:pan-y}
-.spk-photo:hover{z-index:3}
-.holo-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s;pointer-events:none}
-.spk-photo[data-holo-ready] .holo-canvas{opacity:1}
-.spk-photo .acc{z-index:2}
 .spk-tile{background:var(--navy);color:#fff;border-radius:var(--r);padding:16px}
 .spk .when{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--yel);margin:0 0 8px}
 .spk h3{font-size:18px;font-weight:800;line-height:1.2}
@@ -236,8 +232,10 @@ details[open] summary{margin-bottom:8px}
 .spk-talk p{font-size:14px;font-weight:600;color:var(--navy);line-height:1.35;margin:6px 0 10px}
 .more-btn{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:var(--red);font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 0;min-height:36px}
 .more-btn svg{width:16px;height:16px}
-@media (max-width:1099px){.speakers{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.speakers{grid-template-columns:1fr}.spk{grid-template-columns:38% 1fr}.spk-photo{min-height:200px}}
+@media (max-width:640px){.spk{grid-template-columns:38% 1fr}.spk-photo{min-height:200px}}
+.spk-nav{display:flex;gap:8px;justify-content:center;margin-top:4px}
+.spk-nav button{width:44px;height:44px;border-radius:999px;border:1.5px solid #C7D3E3;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.spk-nav button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 
 /* participants */
 .pcarousel{position:relative;height:clamp(440px,68vh,640px);margin:0 calc(50% - 50vw);width:100vw;outline:none;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
@@ -394,10 +392,7 @@ details[open] summary{margin-bottom:8px}
   </div>
 </div>
 <main id="main"><section class="hero" id="top">
-  <picture class="hero-art">
-    <source media="(min-width: 900px)" srcset="img/back.jpg">
-    <img src="img/cover.jpg" alt="Paper-collage illustration of a head filled with science and city motifs above the TCG CREST building">
-  </picture>
+  <div class="hero-scene" role="img" aria-label="Paper-cut cover art: a collage head of science and city motifs above woodland and the TCG CREST building, with three visitors on the steps."><img src="img/hero/02-cloud-upper-left.webp" alt="" data-d="12" style="left:0.00%;top:11.76%;width:37.14%"><img src="img/hero/03-cloud-left.webp" alt="" data-d="9" style="left:0.00%;top:23.25%;width:20.71%"><img src="img/hero/04-cloud-right.webp" alt="" data-d="13" style="left:56.75%;top:32.27%;width:43.25%"><img src="img/hero/05-paper-profile.webp" alt="" data-d="6" style="left:31.59%;top:7.62%;width:51.51%"><img src="img/hero/06-distant-hill.webp" alt="" data-d="5" style="left:79.92%;top:53.84%;width:20.08%"><img src="img/hero/07-woodland.webp" alt="" data-d="4" style="left:0.00%;top:22.80%;width:100.00%"><img src="img/hero/08-foreground-hills.webp" alt="" data-d="1" style="left:0.00%;top:47.28%;width:100.00%"><img src="img/hero/09-red-tree.webp" alt="" data-d="3" style="left:12.78%;top:48.96%;width:19.13%"><img src="img/hero/10-campus-and-steps.webp" alt="" data-d="2" style="left:15.48%;top:41.68%;width:56.75%"><img src="img/hero/11-cast-shadows.webp" alt="" data-d="4" style="left:39.84%;top:72.49%;width:21.98%"><img src="img/hero/12-visitor-left.webp" alt="" data-d="4" style="left:45.24%;top:65.43%;width:3.49%"><img src="img/hero/13-visitor-centre.webp" alt="" data-d="4" style="left:49.68%;top:66.27%;width:3.57%"><img src="img/hero/14-visitor-right.webp" alt="" style="left:53.97%;top:65.71%;width:3.41%"></div>
   <div class="wrap hero-in">
     <p class="eyebrow"><span class="dot"></span>23 to 27 November 2026 · Kolkata & the Sundarbans</p>
     <h1><span>OST</span> Changemakers <em>Programme 2026</em></h1>
@@ -421,7 +416,7 @@ details[open] summary{margin-bottom:8px}
       <p class="lead">TCG CREST (The Chatterjee Group Centres for Research and Education in Science and Technology) is a UGC (University Grant Commission)-approved deemed university located in Salt Lake, Kolkata, West Bengal. Its uniqueness is in its &quot;reverse trajectory&quot; model. It has built its cutting-edge research centers first in frontier areas of science and then introduced academic programs around them ensuring that translational research is at the very heart of everything it does. The university houses six specialized research centers focusing on distinct and important area of science and technology each addressing a critical frontier of science and technology. The University has now started four (4) Schools to promote PhD and PG education through curated courses and professional courses that generate real-life translational capability among the students.</p>
       <ul class="mini-stats"><li><b>6</b><span>research centres</span></li><li><b>4</b><span>schools</span></li><li><b>Salt Lake</b><span>Kolkata, West Bengal</span></li></ul>
     </div>
-    <figure class="about-photo about-photo--seal"><img src="img/crest-seal.jpg" alt="The TCG CREST seal, reading Discovery, Application, Impact, Research, Innovation, Excellence, Specialization, above the lattice-facade building" loading="lazy"></figure>
+    <figure class="about-photo about-photo--seal"><img src="img/crest-seal.webp" alt="The TCG CREST seal, reading Discovery, Application, Impact, Research, Innovation, Excellence, Specialization, above the lattice-facade building" loading="lazy"></figure>
   </div>
   <div class="tabs" role="tablist" aria-label="Centres and schools">
     <button role="tab" aria-selected="true" aria-controls="pane-centres" id="tab-centres">Research centres</button>
@@ -514,7 +509,7 @@ details[open] summary{margin-bottom:8px}
         <button class="more-btn" data-open="spk-abhik-banerjee">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       <template id="spk-abhik-banerjee"><div class="dlg-head"><img src="img/p-abhik-banerjee.jpg" alt=""><div><p class="when">Fri 27 Nov · 9:50 AM</p><h3>Dr. Abhik Banerjee</h3><p class="role">Team Leader and Associate Professor, RISE, TCG CREST</p></div></div>
         <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Energy &amp; Sustainability</h4><p>The transition towards a sustainable future requires innovative energy technologies, efficient storage solutions, and responsible utilization of natural resources. This talk will explore the evolving energy landscape, highlighting the role of renewable energy, advanced battery technologies, and sustainable materials in enabling a low-carbon economy. It will discuss key scientific and technological challenges in energy storage, alongside emerging opportunities for innovation, emphasising how research, technology development, and industrial translation can accelerate the global transition towards clean and sustainable energy.</p></div><h4 class="lbl">About the speaker</h4><p>Dr. Abhik Banerjee is the Team Leader and Associate Professor at the Research Institute of Sustainable Energy (RISE), TCG CREST. With over 15 years of experience, his research focuses on next-generation batteries, including solid-state, sodium-ion, silicon-based, and lithium/sodium metal anode technologies. His expertise spans materials design, chemical synthesis, advanced characterization, and understanding structure-property-performance relationships to develop safer, higher-energy-density, and faster-charging batteries.</p></template>
-    </article></div></div></section><section class="sec" id="participants"><div class="wrap">
+    </article></div><div class="spk-nav"><button type="button" data-dir="-1" aria-label="Previous speaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Next speaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></section><section class="sec" id="participants"><div class="wrap">
   <div class="split-head"><div><p class="kicker">Changemaker course · 23 to 27 November</p><h2 class="h2">Meet the <span class="hl">participants</span></h2></div>
   <p class="lead">Students and young professionals from around the world. Tap anyone to read their story.</p></div>
   <div class="people"><button class="pcard" data-open="p-sam-mccolgan" aria-label="Sam McColgan, Founder, Cadoc Capital. Read bio">
@@ -689,7 +684,26 @@ details[open] summary{margin-bottom:8px}
     var f = c.dataset.f;
     chips.forEach(function(x){ x.setAttribute('aria-pressed', x===c); });
     spk.forEach(function(s){ s.hidden = !(f==='all' || s.dataset.day===f); });
+    row.scrollLeft = 0; focusSpk();
   }); });
+
+  // speakers row: the centred card is the focused one
+  var row = $('.speakers'), smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  function shown(){ return spk.filter(function(s){ return !s.hidden; }); }
+  function centre(s){ row.scrollTo({left: s.offsetLeft - row.offsetLeft - (row.clientWidth - s.offsetWidth) / 2, behavior: smooth}); }
+  function focusSpk(){
+    var mid = row.scrollLeft + row.clientWidth / 2, best = null, bd = 1e9;
+    shown().forEach(function(s){ var d = Math.abs(s.offsetLeft - row.offsetLeft + s.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = s; } });
+    spk.forEach(function(s){ s.classList.toggle('on', s === best); });
+  }
+  var ft = 0;
+  row.addEventListener('scroll', function(){ if (!ft) ft = requestAnimationFrame(function(){ ft = 0; focusSpk(); }); }, {passive:true});
+  spk.forEach(function(s){ s.addEventListener('click', function(e){ if (!s.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); centre(s); } }, true); });
+  $$('.spk-nav button').forEach(function(b){ b.addEventListener('click', function(){
+    var list = shown(), i = list.indexOf($('.spk.on')) + (+b.dataset.dir);
+    if (list[i]) centre(list[i]);
+  }); });
+  window.addEventListener('resize', focusSpk); focusSpk();
 
   // dialog
   var dlg = $('#dlg'), body = $('#dlgC'), last = null;
@@ -743,8 +757,27 @@ details[open] summary{margin-bottom:8px}
     btns.forEach(function(b){ b.addEventListener('click', function(){ stepTo(+b.dataset.dir); }); });
     row.addEventListener('scroll', sync, {passive:true}); window.addEventListener('resize', sync); sync();
   })();
+  // hero parallax: desktop pointer only
+  var scene = $('.hero-scene');
+  if (scene && matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
+    var lay = $$('[data-d]', scene);
+    scene.parentNode.addEventListener('pointermove', function(e){
+      var r = scene.getBoundingClientRect(), k = r.width / 1260,
+          x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+      lay.forEach(function(i){ var d = i.dataset.d * k; i.style.transform = 'translate(' + x * d + 'px,' + y * d + 'px)'; });
+    });
+  }
+
+  // load the WebGL effects only when their section is about to scroll into view
+  function lazy(sel, src, mod){
+    var el = $(sel); if (!el || !('IntersectionObserver' in window)) return;
+    var o = new IntersectionObserver(function(es){
+      if (!es[0].isIntersecting) return; o.disconnect();
+      var t = document.createElement('script'); t.src = src; if (mod) t.type = 'module'; document.body.appendChild(t);
+    }, {rootMargin: '600px 0px'});
+    o.observe(el);
+  }
+  lazy('#participants', 'flex.js', true);
 })();
 </script>
-<script src="holo.js" defer></script>
-<script type="module" src="flex.js"></script>
 </body></html>
