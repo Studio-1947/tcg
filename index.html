@@ -229,7 +229,7 @@ details[open] summary{margin-bottom:8px}
 .spk-photo img{width:100%;height:100%;object-fit:cover;object-position:center bottom;transform-origin:center bottom;transition:transform .4s}
 .spk-photo .acc{display:none}
 .spk:hover .spk-photo img{transform:scale(1.03)}
-.spk-tile{display:flex;flex-direction:column;padding:16px 40px 0 2px}
+.spk-tile{display:flex;flex-direction:column;padding:16px 2px 0}
 .spk .when{font-size:15px;font-weight:400;letter-spacing:.03em;text-transform:uppercase;color:var(--m);margin:0}
 .spk h3{order:-1;font-size:24px;font-weight:600;line-height:1.15;color:var(--c);margin-bottom:8px}
 .spk .role,.spk-talk .tag,.spk-talk p{display:none}
@@ -237,11 +237,10 @@ details[open] summary{margin-bottom:8px}
 .more-btn{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:var(--red);font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 0;min-height:36px}
 .more-btn svg{width:16px;height:16px}
 .spk .more-btn{position:absolute;inset:0;z-index:2;margin:0;padding:0;font-size:0;color:transparent;border-radius:var(--r)}
-/* arrow from cards.svg: solid circle in the muted colour, thin white ↗ with a square corner */
-.spk .more-btn svg{position:absolute;right:2px;bottom:1px;width:22px;height:22px;transition:transform .2s}
-.ico-go circle{fill:var(--m);stroke:none}
-.ico-go path{fill:none;stroke:#fff;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
-.spk .more-btn:hover svg{transform:translate(1px,-1px)}
+/* arrow from cards.svg, placed right after the date and time: solid circle in the muted colour, thin white ↗ */
+.spk .more-btn svg{display:none}
+.spk .when::after{content:"";display:inline-block;width:1.35em;height:1.35em;margin-left:.6em;vertical-align:-.3em;border-radius:50%;background:var(--m) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5' fill='none' stroke='%23fff' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;transition:transform .2s}
+.spk:hover .when::after{transform:translate(1px,-1px)}
 .spk .more-btn:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
 
 /* participants */
