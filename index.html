@@ -876,13 +876,19 @@ details[open] summary{margin-bottom:8px}
       function draw(){
         g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
         g.fillStyle = (hovered ? 'rgba(255,255,255,' : 'rgba(0,60,123,') + (.2 + .7 * t).toFixed(3) + ')';   // white dots on the dark hover card
-        var r = .85 + .25 * t;
+        var r = .85 + .25 * t, tm = calm ? 0 : performance.now() / 1000;
         g.beginPath();
         for (var i = 0; i < dots.length; i++) {
           var p = dots[i], e = Math.max(0, Math.min(1, (t - p.d) / (1 - p.d)));
           e = e * e * e * (e * (e * 6 - 15) + 10);                 // smootherstep
           var dx = p.hx - p.sx, dy = p.hy - p.sy, len = Math.hypot(dx, dy) || 1, bow = Math.sin(e * Math.PI) * p.c;
           var x = p.sx + dx * e - dy / len * bow, y = p.sy + dy * e + dx / len * bow;
+          // idle flow: a slow, smooth current (low-frequency waves) so neighbouring dots drift together like water;
+          // it calms as a dot settles into the icon, so the finished shape stays crisp
+          var amp = (1 - .85 * e) * 7,
+              fx = Math.sin(y * .017 + tm * .42) + .6 * Math.sin(x * .011 - tm * .27),
+              fy = Math.cos(x * .015 + tm * .36) + .6 * Math.cos(y * .012 + tm * .23);
+          x += fx * amp; y += fy * amp;
           g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832);
         }
         g.fill();
@@ -891,7 +897,8 @@ details[open] summary{margin-bottom:8px}
       function tick(now){
         var k = Math.min(1, (now - start) / dur);
         t = from + (to - from) * ease(k); draw();
-        raf = k < 1 ? requestAnimationFrame(tick) : 0;
+        // keep the flow running while the card is on screen; otherwise stop once the tween ends
+        raf = (k < 1 || (!calm && api.visible)) ? requestAnimationFrame(tick) : 0;
       }
       // time-based tween: a full gather or scatter takes ~2.4 s (slow and smooth); hover uses a quicker ~1 s
       function go(v, quick){
@@ -913,7 +920,10 @@ details[open] summary{margin-bottom:8px}
         if (api.visible) go(v);
         else { cancelAnimationFrame(raf); raf = 0; t = from = to = v; }
       } };
-      if (!calm) new IntersectionObserver(function(es){ api.visible = es[0].isIntersecting; if (api.visible) draw(); }).observe(card);
+      if (!calm) new IntersectionObserver(function(es){
+        api.visible = es[0].isIntersecting;
+        if (api.visible && !raf) raf = requestAnimationFrame(tick);   // start the idle flow
+      }).observe(card);
       all.push(api);
     });
     // one shared loop: every card gathers and scatters at the same moment — gather (2.4 s) → hold 2.6 s → scatter (2.4 s) → rest 1.6 s → …
@@ -922,7 +932,7 @@ details[open] summary{margin-bottom:8px}
       (function loop(){
         // the loop only hints at the shape (dots drift ~45% of the way); the complete icon forms only on hover
         // two rhythms: odd cards (1, 3, 5) and even cards (2, 4, 6) move in opposite beats
-        if (all.some(function(c){ return c.visible; })) { phase = 1 - phase; all.forEach(function(c){ c.set((c.group ? 1 - phase : phase) * .45); }); }
+        if (all.some(function(c){ return c.visible; })) { phase = 1 - phase; all.forEach(function(c){ c.set((c.group ? 1 - phase : phase) * .55); }); }
         setTimeout(loop, phase ? 2600 + 2600 : 2600 + 1600);   // tween time + hold
       })();
     }
