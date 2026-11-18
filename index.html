@@ -25,10 +25,17 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 section[id],article[id]{scroll-margin-top:calc(var(--bar) + 8px)}
 
 /* header */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(150,22,10,.78);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:#fff;border-bottom:1px solid transparent;transition:background-color .3s,backdrop-filter .3s}
-.topbar.scrolled{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* transparent over the hero; after the first scroll a clear frosted-glass pill */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:none;color:#fff}
 .topbar-in{transition:height .3s,margin .3s,background-color .3s,border-color .3s,box-shadow .3s,border-radius .3s,padding .3s;border:1px solid transparent}
-.topbar.scrolled .topbar-in{height:54px;margin-top:8px;padding:0 8px 0 14px;width:calc(100% - 24px);max-width:calc(var(--wrap) - 24px);border-radius:999px;background:rgba(150,22,10,.58);border-color:rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,26,56,.22),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px)}
+.topbar.scrolled .topbar-in{height:54px;margin-top:8px;padding:0 8px 0 14px;width:calc(100% - 24px);max-width:calc(var(--wrap) - 24px);border-radius:999px;background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(0,26,56,.14);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px)}
+.topbar:not(.scrolled) .topbar-in{text-shadow:0 1px 10px rgba(90,10,4,.55)}
+.topbar.scrolled .brand-t b{color:var(--navy)}
+.topbar.scrolled .brand-t small{color:var(--muted)}
+.topbar.scrolled .nav a{color:var(--ink)}
+.topbar.scrolled .nav a:hover{color:var(--navy)}
+.topbar.scrolled .nav a.on{color:var(--red)}
+.topbar.scrolled .menu-btn{background:transparent;color:var(--navy)}
 .topbar-in{height:var(--bar);display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
 .acc i{display:block;width:14px;height:14px;border-radius:5px;background:var(--yel)}
@@ -340,8 +347,7 @@ details[open] summary{margin-bottom:8px}
 .tabbar{display:none}
 @media (max-width:899px){
   .nav{display:none}
-  .topbar:not(.scrolled){background:rgba(168,32,15,.8)}
-  .topbar.scrolled .topbar-in{background:rgba(168,32,15,.62);padding:0 6px 0 12px}
+  .topbar.scrolled .topbar-in{padding:0 6px 0 12px}
   .menu-btn{display:flex}
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 0;border-radius:12px;min-height:48px;justify-content:center}
