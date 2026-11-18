@@ -31,9 +31,7 @@ section[id],article[id]{scroll-margin-top:calc(var(--bar) + 8px)}
 .topbar.scrolled .topbar-in{height:54px;margin-top:8px;padding:0 8px 0 14px;width:calc(100% - 24px);max-width:calc(var(--wrap) - 24px);border-radius:999px;background:rgba(150,22,10,.58);border-color:rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,26,56,.22),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px)}
 .topbar-in{height:var(--bar);display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
-.mark{width:28px;height:28px;border-radius:8px;background:var(--navy);display:grid;place-items:center;flex:none}
-.topbar .mark{background:rgba(0,0,0,.25)}
-.mark i,.acc i{display:block;width:14px;height:14px;border-radius:5px;background:var(--yel)}
+.acc i{display:block;width:14px;height:14px;border-radius:5px;background:var(--yel)}
 .brand-t{display:flex;flex-direction:column;line-height:1.1}
 .brand-t b{font-size:15px;font-weight:700;color:#fff}
 .brand-t small{font-size:11px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.06em;text-transform:uppercase}
@@ -378,7 +376,6 @@ details[open] summary{margin-bottom:8px}
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#top" aria-label="OST Changemakers 2026, back to top">
-      <span class="mark" aria-hidden="true"><i></i></span>
       <span class="brand-t"><b>OST Changemakers</b><small>TCG CREST · 2026</small></span>
     </a>
     <nav class="nav" aria-label="Sections"><a href="#about" data-nav="about">About</a><a href="#shess" data-nav="shess">SHESS</a><a href="#schedule" data-nav="schedule">Schedule</a><a href="#speakers" data-nav="speakers">Speakers</a><a href="#participants" data-nav="participants">Participants</a><a href="#places" data-nav="places">Places</a></nav>
