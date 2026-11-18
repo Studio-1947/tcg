@@ -287,6 +287,17 @@ details[open] summary{margin-bottom:8px}
 @media (max-width:999px){.people{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.people{grid-template-columns:repeat(2,1fr);gap:12px}.pcard{padding:8px;border-radius:18px}.pinfo b{font-size:15px}.pinfo span{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.pcard{transition:none}.pcard:hover{transform:none}.pphoto::before{animation:none}}
+/* two endless rows: row 1 moves left → right, row 2 right → left; pauses on hover / keyboard focus */
+.mq{overflow:hidden;margin:0 calc(50% - 50vw);padding:10px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq+.mq{margin-top:12px}
+.mq-track{display:flex;width:max-content;animation:mq-ltr 70s linear infinite}
+.mq.rtl .mq-track{animation-name:mq-rtl}
+.mq-track>.pcard{flex:0 0 clamp(170px,19vw,240px);margin-right:20px}
+.mq:hover .mq-track,.mq:focus-within .mq-track{animation-play-state:paused}
+@keyframes mq-ltr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes mq-rtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.people.is-rows{display:none}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mq{overflow-x:auto}}
 
 /* places */
 .pmap{margin:0 0 36px;background:#fff;border-radius:22px;padding:12px;box-shadow:0 1px 0 var(--line)}
@@ -540,7 +551,7 @@ details[open] summary{margin-bottom:8px}
       <template id="spk-abhik-banerjee"><div class="dlg-head"><img src="img/p-abhik-banerjee.jpg" alt=""><div><p class="when">Fri 27 Nov · 9:50 AM</p><h3>Dr. Abhik Banerjee</h3><p class="role">Team Leader and Associate Professor, RISE, TCG CREST</p></div></div>
         <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Energy &amp; Sustainability</h4><p>The transition towards a sustainable future requires innovative energy technologies, efficient storage solutions, and responsible utilization of natural resources. This talk will explore the evolving energy landscape, highlighting the role of renewable energy, advanced battery technologies, and sustainable materials in enabling a low-carbon economy. It will discuss key scientific and technological challenges in energy storage, alongside emerging opportunities for innovation, emphasising how research, technology development, and industrial translation can accelerate the global transition towards clean and sustainable energy.</p></div><h4 class="lbl">About the speaker</h4><p>Dr. Abhik Banerjee is the Team Leader and Associate Professor at the Research Institute of Sustainable Energy (RISE), TCG CREST. With over 15 years of experience, his research focuses on next-generation batteries, including solid-state, sodium-ion, silicon-based, and lithium/sodium metal anode technologies. His expertise spans materials design, chemical synthesis, advanced characterization, and understanding structure-property-performance relationships to develop safer, higher-energy-density, and faster-charging batteries.</p></template>
     </article></div></div></section><section class="sec" id="participants"><div class="wrap">
-  <div class="split-head"><div><p class="kicker">Changemaker course · 23 to 27 November</p><h2 class="h2">Meet the<br><span class="hl">participants</span></h2></div>
+  <div class="split-head"><div><h2 class="h2">Meet the <span class="hl">participants</span></h2></div>
   <p class="lead">Students and young professionals from around the world. Tap anyone to read their story.</p></div>
   <div class="people"><button class="pcard" data-open="p-sam-mccolgan" aria-label="Sam McColgan, Founder, Cadoc Capital. Read bio">
       <span class="pphoto"><img src="img/cut/p-sam-mccolgan.webp" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
@@ -789,6 +800,26 @@ details[open] summary{margin-bottom:8px}
     hero.addEventListener('pointerleave', function(){ if (!narrow.matches) aim(0, 0); });
     addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);
     narrow.addEventListener('change', reset); calm.addEventListener('change', reset); onScroll();
+  })();
+
+  // participants: 2 endless rows (cards 1–8 left→right, 9–16 right→left); copies are hidden from screen readers and keyboards
+  (function(){
+    var grid = $('.people'); if (!grid) return;
+    var cards = $$('.pcard', grid); if (cards.length < 2) return;
+    var half = Math.ceil(cards.length / 2);
+    [cards.slice(0, half), cards.slice(half)].forEach(function(set, i){
+      var row = document.createElement('div'); row.className = 'mq' + (i ? ' rtl' : '');
+      var track = document.createElement('div'); track.className = 'mq-track';
+      set.forEach(function(c){ track.appendChild(c); });
+      set.forEach(function(c){
+        var copy = c.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true'); copy.tabIndex = -1; copy.removeAttribute('data-open');
+        copy.addEventListener('click', function(){ c.click(); });
+        track.appendChild(copy);
+      });
+      row.appendChild(track); grid.before(row);
+    });
+    grid.classList.add('is-rows');
   })();
 
 })();
