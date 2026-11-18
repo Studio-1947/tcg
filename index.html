@@ -96,13 +96,15 @@ details[open] summary{margin-bottom:8px}
 .facts span{font-size:13px;color:var(--muted);margin-top:4px}
 @media (min-width:900px){
   .hero{min-height:min(94vh,900px);display:flex;flex-direction:column;justify-content:flex-end}
-  .hero-scene{position:absolute;inset:0 max(-60px,calc(50% - 720px)) 0 auto;width:auto;height:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 24%);mask:linear-gradient(90deg,#0000,#000 24%)}
-  .hero-in{padding-top:96px;padding-bottom:40px}
+  /* art in the right half, text in the left half: no overlap */
+  .hero-scene{position:absolute;right:0;bottom:0;margin:0;width:min(50vw,calc(min(94vh,900px) * 1260 / 1785));-webkit-mask:linear-gradient(90deg,#0000,#000 8%);mask:linear-gradient(90deg,#0000,#000 8%)}
+  .hero-in,.facts-wrap{padding-right:calc(50% + 24px)}
+  .hero-in{padding-top:110px;padding-bottom:40px}
   .facts-wrap{padding-bottom:48px}
 }
 @media (max-width:899px){
-  .hero-in{margin-top:calc(min(100vw,620px) * -.31);padding-top:0}
-  .hero h1,.hero-sub{text-shadow:0 2px 16px #5a0a048c}
+  .hero-scene{margin-top:56px}
+  .hero-in{padding-top:8px}
 }
 
 /* quote */
