@@ -105,7 +105,7 @@ details[open] summary{margin-bottom:8px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 
 /* quote */
-.quote{background:var(--navy);color:#fff;padding:64px 0}
+.quote{background:#00452A;color:#fff;padding:64px 0} /* deep green, as on the brochure's quote page */
 .quote blockquote{margin:0 auto;max-width:860px;text-align:center}
 .quote p{font-size:clamp(20px,2.6vw,28px);font-weight:300;line-height:1.45;margin-bottom:16px}
 .quote p::before{content:"\201C";display:block;font-size:64px;line-height:.6;color:var(--yel);font-weight:600;margin-bottom:18px}
@@ -158,12 +158,11 @@ details[open] summary{margin-bottom:8px}
 @media (max-width:640px){.infra-t{display:block}} /* the artwork's own copy gets too small on phones */
 
 /* key facts: four square boxes in a row, joined, alternating yellow and blue */
-.keyfacts{padding:56px 0;background:#fff}
-.kf{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr);max-width:880px}
+/* edge to edge: the four squares span the full screen width, no outer margins or rounding */
+.keyfacts{padding:0;background:#fff}
+.kf{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);width:100vw;margin:0 calc(50% - 50vw)}
 .kf li{--ac:var(--navy);--aa:var(--yel);aspect-ratio:1;background:var(--yel);color:var(--deep)}
 .kf li:nth-child(even){--ac:var(--yel);--aa:var(--navy);background:var(--navy);color:#fff}
-.kf li:first-child{border-radius:var(--r) 0 0 var(--r)}
-.kf li:last-child{border-radius:0 var(--r) var(--r) 0}
 .kf a{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:inherit;text-decoration:none;border-radius:inherit}
 .kf a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .kf b{font-size:clamp(44px,6vw,72px);font-weight:600;line-height:1}
@@ -176,9 +175,8 @@ details[open] summary{margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){.kf-go{transition:none}}
 @media (max-width:640px){
   .kf{grid-template-columns:1fr 1fr}
-  .kf li:first-child{border-radius:var(--r) 0 0 0}.kf li:nth-child(2){border-radius:0 var(--r) 0 0}
-  .kf li:nth-child(3){--ac:var(--yel);--aa:var(--navy);border-radius:0 0 0 var(--r);background:var(--navy);color:#fff}
-  .kf li:last-child{--ac:var(--navy);--aa:var(--yel);border-radius:0 0 var(--r) 0;background:var(--yel);color:var(--deep)}
+  .kf li:nth-child(3){--ac:var(--yel);--aa:var(--navy);background:var(--navy);color:#fff}
+  .kf li:last-child{--ac:var(--navy);--aa:var(--yel);background:var(--yel);color:var(--deep)}
 }
 
 /* leaders */
