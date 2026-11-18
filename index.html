@@ -709,7 +709,7 @@ details[open] summary{margin-bottom:8px}
   var dlg = $('#dlg'), body = $('#dlgC'), last = null;
   function openDlg(id, from){
     var t = document.getElementById(id); if(!t) return;
-    body.innerHTML = ''; body.appendChild(t.content.cloneNode(true)); body.scrollTop = 0;
+    body.replaceChildren(t.content.cloneNode(true)); body.scrollTop = 0;
     var h = $('h3', body); dlg.setAttribute('aria-label', h ? h.textContent : 'Details');
     last = from;
     if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute('open',''); }
