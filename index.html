@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OST Changemakers Programme 2026 · TCG CREST</title>
+<meta name="description" content="OST Changemakers Programme 2026, 23 to 27 November, Kolkata and the Sundarbans. Partnered by SHESS, TCG CREST.">
+<meta name="theme-color" content="#003C7B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#003C7B;--deep:#002651;--ink:#0E1E36;--yel:#FFB419;--red:#C60003;--pale:#ECF1F7;--cream:#FFF4E0;--muted:#55657B;--line:#D9E1EC;--r:16px;--wrap:1160px;--bar:64px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.01em}
+p{margin:0 0 1em}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yel);color:var(--ink);padding:8px 14px;border-radius:8px;z-index:100;font-weight:600}
+.skip:focus{left:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-radius:6px}
+section[id],article[id]{scroll-margin-top:calc(var(--bar) + 8px)}
+
+/* header */
+.topbar{position:sticky;top:0;z-index:50;background:#96160A;color:#fff;border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.topbar.scrolled{border-color:rgba(255,255,255,.12);box-shadow:0 4px 20px rgba(0,0,0,.18)}
+.topbar-in{height:var(--bar);display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--navy);display:grid;place-items:center;flex:none}
+.topbar .mark{background:rgba(0,0,0,.25)}
+.mark i,.acc i{display:block;width:14px;height:14px;border-radius:5px;background:var(--yel)}
+.brand-t{display:flex;flex-direction:column;line-height:1.1}
+.brand-t b{font-size:15px;font-weight:700;color:#fff}
+.brand-t small{font-size:11px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.06em;text-transform:uppercase}
+.nav{display:flex;gap:4px}
+.nav a{font-size:14px;font-weight:500;color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;transition:background .15s,color .15s}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.nav a.on{background:var(--yel);color:var(--ink)}
+.menu-btn,.menu-close{display:none;border:0;background:var(--pale);color:var(--navy);width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;cursor:pointer}
+.topbar .menu-btn{background:rgba(255,255,255,.14);color:#fff}
+.menu-btn svg,.menu-close svg{width:22px;height:22px}
+.drawer{position:fixed;inset:0;z-index:60;background:var(--navy);color:#fff;overflow:auto}
+.drawer-in{padding:20px 24px 40px;max-width:560px;margin:0 auto}
+.drawer .menu-close{display:flex;margin-left:auto;background:rgba(255,255,255,.12);color:#fff}
+.drawer nav{display:flex;flex-direction:column;margin:8px 0 28px}
+.drawer nav a{display:flex;align-items:baseline;gap:16px;color:#fff;text-decoration:none;font-size:28px;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.drawer nav a span{font-size:12px;font-weight:600;color:var(--yel);letter-spacing:.08em}
+.drawer nav a.on{color:var(--yel)}
+.drawer-foot{color:rgba(255,255,255,.7);font-size:14px}
+
+/* type helpers */
+.kicker{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.k-y{color:var(--yel)}
+.h2{font-size:clamp(30px,4.4vw,48px);font-weight:800;color:var(--navy);margin-bottom:18px}
+.hl{color:var(--red)}
+.lead{font-size:17px;color:var(--muted);max-width:62ch}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--yel);color:var(--deep);padding:4px 9px;border-radius:6px}
+.tag-r{background:transparent;color:var(--red);padding:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-y{background:var(--yel);color:var(--deep)}
+.btn-o{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn-o:hover{background:rgba(255,255,255,.1)}
+details summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--pale);font-size:15px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details[open] summary{margin-bottom:8px}
+
+/* hero */
+.hero{position:relative;background:#A8200F;color:#fff;overflow:hidden;isolation:isolate}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.hero-in{padding-top:40px;padding-bottom:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:999px;margin-bottom:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--yel)}
+.hero h1{font-size:clamp(40px,7.2vw,84px);font-weight:300;letter-spacing:-.02em;line-height:1.02;max-width:12ch;margin-bottom:18px}
+.hero h1 span{font-weight:800}
+.hero h1 em{font-style:normal;font-weight:800;display:block;color:var(--yel)}
+.hero-sub{font-size:16px;max-width:44ch;opacity:.92;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts-wrap{padding-bottom:28px}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--r);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.18);overflow:hidden}
+.facts li{padding:18px 16px;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.facts li:first-child{border-left:0}
+.facts b{font-size:32px;font-weight:800;color:var(--navy);line-height:1}
+.facts span{font-size:13px;color:var(--muted);margin-top:4px}
+@media (min-width:900px){
+  .hero{min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:flex-end}
+  .hero-art{position:absolute;inset:0;z-index:-1}
+  .hero-art img{object-position:right center}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(150,22,10,.96) 0%,rgba(150,22,10,.82) 38%,rgba(150,22,10,0) 70%)}
+  .hero-in{padding-top:80px;padding-bottom:56px}
+}
+@media (max-width:899px){
+  .hero-art{display:block;height:min(62vh,520px)}
+  .hero-art img{object-position:center 30%}
+  .hero-in{margin-top:-90px;position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;top:calc(min(62vh,520px) - 200px);height:200px;background:linear-gradient(180deg,rgba(168,32,15,0),#A8200F);z-index:0;pointer-events:none}
+  .hero-in,.facts-wrap{position:relative;z-index:1}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts li:nth-child(3){border-left:0}
+  .facts li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+/* quote */
+.quote{background:var(--navy);color:#fff;padding:64px 0}
+.quote blockquote{margin:0 auto;max-width:860px;text-align:center}
+.quote p{font-size:clamp(20px,2.6vw,28px);font-weight:300;line-height:1.45;margin-bottom:16px}
+.quote p::before{content:"\201C";display:block;font-size:64px;line-height:.6;color:var(--yel);font-weight:800;margin-bottom:18px}
+.quote footer{color:var(--yel);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+
+/* sections */
+.sec{padding:84px 0}
+.sec-pale{background:var(--pale)}
+.sec-navy{background:var(--deep);color:#fff}
+.sec-navy .h2{color:#fff}
+.sec-navy .lead{color:rgba(255,255,255,.8)}
+.split-head{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:end;margin-bottom:36px}
+.split-head .lead{margin:0 0 20px}
+@media (max-width:899px){.sec{padding:60px 0}.split-head{grid-template-columns:1fr;margin-bottom:28px}.split-head .lead{margin:0}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;margin-bottom:56px}
+.mini-stats{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.mini-stats li{background:var(--pale);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;min-width:120px}
+.mini-stats b{font-size:22px;color:var(--navy);font-weight:800;line-height:1.1}
+.mini-stats span{font-size:13px;color:var(--muted)}
+.about-photo{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.acc{position:absolute;top:12px;left:12px;width:28px;height:28px;border-radius:8px;background:var(--navy);display:grid;place-items:center}
+@media (max-width:899px){.about-grid{grid-template-columns:1fr;gap:28px}.about-photo{aspect-ratio:16/10;order:-1}}
+.tabs{display:inline-flex;background:var(--pale);border-radius:999px;padding:4px;margin-bottom:24px}
+.tabs button{border:0;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--navy);padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccard{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ccard-img{background:#F6F6F4;aspect-ratio:2.6/1;overflow:hidden}
+.ccard-img img{width:100%;height:100%;object-fit:cover}
+.ccard-b{padding:20px}
+.ccard h3{font-size:18px;font-weight:700;color:var(--navy);margin:12px 0 10px}
+.ccard p{font-size:15px;color:var(--muted)}
+.ccard details p{margin-top:0}
+@media (max-width:999px){.cards3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.cards3{grid-template-columns:1fr}}
+
+/* gallery */
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,32%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gallery figure{margin:0;scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{font-size:13px;color:var(--muted);padding:10px 14px}
+@media (max-width:640px){.gallery{grid-auto-columns:82%}}
+
+/* leaders */
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px}
+.leader{border-radius:var(--r);overflow:hidden;background:var(--pale);display:flex;flex-direction:column}
+.leader figure{margin:0;aspect-ratio:16/9;overflow:hidden}
+.leader figure img{width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.leader-b{padding:22px 24px 18px}
+.leader h3{font-size:22px;font-weight:800;color:var(--navy)}
+.role{color:var(--red);font-weight:600;font-size:14px;margin:4px 0 12px}
+.leader p:not(.role){font-size:15px;color:var(--muted)}
+@media (max-width:899px){.leaders{grid-template-columns:1fr}}
+
+/* shess */
+.shess-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.shess-photo{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:1/1}
+.shess-photo img{width:100%;height:100%;object-fit:cover}
+.pillars{list-style:none;padding:0;margin:40px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pillars li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:20px;font-weight:600;font-size:16px;line-height:1.35}
+.pillars span{display:block;color:var(--yel);font-size:28px;font-weight:800;margin-bottom:14px}
+.cols2{columns:2;column-gap:48px;color:rgba(255,255,255,.82);font-size:15px}
+.cols2 p{break-inside:avoid}
+@media (max-width:899px){.shess-grid{grid-template-columns:1fr}.shess-photo{aspect-ratio:16/10}.pillars{grid-template-columns:1fr 1fr}.cols2{columns:1}}
+
+/* schedule */
+.daytabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px}
+.daytabs button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;min-height:64px;transition:border-color .15s,background .15s}
+.daytabs button span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.daytabs button b{font-size:16px;color:var(--navy)}
+.daytabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy)}
+.daytabs button[aria-selected=true] span{color:var(--yel)}
+.daytabs button[aria-selected=true] b{color:#fff}
+@media (max-width:760px){.daytabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 20px;padding:0 20px 4px;scrollbar-width:none}.daytabs::-webkit-scrollbar{display:none}.daytabs button{flex:0 0 auto;min-width:118px;scroll-snap-align:start}}
+.day-head{margin-bottom:20px}
+.day-head h3{font-size:clamp(26px,3.4vw,36px);font-weight:800;color:var(--navy)}
+.day-body.has-img{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.day-img{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.day-img img{width:100%;height:100%;object-fit:cover}
+@media (max-width:899px){.day-body.has-img{grid-template-columns:1fr}.day-img{order:-1;aspect-ratio:16/9}}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.timeline li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:12px 0 12px 20px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:19px;width:12px;height:12px;border-radius:4px;background:var(--navy);box-shadow:0 0 0 3px #fff}
+.timeline time{font-size:14px;font-weight:700;color:var(--red);padding-top:2px;white-space:nowrap}
+.timeline b{display:block;font-size:17px;font-weight:600;color:var(--ink);line-height:1.35}
+.who{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted);font-weight:500}
+.who img{width:30px;height:30px;border-radius:9px;object-fit:cover;object-position:top}
+.timeline li.brk{padding-top:6px;padding-bottom:6px}
+.timeline li.brk::before{background:var(--yel);width:10px;height:10px;left:-6px;top:13px}
+.timeline li.brk span{display:inline-block;justify-self:start;background:var(--cream);color:#8A5A00;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+@media (max-width:520px){.timeline li{grid-template-columns:1fr;gap:2px}.timeline li.brk{grid-template-columns:auto 1fr;gap:10px;align-items:center}}
+.trip{display:flex;align-items:center;gap:14px;background:var(--pale);border-radius:var(--r);padding:18px 20px;margin-bottom:18px}
+.trip div:not(.trip-line){display:flex;flex-direction:column}
+.trip span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.trip b{font-size:24px;color:var(--navy);font-weight:800}
+.trip-line{flex:1;display:flex;align-items:center;justify-content:center;color:var(--red);position:relative;min-width:40px}
+.trip-line::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #B8C6D8;z-index:0}
+.trip-line svg{position:relative;background:var(--pale);padding:0 6px;width:34px;height:24px}
+.note{margin-top:16px;color:var(--muted);font-size:15px}
+.note a{font-weight:600}
+
+/* speakers */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{border:1.5px solid #C7D3E3;background:#fff;color:var(--navy);font:inherit;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.spk{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto 1fr;gap:8px;background:transparent}
+.spk[hidden]{display:none}
+.spk-photo{grid-row:1/3;margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#E3E8EF;min-height:230px}
+.spk-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.spk-tile{background:var(--navy);color:#fff;border-radius:var(--r);padding:16px}
+.spk .when{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--yel);margin:0 0 8px}
+.spk h3{font-size:18px;font-weight:800;line-height:1.2}
+.spk .role{color:var(--yel);font-weight:500;font-size:13px;margin:6px 0 0;line-height:1.35}
+.spk.alt .spk-tile{background:var(--yel);color:var(--deep)}
+.spk.alt .when{color:var(--red)}
+.spk.alt .role{color:var(--deep)}
+.spk-talk{background:#fff;border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;border-left:4px solid var(--red)}
+.spk-talk p{font-size:14px;font-weight:600;color:var(--navy);line-height:1.35;margin:6px 0 10px}
+.more-btn{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:var(--red);font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 0;min-height:36px}
+.more-btn svg{width:16px;height:16px}
+@media (max-width:1099px){.speakers{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.speakers{grid-template-columns:1fr}.spk{grid-template-columns:38% 1fr}.spk-photo{min-height:200px}}
+
+/* participants */
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pcard{border:0;padding:0;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.pphoto{position:relative;display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--pale)}
+.pcard.alt .pphoto{background:#EAF3EC}
+.pphoto img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .35s}
+.pcard:hover .pphoto img{transform:scale(1.04)}
+.pinfo{display:flex;flex-direction:column;background:var(--navy);color:#fff;border-radius:var(--r);padding:14px 16px;min-height:112px}
+.pcard.alt .pinfo{background:var(--yel);color:var(--deep)}
+.pinfo small{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--yel)}
+.pcard.alt .pinfo small{color:var(--red)}
+.pinfo b{font-size:18px;font-weight:800;line-height:1.2;margin:4px 0}
+.pinfo span{font-size:13px;opacity:.9;line-height:1.35}
+@media (max-width:999px){.people{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.people{grid-template-columns:repeat(2,1fr);gap:12px}.pinfo{padding:12px;min-height:118px}.pinfo b{font-size:15px}.pinfo span{font-size:12px}}
+
+/* places */
+.places{display:flex;flex-direction:column;gap:28px}
+.place{display:grid;grid-template-columns:1.05fr 1fr;background:#fff;border-radius:22px;overflow:hidden}
+.place.rev figure{order:2}
+.place figure{margin:0;position:relative;min-height:340px}
+.place figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pnum{position:absolute;left:16px;top:16px;background:var(--yel);color:var(--deep);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:8px}
+.place-b{padding:32px}
+.place h3{font-size:clamp(26px,3vw,34px);font-weight:800;color:var(--navy);margin-bottom:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip-s{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--navy);background:var(--pale);padding:6px 10px;border-radius:999px}
+.chip-s svg{width:15px;height:15px;color:var(--red)}
+.pstats{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pstats li{border-top:3px solid var(--red);padding-top:8px;display:flex;flex-direction:column}
+.pstats b{font-size:20px;font-weight:800;color:var(--navy);line-height:1.15}
+.pstats span{font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
+.place-b p{font-size:15px;color:var(--muted)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:18px 0 8px}
+@media (max-width:899px){.place{grid-template-columns:1fr}.place.rev figure{order:0}.place figure{min-height:0;aspect-ratio:16/10}.place-b{padding:22px 20px}}
+
+/* organisers + footer */
+.org{position:relative;background:var(--deep);color:#fff;padding:90px 0;overflow:hidden;isolation:isolate}
+.org-art{position:absolute;top:0;bottom:0;right:0;left:48%;background:url(img/index.jpg) 35% center/cover no-repeat;z-index:-1}
+.org::before{content:"";position:absolute;top:0;bottom:0;left:48%;width:30%;background:linear-gradient(90deg,var(--deep),rgba(0,38,81,0));z-index:0}
+.org .h2{color:#fff}
+.org-in{position:relative;z-index:1}
+@media (min-width:900px){.org-in>*{max-width:560px}}
+.org-in p{max-width:60ch;color:rgba(255,255,255,.86)}
+.org-links{margin-top:28px}
+.foot{background:#001A38;color:rgba(255,255,255,.7);font-size:13px}
+.foot-in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.foot a{color:var(--yel);text-decoration:none;font-weight:600}
+@media (max-width:899px){.org::before{display:none}.org-art{left:0;bottom:auto;height:260px;background-position:30% 40%}.org-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,38,81,0) 40%,var(--deep))}.org{padding-top:250px}}
+
+/* mobile tab bar */
+.tabbar{display:none}
+@media (max-width:899px){
+  .nav{display:none}
+  .topbar{background:#A8200F}
+  .menu-btn{display:flex}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 0;border-radius:12px;min-height:48px;justify-content:center}
+  .tabbar a.on{color:var(--navy);background:var(--pale)}
+  .tabbar a.on svg{color:var(--red)}
+  body{padding-bottom:72px}
+}
+
+/* dialog */
+.dlg{border:0;padding:0;overflow:hidden;border-radius:22px;max-width:640px;width:calc(100% - 32px);max-height:min(86vh,820px);color:var(--ink);box-shadow:0 30px 80px rgba(0,20,50,.35)}
+.dlg::backdrop{background:rgba(0,26,56,.6);backdrop-filter:blur(3px)}
+.dlg-c{padding:28px;overflow:auto;max-height:min(86vh,820px)}
+.dlg-x{position:absolute;top:12px;right:12px;border:0;background:var(--pale);color:var(--navy);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;z-index:2}
+.dlg-head{display:flex;gap:18px;align-items:center;margin-bottom:20px;padding-right:52px}
+.dlg-head img{width:96px;height:120px;border-radius:14px;object-fit:cover;object-position:top;flex:none;background:var(--pale)}
+.dlg-head .when{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+.dlg-head h3{font-size:24px;font-weight:800;color:var(--navy)}
+.dlg-head .role{margin:6px 0 0}
+.dlg-talk{background:var(--cream);border-left:4px solid var(--red);border-radius:12px;padding:16px 18px;margin-bottom:20px}
+.dlg-talk h4{font-size:18px;color:var(--navy);margin:6px 0 10px;line-height:1.3}
+.dlg-talk p{font-size:15px;margin:0}
+.dlg-c>p{font-size:15px;color:var(--muted)}
+@media (max-width:640px){
+  .dlg{width:100%;max-width:none;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:90vh}
+  .dlg-c{max-height:90vh;padding:22px 20px calc(28px + env(safe-area-inset-bottom))}
+  .dlg-head img{width:76px;height:96px}
+  .dlg-head h3{font-size:20px}
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="OST Changemakers 2026, back to top">
+      <span class="mark" aria-hidden="true"><i></i></span>
+      <span class="brand-t"><b>OST Changemakers</b><small>TCG CREST · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections"><a href="#about" data-nav="about">About</a><a href="#shess" data-nav="shess">SHESS</a><a href="#schedule" data-nav="schedule">Schedule</a><a href="#speakers" data-nav="speakers">Speakers</a><a href="#participants" data-nav="participants">Participants</a><a href="#places" data-nav="places">Places</a></nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><span class="sr">Open menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-in">
+    <button class="menu-close" id="menuClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Close menu</span></button>
+    <p class="kicker">Jump to</p>
+    <nav aria-label="Sections (mobile)"><a href="#about" data-nav="about"><span>01</span>About</a><a href="#shess" data-nav="shess"><span>02</span>SHESS</a><a href="#schedule" data-nav="schedule"><span>03</span>Schedule</a><a href="#speakers" data-nav="speakers"><span>04</span>Speakers</a><a href="#participants" data-nav="participants"><span>05</span>Participants</a><a href="#places" data-nav="places"><span>06</span>Places</a></nav>
+    <p class="drawer-foot">23 to 27 November 2026 · Kolkata & the Sundarbans</p>
+  </div>
+</div>
+<main id="main"><section class="hero" id="top">
+  <picture class="hero-art">
+    <source media="(min-width: 900px)" srcset="img/back.jpg">
+    <img src="img/cover.jpg" alt="Paper-collage illustration of a head filled with science and city motifs above the TCG CREST building">
+  </picture>
+  <div class="wrap hero-in">
+    <p class="eyebrow"><span class="dot"></span>23 to 27 November 2026 · Kolkata & the Sundarbans</p>
+    <h1><span>OST</span> Changemakers <em>Programme 2026</em></h1>
+    <p class="hero-sub">Partnered by the School of Health, Environment and Sustainability Studies (SHESS), TCG CREST</p>
+    <div class="cta">
+      <a class="btn btn-y" href="#schedule">See the schedule <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-o" href="#speakers">Meet the speakers</a>
+    </div>
+  </div>
+  <div class="wrap facts-wrap">
+    <ul class="facts">
+      <li><b>5</b><span>days</span></li><li><b>9</b><span>speakers</span></li>
+      <li><b>16</b><span>participants</span></li><li><b>7</b><span>places to visit</span></li>
+    </ul>
+  </div>
+</section><section class="quote"><div class="wrap"><blockquote><p>The future is not some place we are going, but one we are creating. The paths are not to be found, but made. And the activity of making them changes both the maker and the destination.</p><footer>John Sachar</footer></blockquote></div></section><section class="sec" id="about"><div class="wrap">
+  <div class="about-grid">
+    <div>
+      <p class="kicker">TCG CREST University</p>
+      <h2 class="h2">About <span class="hl">TCG CREST</span></h2>
+      <p class="lead">TCG CREST (The Chatterjee Group Centres for Research and Education in Science and Technology) is a UGC (University Grant Commission)-approved deemed university located in Salt Lake, Kolkata, West Bengal. Its uniqueness is in its &quot;reverse trajectory&quot; model. It has built its cutting-edge research centers first in frontier areas of science and then introduced academic programs around them ensuring that translational research is at the very heart of everything it does. The university houses six specialized research centers focusing on distinct and important area of science and technology each addressing a critical frontier of science and technology. The University has now started four (4) Schools to promote PhD and PG education through curated courses and professional courses that generate real-life translational capability among the students.</p>
+      <ul class="mini-stats"><li><b>6</b><span>research centres</span></li><li><b>4</b><span>schools</span></li><li><b>Salt Lake</b><span>Kolkata, West Bengal</span></li></ul>
+    </div>
+    <figure class="about-photo"><img src="img/lattice.jpg" alt="The lattice facade of the TCG CREST building against a blue sky" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Centres and schools">
+    <button role="tab" aria-selected="true" aria-controls="pane-centres" id="tab-centres">Research centres</button>
+    <button role="tab" aria-selected="false" aria-controls="pane-schools" id="tab-schools">Schools</button>
+  </div><div class="cards3 pane" role="tabpanel" id="pane-centres" aria-labelledby="tab-centres"><article class="ccard"><div class="ccard-img"><img src="img/cquere.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">CQuERE</span><h3>Centre for Quantum Engineering, Research and Education</h3><p>CQuERE is a dedicated centre for cutting-edge research in the emerging field of quantum engineering. It aims to train future researchers for academia and industry, keeping in mind the pressing need to foster strong national and international collaborations between the two domains.</p><details><summary>Read more</summary><p>Our vision is to establish CQuERE as a world-class research centre in quantum science and technology by creating a stimulating research environment that combines experiment and theory and brings together researchers in this field from India and abroad.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/cquere.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">IAI</span><h3>Institute of Advancing Intelligence</h3><p>Focussed on AI &amp; Machine Learning (ML), Translational research in Mathematics (TRIM) and Cryptology, the centre is directed towards providing the best possible environment for learning and research in the quantitative, computational, technological and analytical streams.</p></div></article><article class="ccard"><div class="ccard-img"><img src="img/rise.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">RISE</span><h3>Research Institute for Sustainable Energy</h3><p>Next generation energy storage technology, mainly focusing on Na ion battery, light weight battery, solid state battery, battery works at sub zero temperature, lower in cost, supply chain independent and fast charging batteries.</p><details><summary>Read more</summary><p>We couple state of art spectroscopic, microscopic and scattering based characterisations coupled with electrochemistry to solve critical challenges of next generation battery.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/chinta.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">CHINTA</span><h3>Centre for High Impact Neuroscience and Translational Applications</h3><p>CHINTA (Bengali for “thought” or “idea”) is a translational neuroscience research centre established in early 2023, inspired by the vision of Dr. Purnendu Chatterjee and funded by TCG CREST, to address the major public health threat posed by neurodegenerative, neuropsychiatric and neurodevelopmental disorders, especially in India.</p><details><summary>Read more</summary><p>It studies brain disorders, a major public health threat in India, using patient-derived neural stem cells instead of animal models. By using cells from Indian patients, it aims to find population-specific mechanisms and build a cell repository for drug screening. It also promotes collaboration across the physical, computational, engineering and biomedical sciences.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/care.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">CARE</span><h3>Cancer related Advance Research and Education</h3><p>CARE is dedicated to driving transformative advancements in cancer research and care. With a specific focus on translational research and education, we aim to address global challenges in the management and treatment of cancer including India-centric cancers while delving into the nuances of etiology and personalized treatment responses.</p><details><summary>Read more</summary><p>Our multidisciplinary team of world-class researchers, clinicians, and educators is committed to unravelling the complexities of cancer, fostering groundbreaking discoveries, and improving patient outcomes.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/ftsi.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">FTSI</span><h3>Food Technology and Science Institute</h3><p>A state-of-art centre dedicated to pioneering research and education in the realm of food science. With the global population projected to reach 10 billion by 2050, the imperative of delivering high-quality nutrition sustainably for all seems to be an insurmountable challenge.</p><details><summary>Read more</summary><p>Our interdisciplinary team of world-class scientists and researchers is passionately dedicated to advancing this cause through cutting-edge research and innovative solutions, unlocking the hidden potential of natural treasures.</p></details></div></article></div><div class="cards3 pane" role="tabpanel" id="pane-schools" aria-labelledby="tab-schools" hidden><article class="ccard"><div class="ccard-img"><img src="img/shess.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">SHESS</span><h3>School of Health, Environment and Sustainability Studies</h3><p>An interdisciplinary school, integrating frugal healthtech innovation and health data-science to develop evidence-based data-driven climate-resilient public health policies.</p><details><summary>Read more</summary><p>It is focused at the intersection of science &amp; society to address the anthropological barriers, and enable democratisation and diffusion for at-scale sustainable improvement of population health.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/shss.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">SHSS</span><h3>School of Humanities and Social Sciences</h3><p>With its location in Kolkata, SHSS envisions revitalising the city’s legacy of interdisciplinary research, teaching and collaboration by bringing together established and emerging scholars from across India.</p><details><summary>Read more</summary><p>Moving beyond traditional disciplinary boundaries, it introduces thematic clusters that draw on qualitative approaches from History, Anthropology, Sociology, Political Science and Literary Studies. These clusters explore art, science, urban life, society, media and culture, creating fresh opportunities for scholarship, dialogue and collaborative inquiry.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/sns.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">SNS</span><h3>School of Natural Sciences</h3><p>The School of Natural Sciences advances fundamental and translational research with a strong emphasis on interdisciplinary learning and innovation.</p><details><summary>Read more</summary><p>The academic and research initiatives of the school span a wide spectrum of high-impact domains, including sustainable energy solutions, translational neuroscience, cutting-edge cancer research, emerging quantum technologies, and advancements in food science and technology. By fostering collaboration across these areas, we strive to address pressing global challenges and nurture future-ready scientific talent capable of driving progress in health, technology, and sustainability.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/smcs.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">SMCS</span><h3>School of Mathematics and Computer Sciences</h3><p>The School of Mathematics and Computer Sciences leads cutting-edge research and education in pure and applied mathematics, theoretical computer science, artificial intelligence, and data science, building strong foundations for the digital and computational frontiers of the future.</p><details><summary>Read more</summary><p>The school aims to cultivate highly skilled researchers with strong analytical and quantitative capabilities essential for modern science and technology in the areas of Cryptology, Translational Mathematics, and Artificial Intelligence and Machine Learning.</p></details></div></article></div></div></section><section class="sec sec-pale" id="infrastructure"><div class="wrap">
+  <div class="split-head"><div><p class="kicker">Inside the labs</p><h2 class="h2">Research infrastructure</h2></div><p class="lead">It has highly advanced research infrastructure including Quantum Computer, 2-photon Microscopy, Raman Spectroscopy, XRD, Animal lab. etc. Together, TCG CREST University foster a culture of knowledge exchange through joint projects, faculty exchange and international collaborations making TCG CREST one of India&#x27;s most distinctive and research-driven universities.</p></div>
+  <div class="gallery" tabindex="0" aria-label="Research infrastructure photos, scroll sideways"><figure><img src="img/infra1.jpg" alt="Bioreactors in a TCG CREST laboratory" loading="lazy"><figcaption>Bioreactors in a TCG CREST laboratory</figcaption></figure><figure><img src="img/infra2.jpg" alt="Co-localised AFM and Raman spectroscopy setup" loading="lazy"><figcaption>Co-localised AFM and Raman spectroscopy setup</figcaption></figure><figure><img src="img/infra4.jpg" alt="X-ray diffractometer" loading="lazy"><figcaption>X-ray diffractometer</figcaption></figure><figure><img src="img/infra3.jpg" alt="Researchers at a glovebox" loading="lazy"><figcaption>Researchers at a glovebox</figcaption></figure><figure><img src="img/infra5.jpg" alt="Researcher at an ultra-high vacuum system" loading="lazy"><figcaption>Researcher at an ultra-high vacuum system</figcaption></figure></div>
+</div></section><section class="sec" id="leadership"><div class="wrap"><p class="kicker">Leadership</p><h2 class="h2">The people behind TCG CREST</h2><div class="leaders"><article class="leader"><figure><img src="img/founder.jpg" alt="Dr. Purnendu Chatterjee" loading="lazy"></figure><div class="leader-b">
+      <h3>Dr. Purnendu Chatterjee</h3><p class="role">Founder and Chairman of TCG CREST</p><p>Dr. Purnendu Chatterjee is the Founder and Chairman of The Chatterjee Group (TCG) &amp; Chancellor of TCG CREST University. An alumnus of IIT Kharagpur and UC Berkely, and an early believer in the science &amp; technology uniqueness of India, Dr. Chatterjee has been at the forefront of industrialisation in West Bengal. TCG has compiled a highly successful investment record in India in a number of key areas, including: Financial Services, Pharmaceuticals, Life Sciences, Information Technology Services, Software, Engineering, Petrochemicals, Chemicals, and Real Estate. As one of the primary founders of the Indian School of Business, Dr. Chatterjee is passionately committed to promoting Entrepreneurship as the key to India’s economic development. He is a member of the College of Engineering Advisory Board at the University of California, Berkeley.</p><details><summary>Read more</summary><p>TCG CREST University is a non-profit venture of TCG group founded on the principle of “Wealth-to-Knowledge” cycle. Apart from the University in Kolkata, India, TCG CREST is also planning expansion to other cities of India and UK, Japan and other countries.</p></details></div></article><article class="leader"><figure><img src="img/vc.jpg" alt="Prof. Malabika Sarkar" loading="lazy"></figure><div class="leader-b">
+      <h3>Prof. Malabika Sarkar</h3><p class="role">Mentor &amp; Vice-Chancellor of TCG CREST</p><p>She is leading shaping TCG CREST into a research-first university. She was Vice-Chancellor of Ashoka University, Delhi NCR, from 2019 to 2023 and Professor of English. As Principal Advisor and Professor of English at Ashoka University from 2015, she was additionally Ashoka’s first Dean of Faculty and Research (2016-2019) before becoming Vice-Chancellor in 2019. She was First Vice-Chancellor of Presidency University in Kolkata (2011-14), responsible for the transition of the institution from Presidency College (established as Hindu College in 1817) to Presidency University. She was earlier a Professor of English at Jadavpur University, a member of the University Council (1980-85), a panel member of NAAC, and member of other UGC committees.</p><details><summary>Read more</summary><p>An alumna of Cambridge University, later Visiting Fellow and Life Member of Clare Hall College, Cambridge, she was elected a Foundation Fellow at Clare Hall in 2025. Primarily a Miltonist, her academic field is Early Modern Literature and the History of Science, she was the Founder President of the Centre for Studies in Romantic Literature (CSRL) from 1994 to 2018. Her books include Cosmos and Character in Paradise Lost (New York: Palgrave Macmillan, 2012), Moneta’s Veil: Essays on Nineteenth Century Literature (Delhi: Pearson, 2009), The Bengal Club in History (Kolkata: The Bengal Club, 2006) apart from multiple authoritative and scholarly book chapters. She is an invited Fellow of the English Association (FEA), UK, and a member of the International Advisory Board of the journal European Romantic Review.</p></details></div></article></div></div></section><section class="sec sec-navy" id="shess"><div class="wrap">
+  <div class="shess-grid">
+    <div>
+      <p class="kicker k-y">About SHESS</p>
+      <h2 class="h2">School of Health, Environment and Sustainability Studies</h2>
+      <p class="lead">SHESS is an interdisciplinary school at TCG CREST University with a goal to drive sustainable, equitable, at-scale improvement of population health in India and the global south, through driving a Health Systems Transformation (HST) agenda. Guided by a One Health approach, which recognises the interdependence of human health, animal health and the ecosystems they share, SHESS studies health alongside climate change and sustainability. SHESS is influencing the HST agenda through an integrated approach seamlessly connecting four areas:</p>
+    </div>
+    <figure class="shess-photo"><img src="img/field.jpg" alt="A community health worker screening a woman outside a home" loading="lazy"></figure>
+  </div>
+  <ol class="pillars"><li><span>01</span>Frugal healthtech innovation</li><li><span>02</span>Health data-science and disease modelling</li><li><span>03</span>Climate &amp; Environment sciences</li><li><span>04</span>Data-driven, citizen-centric public health policy-making</li></ol>
+  <div class="cols2"><p>Focused on implementation and outcome measurement, SHESS designs policies and programs that work through transfer of agency to last-mile health workers, thus creating permanent community capacity. SHESS is supported by two collaborations: IIT Kharagpur (for Centre of Excellence in Medtech), and Foundation for Innovations in Health (for field immersion, ethnographic understanding and a grounded link to health-system practice).</p><p>Its research trajectories include Cancer (screening to immunobiology), Water, Anti-microbial Resistance, Neglected diseases &amp; Digital twins. The school offers PhD and accepts students for internships and research assistantship. The academic activities include delivery of curated short-term interdisciplinary certificate courses in frontier areas.</p><p>SHESS is conscious of the immorality of health inequity, and its adverse impact on generational poverty and ill-health. SHESS is open to fostering collaborations, learn best practices and co-create policies that will sustain the well-being of people, communities and the environment.</p></div>
+</div></section><section class="sec" id="schedule"><div class="wrap">
+  <div class="split-head"><div><p class="kicker">Programme schedule</p><h2 class="h2">Five days, <span class="hl">23 to 27 November</span></h2></div>
+  <p class="lead">Tap a day to see its sessions. Times are local (IST).</p></div>
+  <div class="daytabs" role="tablist" aria-label="Programme days"><button role="tab" id="dtab-mon" aria-controls="day-mon" aria-selected="true"><span>Day 01</span><b>Mon 23 Nov</b></button><button role="tab" id="dtab-tue" aria-controls="day-tue" aria-selected="false"><span>Day 02</span><b>Tue 24 Nov</b></button><button role="tab" id="dtab-wed" aria-controls="day-wed" aria-selected="false"><span>Day 03</span><b>Wed 25 Nov</b></button><button role="tab" id="dtab-thu" aria-controls="day-thu" aria-selected="false"><span>Day 04</span><b>Thu 26 Nov</b></button><button role="tab" id="dtab-fri" aria-controls="day-fri" aria-selected="false"><span>Day 05</span><b>Fri 27 Nov</b></button></div><div class="day" role="tabpanel" id="day-mon" aria-labelledby="dtab-mon"><div class="day-head"><p class="kicker">Day 01 · Mon 23 Nov</p><h3>India: an enigma</h3></div><div class="day-body"><div><ol class="timeline"><li><time>9:30 AM</time><div><b>Introduction and SHESS</b></div></li><li class="brk"><time>10:20 AM</time><span>Break</span></li><li><time>10:40 AM</time><div><b>India: a historical evolution</b><span class="who"><img src=img/p-projit-bihari-mukharji.jpg alt>Prof. Projit Bihari Mukharji</span></div></li><li><time>11:30 AM</time><div><b>Partition, refugees and a new Bengali identity</b><span class="who"><img src=img/p-sumallya-mukhopadhyay.jpg alt>Dr. Sumallya Mukhopadhyay</span></div></li><li><time>12:15 PM</time><div><b>Health diplomacy: the Indian experience</b><span class="who"><img src=img/p-rushali-saha.jpg alt>Ms. Rushali Saha</span></div></li><li class="brk"><time>1:00 PM</time><span>Lunch</span></li><li><time>1:50 PM</time><div><b>Discussion</b></div></li><li><time>2:30 PM</time><div><b>Setting the context: Sundarbans</b><span class="who"><img src=img/p-bibaswan-basu.jpg alt>Dr. Bibaswan Basu</span></div></li><li class="brk"><time>3:00 PM</time><span>Coffee</span></li><li><time>3:10 PM</time><div><b>Visit to TCG Centres</b></div></li></ol></div></div></div><div class="day" role="tabpanel" id="day-tue" aria-labelledby="dtab-tue" hidden><div class="day-head"><p class="kicker">Day 02 · Tue 24 Nov</p><h3>Sunderbans, the hungry tide</h3></div><div class="day-body has-img"><div><div class="trip"><div><span>Depart</span><b>6:30 AM</b></div><div class="trip-line" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/></svg></div><div><span>Return</span><b>~7:30 PM</b></div></div><p class="note">Full-day field visit to the Sundarbans. <a href="#place-the-sundarbans">Read about the Sundarbans</a></p></div><figure class="day-img"><img src="img/mangrove.jpg" alt="" loading="lazy"></figure></div></div><div class="day" role="tabpanel" id="day-wed" aria-labelledby="dtab-wed" hidden><div class="day-head"><p class="kicker">Day 03 · Wed 25 Nov</p><h3>Kolkata, a kaleidoscope</h3></div><div class="day-body"><div><ol class="timeline"><li><time>9:00 AM</time><div><b>Palimpsest City: Kolkata&#x27;s pasts and futures</b><span class="who"><img src=img/p-jayanta-sengupta.jpg alt>Prof. Jayanta Sengupta</span></div></li><li><time>9:45 AM</time><div><b>Art, labour and life in Indian folk traditions</b><span class="who"><img src=img/p-sneha-bhattacharyya.jpg alt>Ms. Sneha Bhattacharyya</span></div></li><li class="brk"><time>10:25 AM</time><span>Coffee</span></li><li><time>10:40 AM</time><div><b>Chau dance performance</b></div></li><li><time>11:20 AM</time><div><b>Discussion</b></div></li><li><time>12:00 PM</time><div><b>Quantum research at CQuERE, TCG CREST</b><span class="who"><img src=img/p-srinivasa-prasannaa.jpg alt>Dr. Srinivasa Prasannaa</span></div></li><li class="brk"><time>12:45 PM</time><span>Lunch</span></li><li><time>1:30 PM</time><div><b>Kolkata visit, till 6:30 PM</b></div></li></ol></div></div></div><div class="day" role="tabpanel" id="day-thu" aria-labelledby="dtab-thu" hidden><div class="day-head"><p class="kicker">Day 04 · Thu 26 Nov</p><h3>IIT, a nation&#x27;s aspiration</h3></div><div class="day-body has-img"><div><div class="trip"><div><span>Depart</span><b>7:15 AM</b></div><div class="trip-line" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/></svg></div><div><span>Return</span><b>8:00 PM</b></div></div><ol class="timeline"><li><time></time><div><b>Frontiers of healthtech research at IIT Kgp</b><span class="who">Prof. Suman Chakraborty and team</span></div></li><li><time></time><div><b>Visit to research laboratories</b></div></li></ol><p class="note">Full-day visit to IIT Kharagpur. <a href="#place-iit-kharagpur">Read about IIT Kharagpur</a></p></div><figure class="day-img"><img src="img/iit2.jpg" alt="" loading="lazy"></figure></div></div><div class="day" role="tabpanel" id="day-fri" aria-labelledby="dtab-fri" hidden><div class="day-head"><p class="kicker">Day 05 · Fri 27 Nov</p><h3>TCG sums it all up</h3></div><div class="day-body has-img"><div><ol class="timeline"><li><time>9:00 AM</time><div><b>A perspective on fragile geography</b><span class="who"><img src=img/p-dipayan-dey.jpg alt>Dr. Dipayan Dey</span></div></li><li><time>9:50 AM</time><div><b>Energy and sustainability</b><span class="who"><img src=img/p-abhik-banerjee.jpg alt>Dr. Abhik Banerjee</span></div></li><li class="brk"><time>10:30 AM</time><span>Coffee</span></li><li><time>10:45 AM</time><div><b>Workshop</b></div></li><li><time>11:35 AM</time><div><b>Workshop, collaborations and projects</b></div></li><li class="brk"><time>12:30 PM</time><span>Lunch</span></li><li><time>1:00 PM</time><div><b>Drawing a close</b><span class="who"><img src=img/p-anirban-chakraborty.jpg alt>Dr. Anirban Chakraborty</span></div></li><li><time>1:15 PM</time><div><b>Certification ceremony</b><span class="who"><img src=img/p-malabika-sarkar.jpg alt>Prof. Malabika Sarkar</span></div></li><li><time>1:45 PM</time><div><b>Kolkata tour</b></div></li></ol></div><figure class="day-img"><img src="img/victoria2.jpg" alt="" loading="lazy"></figure></div></div></div></section><section class="sec sec-pale" id="speakers"><div class="wrap">
+  <div class="split-head"><div><p class="kicker">Speakers</p><h2 class="h2">Voices across <span class="hl">five days</span></h2></div>
+  <p class="lead">Researchers, practitioners and changemakers sharing their work with us across five days in Kolkata and the Sundarbans.</p></div>
+  <div class="chips" role="group" aria-label="Filter speakers by day">
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="mon">Mon 23</button><button aria-pressed="false" data-f="wed">Wed 25</button><button aria-pressed="false" data-f="fri">Fri 27</button>
+  </div>
+  <div class="speakers"><article class="spk" data-day="mon">
+      <figure class="spk-photo"><img src="img/p-projit-bihari-mukharji.jpg" alt="Prof. Projit Bihari Mukharji" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+      <div class="spk-tile"><p class="when">Mon 23 Nov · 10:40 AM</p><h3>Prof. Projit Bihari Mukharji</h3><p class="role">Dean, School of Humanities and Social Sciences, TCG CREST</p></div>
+      <div class="spk-talk"><span class="tag tag-r">The talk</span><p>Medicine as Metonym: India between Traditions and Modernities</p>
+        <button class="more-btn" data-open="spk-projit-bihari-mukharji">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <template id="spk-projit-bihari-mukharji"><div class="dlg-head"><img src="img/p-projit-bihari-mukharji.jpg" alt=""><div><p class="when">Mon 23 Nov · 10:40 AM</p><h3>Prof. Projit Bihari Mukharji</h3><p class="role">Dean, School of Humanities and Social Sciences, TCG CREST</p></div></div>
+        <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Medicine as Metonym: India between Traditions and Modernities</h4><p>The lecture will use the history of medicine as a metonym for the history of India as a whole. It will especially attend to the mutually co-constitutive relationship between traditions and modernities as it shapes the uniqueness of the Indian predicament.</p></div><h4 class="lbl">About the speaker</h4><p>Projit Bihari Mukharji is presently Dean of the School of Humanities &amp; Social Sciences at Crest. He obtained his PhD from the University of London and previously taught in the UK, US and Canada. He specializes in the history of science, has published widely, and has received several prestigious awards and fellowships, including a Guggenheim Fellowship in 2023.</p></template>
+    </article><article class="spk alt" data-day="mon">
+      <figure class="spk-photo"><img src="img/p-sumallya-mukhopadhyay.jpg" alt="Dr. Sumallya Mukhopadhyay" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+      <div class="spk-tile"><p class="when">Mon 23 Nov · 11:30 AM</p><h3>Dr. Sumallya Mukhopadhyay</h3><p class="role">Assistant Professor, NIT Silchar</p></div>
+      <div class="spk-talk"><span class="tag tag-r">The talk</span><p>Mapping out the 1947 Partition: Refugees and the Emergence of a New Bengali Cultural Identity</p>
+        <button class="more-btn" data-open="spk-sumallya-mukhopadhyay">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <template id="spk-sumallya-mukhopadhyay"><div class="dlg-head"><img src="img/p-sumallya-mukhopadhyay.jpg" alt=""><div><p class="when">Mon 23 Nov · 11:30 AM</p><h3>Dr. Sumallya Mukhopadhyay</h3><p class="role">Assistant Professor, NIT Silchar</p></div></div>
+        <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Mapping out the 1947 Partition: Refugees and the Emergence of a New Bengali Cultural Identity</h4><p>The talk traces the historical trajectory of the bifurcation of undivided Bengal in 1947 (into East Pakistan and West Bengal), with an eye on how the division was essentially possible owing to the partitioning of minds between different communities; how the grim perception of irreconcilable differences between Muslims and Hindus sheds light on the process of partitioning that enacted one of the most poignant human tragedies. It will also focus on how unabated migration of refugees led to sequestration but how they also emerged as new socio-cultural and political actors who transformed everyday life in West Bengal. How Kolkata became the locus of desire, conflict, passion, and memory for innumerable individuals who crossed borders as a result of the 1947 Partition.</p></div><h4 class="lbl">About the speaker</h4><p>Sumallya is an Assistant Professor in the Department of Humanities and Social Sciences, National Institute of Technology Silchar, Assam. He serves as the Vice President of the Oral History Association of India and the Asian Representative in the International Oral History Association. He was the Curator of Oral Histories at the Partition Museum, Delhi, India and the Lead Research Associate of the Oral History Project of the Virtual-Kolkata Partition Museum (virtual-kolkata-partition-museum.org). Along with Aiswarya Sanath, he is the editor of the book, Understanding Oral History in India (Palgrave Macmillan, Forthcoming 2027).</p></template>
+    </article><article class="spk" data-day="mon">
+      <figure class="spk-photo"><img src="img/p-rushali-saha.jpg" alt="Ms. Rushali Saha" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+      <div class="spk-tile"><p class="when">Mon 23 Nov · 12:15 PM</p><h3>Ms. Rushali Saha</h3><p class="role">Asia Desk Team Lead, Horizon Intelligence</p></div>
+      <div class="spk-talk"><span class="tag tag-r">The talk</span><p>Health Diplomacy in a Fractured World: The Indian Experience</p>
+        <button class="more-btn" data-open="spk-rushali-saha">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <template id="spk-rushali-saha"><div class="dlg-head"><img src="img/p-rushali-saha.jpg" alt=""><div><p class="when">Mon 23 Nov · 12:15 PM</p><h3>Ms. Rushali Saha</h3><p class="role">Asia Desk Team Lead, Horizon Intelligence</p></div></div>
+        <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Health Diplomacy in a Fractured World: The Indian Experience</h4><p>We examine health as a critical pillar of human security, geopolitical leverage, and global public goods. The talk will analyze Global Health Diplomacy in a Changing Multilateral System, highlighting how systemic fragmentation, vaccine nationalism, and geopolitical fault lines challenge traditional international cooperation and the authority of global health governance bodies. It will then underscore the central role of States, acting as both sovereign regulators and primary diplomatic actors, in balancing domestic health security with international obligations. Finally, the lecture will focus on India&#x27;s unique health diplomacy experience, evaluating its successes, critical missteps, systemic failures, and moments where geopolitical ambitions outpaced domestic healthcare capacities.</p></div><h4 class="lbl">About the speaker</h4><p>Rushali Saha serves as the Asia Desk Team Lead at Horizon Intelligence, a Belgium-based threat intelligence firm, and is an independent researcher specialising in Indo-Pacific geopolitics. She was also a Maitri Fellow at the United States Studies Centre at the University of Sydney, supported by the Centre for Australia-India Relations and a South Asian Voices fellow at the Stimson Centre in Washington D.C. A regular foreign affairs columnist, her work focuses on the intersection of Indian foreign policy and regional security dynamics.</p></template>
+    </article><article class="spk alt" data-day="mon">
+      <figure class="spk-photo"><img src="img/p-bibaswan-basu.jpg" alt="Dr. Bibaswan Basu" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+      <div class="spk-tile"><p class="when">Mon 23 Nov · 2:30 PM</p><h3>Dr. Bibaswan Basu</h3><p class="role">Academic Coordinator, SHESS Board Member, Foundation for Innovations in Health</p></div>
+      <div class="spk-talk"><span class="tag tag-r">The talk</span><p>Democratizing healthcare through transfer of agency to the last mile</p>
+        <button class="more-btn" data-open="spk-bibaswan-basu">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <template id="spk-bibaswan-basu"><div class="dlg-head"><img src="img/p-bibaswan-basu.jpg" alt=""><div><p class="when">Mon 23 Nov · 2:30 PM</p><h3>Dr. Bibaswan Basu</h3><p class="role">Academic Coordinator, SHESS Board Member, Foundation for Innovations in Health</p></div></div>
+        <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Democratizing healthcare through transfer of agency to the last mile</h4><p>The Sundarbans, the world’s largest delta and mangrove forest, faces significant healthcare challenges shaped by geographical isolation, ecological fragility and climate vulnerability. The Foundation for Innovations in Health (FIH) operates a purpose-modified motorboat as a Floating Digital Clinic, bringing essential healthcare to underserved communities. The model integrates the training of rural youth as community health workers (CHW); task-shifting from doctors to CHW; and the deployment of frugal, deep-science technologies to deliver health awareness, population-level screening and primary healthcare. Anchored in data-driven practices, integrity and regularity, it disrupts barriers of geography, culture, cost and access through a people-centred, technology-enabled, sustainable and scalable health systems transformation model.</p></div><h4 class="lbl">About the speaker</h4><p>Dr. Basu has twelve years of teaching experience, along with nine years of experience in the development sector, focusing on Healthcare, Education and Livelihood. His core domain of work includes allied health professional (AHP) education, and improving access to data-driven, evidence-based, technology-enabled, culturally congruent primary care and public health for underserved rural communities.</p></template>
+    </article><article class="spk" data-day="wed">
+      <figure class="spk-photo"><img src="img/p-jayanta-sengupta.jpg" alt="Prof. Jayanta Sengupta" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+      <div class="spk-tile"><p class="when">Wed 25 Nov · 9:00 AM</p><h3>Prof. Jayanta Sengupta</h3><p class="role">Historian of modern India</p></div>
+      <div class="spk-talk"><span class="tag tag-r">The talk</span><p>Palimpsest City: Reading Kolkata&#x27;s Pasts for Its Futures</p>
+        <button class="more-btn" data-open="spk-jayanta-sengupta">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <template id="spk-jayanta-sengupta"><div class="dlg-head"><img src="img/p-jayanta-sengupta.jpg" alt=""><div><p class="when">Wed 25 Nov · 9:00 AM</p><h3>Prof. Jayanta Sengupta</h3><p class="role">Historian of modern India</p></div></div>
+        <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Palimpsest City: Reading Kolkata&#x27;s Pasts for Its Futures</h4><p>Kolkata has long imagined itself as India&#x27;s intellectual capital, yet its knowledge economy was never a single golden age. This talk reads the city as a palimpsest: colonial institutions of knowing written over by Bengali reform, art and science, then overwritten again by deindustrialisation, famine, partition, and the ever-elusive promise of a technology hub. Moving across these layers through images from the city&#x27;s archives and museums, it asks what has held Kolkata back, and what its pasts might offer its futures.</p></div><h4 class="lbl">About the speaker</h4><p>Jayanta Sengupta is a historian of modern India. Educated at Presidency College and the University of Calcutta, he received his PhD from the University of Cambridge. He taught for over two decades at Jadavpur University, Kolkata, and the University of Notre Dame, and held visiting appointments at universities in the USA, UK, Germany, and India. He served as Director of the Victoria Memorial Hall, the Indian Museum, the Anthropological Survey of India, and the Alipore Museum. His books include At the Margins: Discourses of Development, Democracy and Regionalism in Orissa (2015), Those Noble Edifices: The Raj Bhavans of Bengal (2019), and The Long History of Partition in Bengal: Event, Memory, Representations (co-edited, 2024).</p></template>
+    </article><article class="spk alt" data-day="wed">
+      <figure class="spk-photo"><img src="img/p-sneha-bhattacharyya.jpg" alt="Ms. Sneha Bhattacharyya" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+      <div class="spk-tile"><p class="when">Wed 25 Nov · 9:45 AM</p><h3>Ms. Sneha Bhattacharyya</h3><p class="role">Secretary, Contact Base</p></div>
+      <div class="spk-talk"><span class="tag tag-r">The talk</span><p>The Live and the Lived: Art, Labour and Life in Indian Folk Traditions</p>
+        <button class="more-btn" data-open="spk-sneha-bhattacharyya">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <template id="spk-sneha-bhattacharyya"><div class="dlg-head"><img src="img/p-sneha-bhattacharyya.jpg" alt=""><div><p class="when">Wed 25 Nov · 9:45 AM</p><h3>Ms. Sneha Bhattacharyya</h3><p class="role">Secretary, Contact Base</p></div></div>
+        <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>The Live and the Lived: Art, Labour and Life in Indian Folk Traditions</h4><p>The talk explores the intertwined worlds of art, labour and everyday life in India&#x27;s folk traditions, examining how artistic practices transcend the binaries of passion and profession, creativity and livelihood. Drawing on lived experiences of folk artists, it reflects on the labour, skill, knowledge, identity and resilience that sustain these living traditions. It invites participants to look beyond art as performance or aesthetic expression and understand it as a way of life.</p></div><h4 class="lbl">About the speaker</h4><p>Sneha is the Secretary of Contact Base (www.banglanatak.com), a foundation working at the intersection of culture and development. Her work focuses on strengthening the creative economy through cultural entrepreneurship, fostering inclusive growth, advancing women&#x27;s agency, and enhancing livelihoods across rural and indigenous communities. Sneha is a fellow of the European Union&#x27;s residential programme on Culture and SDG, and worked as a Research Executive at the Indian Institute of Management Calcutta.</p></template>
+    </article><article class="spk" data-day="wed">
+      <figure class="spk-photo"><img src="img/p-srinivasa-prasannaa.jpg" alt="Dr. Srinivasa Prasannaa" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+      <div class="spk-tile"><p class="when">Wed 25 Nov · 12:00 PM</p><h3>Dr. Srinivasa Prasannaa</h3><p class="role">Faculty member, CQuERE, TCG CREST</p></div>
+      <div class="spk-talk"><span class="tag tag-r">The talk</span><p>Quantum Science and Technology: Introduction to Research at CQuERE, TCG CREST</p>
+        <button class="more-btn" data-open="spk-srinivasa-prasannaa">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <template id="spk-srinivasa-prasannaa"><div class="dlg-head"><img src="img/p-srinivasa-prasannaa.jpg" alt=""><div><p class="when">Wed 25 Nov · 12:00 PM</p><h3>Dr. Srinivasa Prasannaa</h3><p class="role">Faculty member, CQuERE, TCG CREST</p></div></div>
+        <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Quantum Science and Technology: Introduction to Research at CQuERE, TCG CREST</h4><p>Quantum science and technology is an emerging field with the potential to transform computing, communication, and sensing. In this talk, we will introduce some of the fundamental ideas underlying quantum technologies, discuss their potential applications, and provide an overview of the ongoing research activities at CQuERE, TCG CREST. The talk is intended for a broad audience and does not assume any prior knowledge of quantum physics.</p></div><h4 class="lbl">About the speaker</h4><p>Prasannaa completed his PhD from the Indian Institute of Astrophysics, Bangalore, in 2018. After a postdoc at the Physical Research Laboratory (ISRO), Ahmedabad, he joined CQuERE, TCG CREST as a faculty member in 2020. His main research interests are quantum algorithms and quantum computing, and their applications to quantum chemistry.</p></template>
+    </article><article class="spk alt" data-day="fri">
+      <figure class="spk-photo"><img src="img/p-dipayan-dey.jpg" alt="Dr. Dipayan Dey" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+      <div class="spk-tile"><p class="when">Fri 27 Nov · 9:00 AM</p><h3>Dr. Dipayan Dey</h3><p class="role">Environmental biotechnologist; Chair, South Asian Forum for Environment</p></div>
+      <div class="spk-talk"><span class="tag tag-r">The talk</span><p>Locally-led adaptations for building climate resilience in vulnerable agrarians of Sunderbans</p>
+        <button class="more-btn" data-open="spk-dipayan-dey">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <template id="spk-dipayan-dey"><div class="dlg-head"><img src="img/p-dipayan-dey.jpg" alt=""><div><p class="when">Fri 27 Nov · 9:00 AM</p><h3>Dr. Dipayan Dey</h3><p class="role">Environmental biotechnologist; Chair, South Asian Forum for Environment</p></div></div>
+        <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Locally-led adaptations for building climate resilience in vulnerable agrarians of Sunderbans</h4></div><h4 class="lbl">About the speaker</h4><p>Dr Dipayan Dey is an environmental biotechnologist with comprehensive experience in locally-led adaptation and sustainable climate initiatives in South Asian ecoregion. He has successfully led collaborative action-research with several UN Organizations including UNDP, UN-DESA, World Bank, GIZ, IUCN etc. towards conservation planning and responsible resource management at community-ecosystem interface. He is the Chair at South Asian Forum for Environment [SAFE], a major stakeholder in UN Environment. He has pioneered climate resilient agro-technology and Global Food Alliance for Future of Food as international facilitator. His interest is sustainable resource economics and geodesic resilience paradigm in global south.</p></template>
+    </article><article class="spk" data-day="fri">
+      <figure class="spk-photo"><img src="img/p-abhik-banerjee.jpg" alt="Dr. Abhik Banerjee" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
+      <div class="spk-tile"><p class="when">Fri 27 Nov · 9:50 AM</p><h3>Dr. Abhik Banerjee</h3><p class="role">Team Leader and Associate Professor, RISE, TCG CREST</p></div>
+      <div class="spk-talk"><span class="tag tag-r">The talk</span><p>Energy &amp; Sustainability</p>
+        <button class="more-btn" data-open="spk-abhik-banerjee">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <template id="spk-abhik-banerjee"><div class="dlg-head"><img src="img/p-abhik-banerjee.jpg" alt=""><div><p class="when">Fri 27 Nov · 9:50 AM</p><h3>Dr. Abhik Banerjee</h3><p class="role">Team Leader and Associate Professor, RISE, TCG CREST</p></div></div>
+        <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Energy &amp; Sustainability</h4><p>The transition towards a sustainable future requires innovative energy technologies, efficient storage solutions, and responsible utilization of natural resources. This talk will explore the evolving energy landscape, highlighting the role of renewable energy, advanced battery technologies, and sustainable materials in enabling a low-carbon economy. It will discuss key scientific and technological challenges in energy storage, alongside emerging opportunities for innovation, emphasising how research, technology development, and industrial translation can accelerate the global transition towards clean and sustainable energy.</p></div><h4 class="lbl">About the speaker</h4><p>Dr. Abhik Banerjee is the Team Leader and Associate Professor at the Research Institute of Sustainable Energy (RISE), TCG CREST. With over 15 years of experience, his research focuses on next-generation batteries, including solid-state, sodium-ion, silicon-based, and lithium/sodium metal anode technologies. His expertise spans materials design, chemical synthesis, advanced characterization, and understanding structure-property-performance relationships to develop safer, higher-energy-density, and faster-charging batteries.</p></template>
+    </article></div></div></section><section class="sec" id="participants"><div class="wrap">
+  <div class="split-head"><div><p class="kicker">Changemaker course · 23 to 27 November</p><h2 class="h2">Meet the <span class="hl">participants</span></h2></div>
+  <p class="lead">Students and young professionals from around the world. Tap anyone to read their story.</p></div>
+  <div class="people"><button class="pcard" data-open="p-sam-mccolgan" aria-label="Sam McColgan, Founder, Cadoc Capital. Read bio">
+      <span class="pphoto"><img src="img/p-sam-mccolgan.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 01</small><b>Sam McColgan</b><span>Founder, Cadoc Capital</span></span></button>
+      <template id="p-sam-mccolgan"><div class="dlg-head"><img src="img/p-sam-mccolgan.jpg" alt=""><div><p class="when">Participant 01</p><h3>Sam McColgan</h3><p class="role">Founder, Cadoc Capital</p></div></div><h4 class="lbl">About</h4><p>Sam McColgan is the founder of Cadoc Capital, an investment fund that backs small, overlooked listed companies around the world. He began his career working in various engineering, strategy, and sustainability roles at Skanska before moving into investing. He completed his MBA at Stanford Graduate School of Business in 2026. Originally from Wales, Sam lives in Japan with his wife and their two young sons.</p></template><button class="pcard alt" data-open="p-journey" aria-label="Journey, Product Design Engineer. Read bio">
+      <span class="pphoto"><img src="img/p-journey.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 02</small><b>Journey</b><span>Product Design Engineer</span></span></button>
+      <template id="p-journey"><div class="dlg-head"><img src="img/p-journey.jpg" alt=""><div><p class="when">Participant 02</p><h3>Journey</h3><p class="role">Product Design Engineer</p></div></div><h4 class="lbl">About</h4><p>Journey is a Product Design Engineer with a background in medical and therapeutic devices. With a B.S. in Biomechanical Engineering and an M.S. in Earth Systems, she strives to learn how the human body and the environment work, and how they impact each other. Through her studies, she recognized how countries differed in how they would prioritize the resources used versus the waste produced in development. Her goal is to design ways to improve the quality of living while reducing our footprint on the world around us.</p></template><button class="pcard" data-open="p-linda-zhang" aria-label="Linda Zhang, MBA candidate, Stanford GSB. Read bio">
+      <span class="pphoto"><img src="img/p-linda-zhang.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 03</small><b>Linda Zhang</b><span>MBA candidate, Stanford GSB</span></span></button>
+      <template id="p-linda-zhang"><div class="dlg-head"><img src="img/p-linda-zhang.jpg" alt=""><div><p class="when">Participant 03</p><h3>Linda Zhang</h3><p class="role">MBA candidate, Stanford GSB</p></div></div><h4 class="lbl">About</h4><p>Linda Zhang, from Tianjin, China, is pursuing a master&#x27;s degree in business administration at Stanford Graduate School of Business. She graduated magna cum laude from Duke University with highest distinction in public policy and received the Forever Duke Student Leadership Award and the Duke Cornerstone Award. Linda aspires to support and develop innovative education systems globally. She helped launch new universities where she served as the chief of staff at Nigerian University of Technology and Management, and advised on the launch of Duke Kunshan University in China. She also worked at the Ministry of Education in Sierra Leone, where she focused on international partnerships and data strategies to improve foundational literacy rates. Linda has worked with Siemens on apprenticeship programs, and was a world-traveling private teacher. She started her career at McKinsey &amp; Company, where she served education clients across the United States, Middle East, and Africa. Linda is also pursuing a joint master&#x27;s degree in public administration at Harvard Kennedy School.</p></template><button class="pcard alt" data-open="p-junior-mbangala" aria-label="Junior Mbangala, Economic geographer, PhD candidate, University of Oxford. Read bio">
+      <span class="pphoto"><img src="img/p-junior-mbangala.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 04</small><b>Junior Mbangala</b><span>Economic geographer, PhD candidate, University of Oxford</span></span></button>
+      <template id="p-junior-mbangala"><div class="dlg-head"><img src="img/p-junior-mbangala.jpg" alt=""><div><p class="when">Participant 04</p><h3>Junior Mbangala</h3><p class="role">Economic geographer, PhD candidate, University of Oxford</p></div></div><h4 class="lbl">About</h4><p>Junior Mbangala is an economic geographer pursuing a PhD at the University of Oxford. His research focuses on energy systems and urban sustainability. He holds a Master&#x27;s degree in Public Policy from Maastricht University and a Master&#x27;s degree in Environmental Change and Management from the University of Oxford. He has worked in Geneva at the World Trade Organization (WTO), focusing on the links between trade and the environment, and in New York at the United Nations, working on climate diplomacy.</p></template><button class="pcard" data-open="p-zeynep-hira-ogur" aria-label="Zeynep Hira Ogur, DPhil researcher, University of Oxford. Read bio">
+      <span class="pphoto"><img src="img/p-zeynep-hira-ogur.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 05</small><b>Zeynep Hira Ogur</b><span>DPhil researcher, University of Oxford</span></span></button>
+      <template id="p-zeynep-hira-ogur"><div class="dlg-head"><img src="img/p-zeynep-hira-ogur.jpg" alt=""><div><p class="when">Participant 05</p><h3>Zeynep Hira Ogur</h3><p class="role">DPhil researcher, University of Oxford</p></div></div><h4 class="lbl">About</h4><p>Zeynep Hira Ogur is a DPhil researcher in Sustainable Urban Development at the University of Oxford (St. Catherine&#x27;s College) and an EU policy specialist with extensive technical project coordination experience. Her doctoral research investigates the role of the state in shaping housing markets, focusing on regulatory mechanisms, institutional conditions, and implementation trajectories through a comparative analysis of Berlin and Vienna.</p><p>Committed to bridging rigorous academic research with actionable public policy, Hira is an active contributor to the United Nations Academic Impact (UNAI) SDG Policy Briefs Community of Practice, where she collaborates on frameworks addressing housing access, affordability, and equity. Blending over six years of high-level interdisciplinary project management across complex international developments, her broader career objective is to work as a policy advisor supporting supranational bodies, national, and municipal governments in designing and implementing robust, equitable urban policies.</p></template><button class="pcard alt" data-open="p-monique-bouchard-driedger" aria-label="Monique Bouchard-Driedger, DPhil candidate, University of Oxford. Read bio">
+      <span class="pphoto"><img src="img/p-monique-bouchard-driedger.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 06</small><b>Monique Bouchard-Driedger</b><span>DPhil candidate, University of Oxford</span></span></button>
+      <template id="p-monique-bouchard-driedger"><div class="dlg-head"><img src="img/p-monique-bouchard-driedger.jpg" alt=""><div><p class="when">Participant 06</p><h3>Monique Bouchard-Driedger</h3><p class="role">DPhil candidate, University of Oxford</p></div></div><h4 class="lbl">About</h4><p>Monique Bouchard-Driedger is a DPhil candidate at the University of Oxford researching the intersection of urban development, municipal governance, and land value capture. Drawing on policy and stakeholder relations experience across the public, private, and non-profit sectors, her work explores how institutional capacities and actor coalitions shape urban outcomes in Metro Vancouver. Monique holds an MA in Political Science from the University of Toronto and a BA in Business Administration from Trinity Western University.</p></template><button class="pcard" data-open="p-nikhila" aria-label="Nikhila, Master&#x27;s student, Stanford University. Read bio">
+      <span class="pphoto"><img src="img/p-nikhila.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 07</small><b>Nikhila</b><span>Master&#x27;s student, Stanford University</span></span></button>
+      <template id="p-nikhila"><div class="dlg-head"><img src="img/p-nikhila.jpg" alt=""><div><p class="when">Participant 07</p><h3>Nikhila</h3><p class="role">Master&#x27;s student, Stanford University</p></div></div><h4 class="lbl">About</h4><p>Hi, I&#x27;m Nikhila, a master&#x27;s student in Sustainable Design and Construction at Stanford University. Born and raised in Andhra Pradesh, India, I am a first-generation college student with a strong passion for the construction industry. I am particularly interested in exploring how we can make the built environment more sustainable and impactful.</p><p>I come from a close-knit family and have a younger sister. A fun fact about me is that I can write with both hands!</p></template><button class="pcard alt" data-open="p-haju-lee" aria-label="Haju Lee, Undergraduate, Taejae University. Read bio">
+      <span class="pphoto"><img src="img/p-haju-lee.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 08</small><b>Haju Lee</b><span>Undergraduate, Taejae University</span></span></button>
+      <template id="p-haju-lee"><div class="dlg-head"><img src="img/p-haju-lee.jpg" alt=""><div><p class="when">Participant 08</p><h3>Haju Lee</h3><p class="role">Undergraduate, Taejae University</p></div></div><h4 class="lbl">About</h4><p>Haju Lee is an undergraduate student at Taejae University in South Korea. She enjoys exploring the world, asking questions, and discovering connections between seemingly different things. She is interested in education, business, and law. Someday, she wants to make the world peaceful by her works. She loves discussing interesting topics with others, listening to different viewpoints, and seeing how differently people understand the same world. She also loves traveling and experiencing new environments, believing that stepping outside familiar surroundings is one of the best ways to broaden her perspective.</p></template><button class="pcard" data-open="p-maddex-tran" aria-label="Maddex Tran, Undergraduate, Taejae University. Read bio">
+      <span class="pphoto"><img src="img/p-maddex-tran.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 09</small><b>Maddex Tran</b><span>Undergraduate, Taejae University</span></span></button>
+      <template id="p-maddex-tran"><div class="dlg-head"><img src="img/p-maddex-tran.jpg" alt=""><div><p class="when">Participant 09</p><h3>Maddex Tran</h3><p class="role">Undergraduate, Taejae University</p></div></div><h4 class="lbl">About</h4><p>Maddex Tran is a Vietnamese American international student at Taejae University, where he intends to expand his worldview and travel the world. He intends to pursue a career in medicine, and likes to build knowledge about the surrounding topics such as clinical research, physician shadowing, and human anatomy, where he was ranked #3 in the US at the high school level. Personally, he likes activities that demand cognitive attention such as studying anatomy, bouldering, making music, and playing video games. During OST Kolkata, he hopes to connect with other students and professors from around the world, and exchange his knowledge and opinions of global topics with others as well as learning from other perspectives and career paths.</p></template><button class="pcard alt" data-open="p-anna-theodora-helgesen" aria-label="Anna Theodora Helgesen, Undergraduate, Taejae University. Read bio">
+      <span class="pphoto"><img src="img/p-anna-theodora-helgesen.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 10</small><b>Anna Theodora Helgesen</b><span>Undergraduate, Taejae University</span></span></button>
+      <template id="p-anna-theodora-helgesen"><div class="dlg-head"><img src="img/p-anna-theodora-helgesen.jpg" alt=""><div><p class="when">Participant 10</p><h3>Anna Theodora Helgesen</h3><p class="role">Undergraduate, Taejae University</p></div></div><h4 class="lbl">About</h4><p>Anna Helgesen is a Norwegian student at Taejae University, where she studies Business Innovation. Having lived and studied in different countries, she is passionate about cultural exchange, education equality, human rights, and social entrepreneurship. She founded BeeWise, a start-up promoting sustainable consumption, and believes that entrepreneurship should create positive social impact rather than simply generate profit. During OST Kolkata, she hopes to deepen her understanding of global relations and global solutions, innovation, local communities, climate challenges, and how young people can turn ideas into meaningful action. She is very talkative so please don’t be afraid to start a conversation :)</p></template><button class="pcard" data-open="p-jihoo-park" aria-label="Jihoo Park, Undergraduate, Taejae University. Read bio">
+      <span class="pphoto"><img src="img/p-jihoo-park.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 11</small><b>Jihoo Park</b><span>Undergraduate, Taejae University</span></span></button>
+      <template id="p-jihoo-park"><div class="dlg-head"><img src="img/p-jihoo-park.jpg" alt=""><div><p class="when">Participant 11</p><h3>Jihoo Park</h3><p class="role">Undergraduate, Taejae University</p></div></div><h4 class="lbl">About</h4><p>Jihoo Park is an undergraduate student at Taejae University with interests in education, artificial intelligence, and technology. He is passionate about exploring how technology can empower people to learn, create, and discover their potential. A naturally curious person, he enjoys solving Rubik’s cubes and puzzles, playing chess, photography, and building programs with AI. He loves trying things he has never done before, from receiving radio signals from the International Space Station to exploring new cultures, and is excited to meet people and learn from their stories in Kolkata.</p></template><button class="pcard alt" data-open="p-haein-na" aria-label="Haein Na, Undergraduate, Taejae University. Read bio">
+      <span class="pphoto"><img src="img/p-haein-na.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 12</small><b>Haein Na</b><span>Undergraduate, Taejae University</span></span></button>
+      <template id="p-haein-na"><div class="dlg-head"><img src="img/p-haein-na.jpg" alt=""><div><p class="when">Participant 12</p><h3>Haein Na</h3><p class="role">Undergraduate, Taejae University</p></div></div><h4 class="lbl">About</h4><p>Haein Na is an undergraduate student at Taejae University, with a strong interest in social entrepreneurship, sustainability, and purpose-driven business. She enjoys looking beyond the surface of things, understanding the contexts behind different issues, and discovering connections between seemingly unrelated ideas. She is particularly curious about how business, technology, and innovation can work together to address social challenges and create meaningful impact. In Kolkata, she hopes to learn from local changemakers, explore different perspectives, and exchange ideas with people who are passionate about creating a better future.</p></template><button class="pcard" data-open="p-minseung-kim" aria-label="Minseung Kim, Undergraduate, Taejae University. Read bio">
+      <span class="pphoto"><img src="img/p-minseung-kim.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 13</small><b>Minseung Kim</b><span>Undergraduate, Taejae University</span></span></button>
+      <template id="p-minseung-kim"><div class="dlg-head"><img src="img/p-minseung-kim.jpg" alt=""><div><p class="when">Participant 13</p><h3>Minseung Kim</h3><p class="role">Undergraduate, Taejae University</p></div></div><h4 class="lbl">About</h4><p>Minseung is a first-year student at Taejae University, where he is exploring how systems are designed and who they really work for. Outside of class, he is into street fashion and vintage clothes, and he dreams of making his own clothing one day. In Kolkata, he hopes to learn how local changemakers turn ideas into real action, and to meet people who see the world differently from him.</p></template><button class="pcard alt" data-open="p-simwon-moon" aria-label="SimWon Moon, Graduate student, AI and Future Strategy, Taejae University. Read bio">
+      <span class="pphoto"><img src="img/p-simwon-moon.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 14</small><b>SimWon Moon</b><span>Graduate student, AI and Future Strategy, Taejae University</span></span></button>
+      <template id="p-simwon-moon"><div class="dlg-head"><img src="img/p-simwon-moon.jpg" alt=""><div><p class="when">Participant 14</p><h3>SimWon Moon</h3><p class="role">Graduate student, AI and Future Strategy, Taejae University</p></div></div><h4 class="lbl">About</h4><p>Sim Won Moon is a graduate student at Taejae University’s Graduate School of AI and Future Strategy. He works in creative education and is interested in how generative AI can help people turn their ideas into images and films. In Kolkata, he hopes to learn how local educators and artists work with their communities and bring some of those ideas back to his own teaching.</p></template><button class="pcard" data-open="p-michelle-byun" aria-label="Michelle Byun, Office of International Affairs, Taejae University. Read bio">
+      <span class="pphoto"><img src="img/p-michelle-byun.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 15</small><b>Michelle Byun</b><span>Office of International Affairs, Taejae University</span></span></button>
+      <template id="p-michelle-byun"><div class="dlg-head"><img src="img/p-michelle-byun.jpg" alt=""><div><p class="when">Participant 15</p><h3>Michelle Byun</h3><p class="role">Office of International Affairs, Taejae University</p></div></div><h4 class="lbl">About</h4><p>Michelle Byun works in the Office of International Affairs at Taejae University, where she manages international programs and the Taejae Future Education Forum. Before joining Taejae, she worked in fashion merchandising at companies including Louis Vuitton, Marks &amp; Spencer, Ralph Lauren and Converse, in Seoul and Hong Kong. She is glad to support students as they learn and connect with peers around the world.</p></template><button class="pcard alt" data-open="p-gigi-zarrehparvar" aria-label="Gigi Zarrehparvar, Interior Design student, Design Institute of San Diego. Read bio">
+      <span class="pphoto"><img src="img/p-gigi-zarrehparvar.jpg" alt="" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></span>
+      <span class="pinfo"><small>Participant 16</small><b>Gigi Zarrehparvar</b><span>Interior Design student, Design Institute of San Diego</span></span></button>
+      <template id="p-gigi-zarrehparvar"><div class="dlg-head"><img src="img/p-gigi-zarrehparvar.jpg" alt=""><div><p class="when">Participant 16</p><h3>Gigi Zarrehparvar</h3><p class="role">Interior Design student, Design Institute of San Diego</p></div></div><h4 class="lbl">About</h4><p>Gigi Zarrehparvar is a student of Interior Design at the Design Institute of San Diego. Her focus is on transformational spaces that promote balance, harmony, and human health. She draws inspiration from her work as a Yoga instructor to explore natural material and light to nurture human senses.</p></template></div></div></section><section class="sec sec-pale" id="places"><div class="wrap"><div class="split-head"><div><p class="kicker">Places you will visit</p><h2 class="h2">From the delta to <span class="hl">College Street</span></h2></div><p class="lead">Seven places across Kolkata, Kharagpur and the Sundarbans.</p></div><div class="places"><article class="place" id="place-iit-kharagpur">
+      <figure><img src="img/iit.jpg" alt="IIT Kharagpur" loading="lazy"><span class="pnum">Place 01</span></figure>
+      <div class="place-b"><h3>IIT Kharagpur</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kharagpur, West Bengal</span><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Thu 26 Nov</span></div>
+        <ul class="pstats"><li><b>1951</b><span>Established</span></li><li><b>2,100 acres</b><span>Residential campus</span></li><li><b>17,000+</b><span>Students</span></li></ul><p>Established in 1951, IIT Kharagpur is the first of India&#x27;s Indian Institutes of Technology and remains the largest. Over 75 years, it has helped build India&#x27;s science, engineering and industry, and its alumni lead institutions and companies worldwide. The fully residential 2,100-acre campus is home to more than 17,000 students and over 900 faculty members. Teaching and research span 19 academic departments, 13 schools of excellence, and more than 25 central research units. Disciplines span engineering, science, management, law, architecture, humanities and medicine.</p><details><summary>Read more</summary><p>IIT Kharagpur is the first IIT to enter medical education. Its School of Medical Science and Technology has trained doctors and engineers in medical research since 2001. The Dr B C Roy Institute of Medical Science and Research, with the Dr Syama Prasad Mookerjee Superspeciality Hospital beside the campus, brings clinical care, medical education and engineering research together. Today, as an Institute of Eminence, IIT Kharagpur focuses on research that reaches people: affordable healthcare and medical devices, digital health, sustainable and green energy, AI and advanced manufacturing. It works with hospitals, industry, startups, and government to scale laboratory ideas.</p></details></div></article><article class="place rev" id="place-the-sundarbans">
+      <figure><img src="img/tiger.jpg" alt="The Sundarbans" loading="lazy"><span class="pnum">Place 02</span></figure>
+      <div class="place-b"><h3>The Sundarbans</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>South 24 Parganas, West Bengal</span><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Tue 24 Nov</span></div>
+        <ul class="pstats"><li><b>10,200 km²</b><span>Mangrove forest, India and Bangladesh</span></li><li><b>102</b><span>Islands in the Indian Sundarbans</span></li><li><b>1987</b><span>UNESCO World Heritage Site</span></li><li><b>4.5 million</b><span>People</span></li><li><b>54</b><span>Inhabited islands</span></li><li><b>4</b><span>Major cyclones, 2019 to 2021</span></li></ul><p>The Sundarbans, the world&#x27;s largest contiguous mangrove forest, spreads across India and Bangladesh on the delta formed by the Ganges, Brahmaputra and Meghna rivers along the Bay of Bengal. Roughly 60% of the forest lies in Bangladesh and 40% in India. Sundarbans National Park, the core of the Sundarbans Tiger Reserve, was inscribed as a UNESCO World Heritage Site in 1987. The Indian Sundarbans extends over about 9,800 sq. km., including 5,400 sq. km. of inhabited and non-forest land along its northern fringes, and in 1989 the Government of India declared the entire 9,630 sq. km. region the Sundarbans Biosphere Reserve.</p><details><summary>Read more</summary><p>The Indian Sundarbans lies within the North and South 24 Parganas districts, bounded by the Muriganga River to the west and the Harinbhanga and Raimangal rivers to the east. A dense network of rivers, tidal channels and creeks divides it into 102 islands, about 54 of them inhabited and home to around 4.5 million people. Globally renowned for its biodiversity, it is the world&#x27;s only mangrove habitat with the tiger as its native predator, and the largest home of the endangered Royal Bengal Tiger (Panthera tigris), making it an ecosystem of exceptional ecological and conservation significance.</p><h4 class="lbl">Living with the tide</h4><p>The Sundarbans has a history of enduring storm surges and cyclones due to its unique geographical positioning. Major cyclones in recent years include Fani (2019), Bulbul (2019), Amphan (2020), and Yaas (2021), causing unprecedented devastation in the delta region. The recent impact of climate change has heightened the frequency of these devastating events, leading to recurring tidal flooding, rise in sea levels, coastal inundation, increased exposure to storm surges, coastal erosion, and rising salinity in ground and surface waters. The cumulative impact of these climate changes has resulted in extreme poverty, consequent livelihood-linked migration and significant threats to human health in the region.</p><p>The communities of the Sundarbans are highly vulnerable and heavily dependent on the ecosystem for their livelihoods and sustenance. Millions of people rely on its natural resources, particularly through fishing, honey collection, and the gathering of fuelwood and timber, making their livelihoods intrinsically linked to the health and ecological stability of the mangrove ecosystem. The people here spend their lives in choosing between starvation and the threat of violent encounters with wildlife.</p></details></div></article><article class="place" id="place-presidency-university">
+      <figure><img src="img/presidency.jpg" alt="Presidency University" loading="lazy"><span class="pnum">Place 03</span></figure>
+      <div class="place-b"><h3>Presidency University</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>College Street, Kolkata</span></div>
+        <ul class="pstats"><li><b>1817</b><span>Founded as Hindoo College</span></li><li><b>1857</b><span>Joined Calcutta University</span></li><li><b>2010</b><span>Became a university</span></li></ul><p>Presidency University holds a unique place in history. It was one of the first institutions of Western-style higher education in Asia. In 1817, a group of enlightened Indians and Englishmen set up the Hindoo College. The British Government took it over in 1855 and renamed it the College of the Bengal Presidency, and in 1857 it was placed under the newly founded Calcutta University. Over the next hundred years and more, Presidency College remained Bengal&#x27;s pre-eminent centre of higher learning. Although it was a Constituent College of Calcutta University, it preserved a tradition of research matched by few universities in India, which gave its undergraduate teaching a unique dimension. The formal establishment of Presidency University in July 2010 allows it to refashion its venerable traditions and continuing strengths into a leading institution of the future.</p></div></article><article class="place rev" id="place-college-street-book-market">
+      <figure><img src="img/collegest.jpg" alt="College Street Book Market" loading="lazy"><span class="pnum">Place 04</span></figure>
+      <div class="place-b"><h3>College Street Book Market</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Boi Para, Kolkata</span></div>
+        <ul class="pstats"><li><b>1817</b><span>Origins</span></li><li><b>Largest</b><span>Secondhand book market</span></li><li><b>Heritage</b><span>Protected site</span></li></ul><p>College Street, famously known as Boi Para (&quot;Book Neighborhood&quot;), is India&#x27;s largest book market and the largest secondhand book market in the world. Its history dates back to 1817 with the establishment of Hindu College and the School Book Society by visionaries like David Hare, which laid the foundation for the area&#x27;s development into Bengal&#x27;s premier academic and publishing hub. As landmark institutions like the University of Calcutta and Presidency College grew along the stretch, pioneering bookstores and thousands of makeshift wooden pavement stalls emerged, creating a dense literary ecosystem where virtually any printed book could be found. Beyond commerce, the neighborhood became the cradle of the Bengal Renaissance and Kolkata&#x27;s intellectual culture, centered around the iconic Indian Coffee House, where generations of legendary artists, writers, and scholars gathered for intense debates (adda), ultimately earning the street its official status as a protected heritage site.</p></div></article><article class="place" id="place-victoria-memorial">
+      <figure><img src="img/victoria.jpg" alt="Victoria Memorial" loading="lazy"><span class="pnum">Place 05</span></figure>
+      <div class="place-b"><h3>Victoria Memorial</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Maidan, Kolkata</span></div>
+        <ul class="pstats"><li><b>1921</b><span>Completed</span></li><li><b>57 acres</b><span>Gardens</span></li><li><b>No. 1</b><span>Most-visited museum in India</span></li></ul><p>Conceived in 1901 by Viceroy Lord Curzon following the death of Queen Victoria, the Victoria Memorial Hall in Kolkata is a grand monument built using white Makrana marble and designed by architect Sir William Emerson in a fusion of Indo-Saracenic and Italian Renaissance styles. The foundation stone was laid in 1906 by the Prince of Wales (later King George V), and construction was completed in 1921, opening the majestic structure to the public as a symbol of the British Empire in India. Today, it stands as one of the country&#x27;s most iconic landmarks. Currently the most-visited museum in India and the country&#x27;s largest museum of modern Indian history, it operates under India&#x27;s Ministry of Culture as a premier museum housing a vast collection of colonial and postcolonial artifacts, paintings, and historical galleries amidst its expansive (57-acre) gardens.</p></div></article><article class="place rev" id="place-indian-museum">
+      <figure><img src="img/museum.jpg" alt="Indian Museum" loading="lazy"><span class="pnum">Place 06</span></figure>
+      <div class="place-b"><h3>Indian Museum</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Park Street, Kolkata</span></div>
+        <ul class="pstats"><li><b>1814</b><span>Founded</span></li><li><b>9th</b><span>Oldest museum in the world</span></li><li><b>No. 1</b><span>Largest museum in Asia</span></li></ul><p>Founded on 2 February 1814 by the Asiatic Society of Bengal, the Indian Museum on Jawaharlal Nehru Road is the oldest and largest multipurpose museum in India and the wider Asia-Pacific region, and the ninth oldest museum in the world. It began as a small collection of natural history specimens and artefacts, with the Danish botanist Nathaniel Wallich as its first curator, who gave many botanical specimens from his own collection. Today it runs under the Government of India’s Ministry of Culture. Its galleries span art, archaeology, anthropology, geology and natural history. Visitors are greeted in the entrance foyer by majestic sculptures from the Mauryan period, and the collection holds rare antiques, armour and ornaments, fossils, skeletons, an Egyptian mummy, Buddhist relics and fine Mughal miniature paintings. The natural history wing has dedicated botanical, insect, mammal and bird galleries, and the Geological Survey of India is still headquartered in the museum’s buildings.</p></div></article><article class="place" id="place-eco-park">
+      <figure><img src="img/ecopark.jpg" alt="Eco Park" loading="lazy"><span class="pnum">Place 07</span></figure>
+      <div class="place-b"><h3>Eco Park</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>New Town, Rajarhat</span></div>
+        <ul class="pstats"><li><b>480 acres</b><span>Park</span></li><li><b>100 acres</b><span>Water body</span></li><li><b>1</b><span>Island</span></li></ul><p>The site spreads across 194 hectares (480 acres) and includes a 42-hectare (100-acre) water body with an island. The Central Business District (CBD) lies to the east of the site, and one of the largest convention centres in the country, the Biswa Bangla Convention Centre, has been built to its north. The master plan for the Eco-Park was prepared with the intent to balance its role as a city-level recreational open space with the need for the park to help mitigate some of the adverse impacts of urbanization on the surrounding area. The Eco-Park has been developed to re-establish a healthy, self-sustaining ecosystem.</p></div></article></div></div></section><section class="org" id="organisers"><div class="org-art" aria-hidden="true"></div><div class="wrap org-in">
+  <p class="kicker k-y">The organisers</p><h2 class="h2">TCG CREST &amp; SHESS</h2><p>TCG CREST (Centres of Research and Education in Science and Technology) is a research institute and Deemed to be University in Kolkata, guided by its motto “Inventing Harmonious Future”. Its School of Health, Environment and Sustainability Studies (SHESS) brings together frugal healthtech innovation and health data science to build evidence-based, climate-resilient public health policy, working where science meets society.</p><p>The OST Changemakers Course brings students and young professionals from around the world to Kolkata and the Sundarbans from 23 to 27 November 2026. Together with researchers, practitioners and local communities, they explore how ideas turn into action on health, climate and society.</p>
+  <p class="org-links"><a class="btn btn-y" href="https://www.tcgcrest.org" target="_blank" rel="noopener">www.tcgcrest.org <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><span>OST Changemakers Programme 2026 · TCG CREST, Kolkata</span><a href="https://www.1947.io" target="_blank" rel="noopener">Designed by Studio 1947</a></div></footer>
+<nav class="tabbar" aria-label="Quick navigation">
+  <a href="#top" data-nav="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a>
+  <a href="#schedule" data-nav="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Schedule</span></a>
+  <a href="#speakers" data-nav="speakers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg><span>Speakers</span></a>
+  <a href="#participants" data-nav="participants"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 5"/></svg><span>People</span></a>
+  <a href="#places" data-nav="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Places</span></a>
+</nav>
+<dialog class="dlg" id="dlg" aria-label="Details"><button class="dlg-x" id="dlgX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Close</span></button><div class="dlg-c" id="dlgC"></div></dialog><script>(function(){
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  // header shadow
+  var bar = $('#topbar');
+  var onScroll = function(){ bar.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // mobile drawer
+  var drawer = $('#drawer'), btn = $('#menuBtn');
+  function openDrawer(){ drawer.hidden = false; btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; $('#menuClose').focus(); }
+  function closeDrawer(){ drawer.hidden = true; btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  btn.addEventListener('click', openDrawer);
+  $('#menuClose').addEventListener('click', function(){ closeDrawer(); btn.focus(); });
+  $$('#drawer a').forEach(function(a){ a.addEventListener('click', closeDrawer); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !drawer.hidden){ closeDrawer(); btn.focus(); } });
+
+  // tabs (generic)
+  function tabs(list, onSel){
+    var bs = $$('[role=tab]', list);
+    function sel(b, focus){
+      bs.forEach(function(x){ var on = x===b; x.setAttribute('aria-selected', on); x.tabIndex = on?0:-1; var p = document.getElementById(x.getAttribute('aria-controls')); if(p) p.hidden = !on; });
+      if(focus) b.focus();
+      if(b.scrollIntoView && list.scrollWidth > list.clientWidth) b.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+      if(onSel) onSel(b);
+    }
+    bs.forEach(function(b, i){
+      b.tabIndex = b.getAttribute('aria-selected')==='true'?0:-1;
+      b.addEventListener('click', function(){ sel(b); });
+      b.addEventListener('keydown', function(e){
+        var k = e.key, j = null;
+        if(k==='ArrowRight') j = (i+1)%bs.length; else if(k==='ArrowLeft') j = (i-1+bs.length)%bs.length; else if(k==='Home') j = 0; else if(k==='End') j = bs.length-1;
+        if(j!==null){ e.preventDefault(); sel(bs[j], true); }
+      });
+    });
+    return sel;
+  }
+  tabs($('.tabs'));
+  tabs($('.daytabs'));
+
+  // speaker filter
+  var chips = $$('.chips button'), spk = $$('.spk');
+  chips.forEach(function(c){ c.addEventListener('click', function(){
+    var f = c.dataset.f;
+    chips.forEach(function(x){ x.setAttribute('aria-pressed', x===c); });
+    spk.forEach(function(s){ s.hidden = !(f==='all' || s.dataset.day===f); });
+  }); });
+
+  // dialog
+  var dlg = $('#dlg'), body = $('#dlgC'), last = null;
+  function openDlg(id, from){
+    var t = document.getElementById(id); if(!t) return;
+    body.innerHTML = ''; body.appendChild(t.content.cloneNode(true)); body.scrollTop = 0;
+    var h = $('h3', body); dlg.setAttribute('aria-label', h ? h.textContent : 'Details');
+    last = from;
+    if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute('open',''); }
+    document.body.style.overflow='hidden';
+  }
+  function closeDlg(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.addEventListener('close', function(){ document.body.style.overflow=''; if(last) last.focus(); });
+  $('#dlgX').addEventListener('click', closeDlg);
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) closeDlg(); });
+  $$('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ openDlg(b.dataset.open, b); }); });
+
+  // active section highlighting
+  var ids = ['top','about','shess','schedule','speakers','participants','places'];
+  var secs = ids.map(function(i){ return document.getElementById(i); }).filter(Boolean);
+  var links = $$('[data-nav]');
+  function mark(id){ links.forEach(function(a){ a.classList.toggle('on', a.dataset.nav===id); }); }
+  if('IntersectionObserver' in window){
+    var vis = {};
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ vis[e.target.id] = e.isIntersecting ? e.intersectionRect.height : 0; });
+      var best = null, bh = 0; secs.forEach(function(s){ if((vis[s.id]||0) > bh){ bh = vis[s.id]; best = s.id; } });
+      if(best) mark(best);
+    }, {rootMargin:'-64px 0px -35% 0px', threshold:[0,.1,.25,.5,.75,1]});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+
+  // deep links to a schedule day, e.g. #day-wed
+  function fromHash(){
+    var h = location.hash.slice(1);
+    if(/^day-/.test(h)){ var b = document.getElementById('dtab-'+h.slice(4)); if(b){ b.click(); document.getElementById('schedule').scrollIntoView(); } }
+  }
+  window.addEventListener('hashchange', fromHash); fromHash();
+})();
+</script></body></html>
