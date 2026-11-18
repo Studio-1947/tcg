@@ -37,10 +37,6 @@ section[id],article[id]{scroll-margin-top:calc(var(--bar) + 8px)}
 /* navbar after scrolling past the boxes: same as the boxes' top strip — 4 full-width segments, yellow / blue, label left, round ↗ right */
 .kfbar{position:fixed;top:0;left:50%;width:100%;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);height:64px;overflow:hidden;border-radius:0;transform:translate(-50%,-100%);visibility:hidden;box-shadow:0 6px 20px rgba(0,26,56,.12);transition:transform .3s,visibility 0s .3s,width .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),height .5s,border-radius .5s}
 .kfbar.on,.kfbar:focus-within{transform:translate(-50%,0);visibility:visible;transition:transform .3s,width .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),height .5s,border-radius .5s}
-/* 2nd stage (scrolled further): the bar squeezes into a centred, rounded strip */
-.kfbar.tight{width:min(820px,calc(100% - 24px));top:10px;height:50px;border-radius:999px;box-shadow:0 10px 28px rgba(0,26,56,.2)}
-.kfbar.tight a{font-size:12px;padding:0 14px}
-.kfbar.tight .kf-go{width:22px}
 .kfbar a{--ac:var(--navy);--aa:var(--yel);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 clamp(12px,2.2vw,32px);background:var(--yel);color:var(--deep);text-decoration:none;font-size:clamp(11px,1.2vw,15px);letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
 .kfbar a:nth-child(even){--ac:var(--yel);--aa:var(--navy);background:var(--navy);color:#fff}
 .kfbar a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
@@ -731,8 +727,6 @@ details[open] summary{margin-bottom:8px}
     bar.classList.toggle('scrolled', after);
     if (kfbar) {
       kfbar.classList.toggle('on', after);
-      // 2nd stage: ~240px further down, squeeze to a centred pill
-      kfbar.classList.toggle('tight', facts ? facts.getBoundingClientRect().bottom < -240 : window.scrollY > 400);
     }
   };
   window.addEventListener('scroll', onScroll, {passive:true}); window.addEventListener('resize', onScroll); onScroll();
