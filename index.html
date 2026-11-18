@@ -160,7 +160,13 @@ details[open] summary{margin-bottom:8px}
 .rgrid[hidden]{display:none}
 .rcard{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(260px,25vw,350px);padding:clamp(20px,2.6vw,36px) clamp(16px,1.8vw,22px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:clamp(20px,2.2vw,30px);background:#fff;transition:border-color .25s,box-shadow .25s}
 .rcard canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.rcard:hover{border-color:var(--navy);box-shadow:0 14px 30px rgba(0,38,81,.1)}
+/* hover / focus: reversed — dark blue card, white dots (drawn by the script), white name, inverted arrow */
+.rcard{transition:background-color .45s,border-color .45s,box-shadow .45s}
+.rcard:hover,.rcard:focus-visible{background:var(--navy);border-color:var(--navy);box-shadow:0 16px 34px rgba(0,38,81,.22)}
+.rcard .rc-t{transition:color .45s}
+.rcard:hover .rc-t,.rcard:focus-visible .rc-t{color:#fff}
+.rcard:hover .rc-go,.rcard:focus-visible .rc-go{--ac:#fff;--aa:var(--navy)}
+@media (prefers-reduced-motion:reduce){.rcard,.rcard .rc-t{transition:none}}
 .rcard:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 /* names: always exactly 2 lines (fixed break), never wrapping further — size follows the card width */
 .rcard{container-type:inline-size}
@@ -869,7 +875,7 @@ details[open] summary{margin-bottom:8px}
       }
       function draw(){
         g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-        g.fillStyle = 'rgba(0,60,123,' + (.2 + .62 * t).toFixed(3) + ')';
+        g.fillStyle = (hovered ? 'rgba(255,255,255,' : 'rgba(0,60,123,') + (.2 + .7 * t).toFixed(3) + ')';   // white dots on the dark hover card
         var r = .85 + .25 * t;
         g.beginPath();
         for (var i = 0; i < dots.length; i++) {
@@ -881,33 +887,40 @@ details[open] summary{margin-bottom:8px}
         }
         g.fill();
       }
-      function ease(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
+      function ease(k){ return -(Math.cos(Math.PI * k) - 1) / 2; }   // gentle sine in-out
       function tick(now){
         var k = Math.min(1, (now - start) / dur);
         t = from + (to - from) * ease(k); draw();
         raf = k < 1 ? requestAnimationFrame(tick) : 0;
       }
-      // time-based tween (~0.9 s for a full gather/scatter) so speed is the same on every screen
-      function go(v){
+      // time-based tween: a full gather or scatter takes ~2.4 s (slow and smooth); hover uses a quicker ~1 s
+      function go(v, quick){
         if (calm || v === to) return;
-        from = t; to = v; dur = 300 + 900 * Math.abs(to - from); start = performance.now();
+        from = t; to = v; dur = (quick ? 1000 : 2400) * Math.abs(to - from) + 200; start = performance.now();
         if (!raf) raf = requestAnimationFrame(tick);
       }
       new ResizeObserver(layout).observe(card);
+      // hover / keyboard focus: the icon is built and held, colours invert (white dots on dark blue — see .rcard:hover CSS)
+      var hovered = false, phaseNow = 0;
+      function enter(){ hovered = true; go(1, true); draw(); }
+      function leave(){ hovered = false; go(phaseNow); draw(); }
+      card.addEventListener('pointerenter', enter); card.addEventListener('pointerleave', leave);
+      card.addEventListener('focus', enter); card.addEventListener('blur', leave);
       // all cards share one clock (see below): visible cards animate, hidden ones just jump to the current state
       var api = { visible: false, set: function(v){
+        phaseNow = v; if (hovered) return;
         if (api.visible) go(v);
         else { cancelAnimationFrame(raf); raf = 0; t = from = to = v; }
       } };
       if (!calm) new IntersectionObserver(function(es){ api.visible = es[0].isIntersecting; if (api.visible) draw(); }).observe(card);
       all.push(api);
     });
-    // one shared loop: every card gathers and scatters at the same moment — gather → hold → scatter → rest → …
+    // one shared loop: every card gathers and scatters at the same moment — gather (2.4 s) → hold 2.6 s → scatter (2.4 s) → rest 1.6 s → …
     if (!calm && all.length) {
       var phase = 0;
       (function loop(){
         if (all.some(function(c){ return c.visible; })) { phase = 1 - phase; all.forEach(function(c){ c.set(phase); }); }
-        setTimeout(loop, phase ? 1200 + 2200 : 1200 + 1100);   // tween time + hold
+        setTimeout(loop, phase ? 2600 + 2600 : 2600 + 1600);   // tween time + hold
       })();
     }
   })();
