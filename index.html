@@ -35,10 +35,10 @@ section[id],article[id]{scroll-margin-top:calc(var(--bar) + 8px)}
 /* the old glass-pill navbar is replaced by the 4-segment bar below */
 .topbar{display:none}
 /* navbar after scrolling past the boxes: same as the boxes' top strip — 4 full-width segments, yellow / blue, label left, round ↗ right */
-.kfbar{position:fixed;top:0;left:50%;width:100%;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);height:64px;overflow:hidden;border-radius:0;transform:translate(-50%,-100%);visibility:hidden;box-shadow:0 6px 20px rgba(0,26,56,.12);transition:transform .3s,visibility 0s .3s,width .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),height .5s,border-radius .5s}
+.kfbar{position:fixed;top:0;left:50%;width:100%;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);height:64px;overflow:hidden;border-radius:0;transform:translate(-50%,-100%);visibility:hidden;box-shadow:0 6px 20px rgba(0,26,56,.12);transition:transform .3s,visibility 0s .3s,width .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),height .5s,border-radius .5s}
 .kfbar.on,.kfbar:focus-within{transform:translate(-50%,0);visibility:visible;transition:transform .3s,width .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),height .5s,border-radius .5s}
 /* 2nd stage (scrolled further): the bar squeezes into a centred, rounded strip */
-.kfbar.tight{width:min(680px,calc(100% - 24px));top:10px;height:50px;border-radius:999px;box-shadow:0 10px 28px rgba(0,26,56,.2)}
+.kfbar.tight{width:min(820px,calc(100% - 24px));top:10px;height:50px;border-radius:999px;box-shadow:0 10px 28px rgba(0,26,56,.2)}
 .kfbar.tight a{font-size:12px;padding:0 14px}
 .kfbar.tight .kf-go{width:22px}
 .kfbar a{--ac:var(--navy);--aa:var(--yel);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 clamp(12px,2.2vw,32px);background:var(--yel);color:var(--deep);text-decoration:none;font-size:clamp(11px,1.2vw,15px);letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
@@ -468,6 +468,7 @@ details[open] summary{margin-bottom:8px}
   <a href="#participants"><span>Participants</span><svg class="kf-go" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6"/><path d="M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5"/></svg></a>
   <a href="#speakers"><span>Speakers</span><svg class="kf-go" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6"/><path d="M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5"/></svg></a>
   <a href="#places"><span>Visits</span><svg class="kf-go" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6"/><path d="M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5"/></svg></a>
+  <a href="#about"><span>TCG CREST</span><svg class="kf-go" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6"/><path d="M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5"/></svg></a>
 </nav>
 <div class="drawer" id="drawer" hidden>
   <div class="drawer-in">
