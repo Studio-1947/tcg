@@ -179,7 +179,14 @@ details[open] summary{margin-bottom:8px}
 .rcard:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 16px 34px rgba(0,38,81,.14)}
 .rcard:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 /* research centres: no picture — only the centre's vector icon, centred in the top area of the glass card */
-.rc-thumb{position:relative;display:block;aspect-ratio:16/10}
+.rc-thumb{position:relative;isolation:isolate;display:block;aspect-ratio:16/10}
+/* mild blurred colour fluid behind the icon — same as the participant cards (keyframes "fluid") */
+#pane-centres .rcard{--f1:#9CC8F5;--f2:#C9B8F5}
+#pane-centres .rcard:nth-of-type(4n+2){--f1:#F7AFAF;--f2:#FCD58A}
+#pane-centres .rcard:nth-of-type(4n+3){--f1:#A9E4C8;--f2:#9CC8F5}
+#pane-centres .rcard:nth-of-type(4n+4){--f1:#FCD98A;--f2:#F5B3C8}
+.rc-thumb::before{content:"";position:absolute;inset:6% 18%;z-index:-1;border-radius:50%;background:radial-gradient(circle at 38% 40%,var(--f1),transparent 62%),radial-gradient(circle at 64% 62%,var(--f2),transparent 62%);filter:blur(22px);animation:fluid 10s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.rc-thumb::before{animation:none}}
 .rc-badge{position:absolute;left:50%;top:50%;width:clamp(64px,30cqw,104px);transform:translate(-50%,-50%);transition:transform .3s}
 .rc-badge svg{display:block;width:100%;height:auto;fill:none;stroke:var(--navy);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .rcard:hover .rc-badge{transform:translate(-50%,-50%) scale(1.08)}
