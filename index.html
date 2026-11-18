@@ -85,8 +85,11 @@ details[open] summary{margin-bottom:8px}
 .hero-in{padding-top:40px;padding-bottom:28px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:999px;margin-bottom:20px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--yel)}
-.hero h1{margin:0 0 22px;line-height:0}
-.hero h1 img{width:clamp(260px,40vw,540px);height:auto;filter:drop-shadow(0 2px 14px rgba(90,10,4,.45))}
+.hero h1{position:relative;display:inline-block;margin:0 0 22px;line-height:0;container-type:inline-size;width:clamp(260px,40vw,540px)}
+.hero h1 img{width:100%;height:auto;filter:drop-shadow(0 2px 14px rgba(90,10,4,.45))}
+/* dates sit inside the O ring of the lockup (ring centre at 16.27% / 28.36% of the SVG) */
+.o-dates{position:absolute;left:16.27%;top:28.36%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;font-size:3.6cqw;font-weight:300;line-height:1.1;color:#fff;white-space:nowrap;letter-spacing:.01em}
+.o-dates sup{font-size:.6em;vertical-align:.5em;line-height:0}
 .hero-sub{font-size:16px;max-width:44ch;opacity:.92;margin-bottom:26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .facts-wrap{padding-bottom:28px}
@@ -401,7 +404,7 @@ details[open] summary{margin-bottom:8px}
 <main id="main"><section class="hero" id="top">
   <div class="hero-scene" role="img" aria-label="Paper-cut cover art: a collage head of science and city motifs above woodland and the TCG CREST building, with three visitors on the steps."><img src="img/hero/02-cloud-upper-left.webp" alt="" data-d="12" style="left:0.00%;top:11.76%;width:37.14%"><img src="img/hero/03-cloud-left.webp" alt="" data-d="9" style="left:0.00%;top:23.25%;width:20.71%"><img src="img/hero/04-cloud-right.webp" alt="" data-d="13" style="left:56.75%;top:32.27%;width:43.25%"><img src="img/hero/05-paper-profile.webp" alt="" data-d="6" style="left:31.59%;top:7.62%;width:51.51%"><img src="img/hero/06-distant-hill.webp" alt="" data-d="5" style="left:79.92%;top:53.84%;width:20.08%"><img src="img/hero/07-woodland.webp" alt="" data-d="4" style="left:0.00%;top:22.80%;width:100.00%"><img src="img/hero/08-foreground-hills.webp" alt="" data-d="1" style="left:0.00%;top:47.28%;width:100.00%"><img src="img/hero/09-red-tree.webp" alt="" data-d="3" style="left:12.78%;top:48.96%;width:19.13%"><img src="img/hero/10-campus-and-steps.webp" alt="" data-d="2" style="left:15.48%;top:41.68%;width:56.75%"><img src="img/hero/11-cast-shadows.webp" alt="" data-d="4" style="left:39.84%;top:72.49%;width:21.98%"><img src="img/hero/12-visitor-left.webp" alt="" data-d="4" style="left:45.24%;top:65.43%;width:3.49%"><img src="img/hero/13-visitor-centre.webp" alt="" data-d="4" style="left:49.68%;top:66.27%;width:3.57%"><img src="img/hero/14-visitor-right.webp" alt="" style="left:53.97%;top:65.71%;width:3.41%"></div>
   <div class="wrap hero-in">
-    <h1><img src="img/hero-title.svg" alt="STT 2026 Changemakers Programme" width="160" height="115"></h1>
+    <h1><img src="img/hero-title.svg" alt="STT 2026 Changemakers Programme" width="160" height="115"><span class="o-dates"><span>23<sup>rd</sup>–27<sup>th</sup></span><span>Nov</span></span></h1>
     <p class="hero-sub">Partnered by the School of Health, Environment and Sustainability Studies (SHESS), TCG CREST</p>
     <div class="cta">
       <a class="btn btn-y" href="#schedule">See the schedule <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
