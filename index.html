@@ -206,7 +206,8 @@ details[open] summary{margin-bottom:8px}
 /* key facts: four square boxes in a row, joined, alternating yellow and blue */
 /* edge to edge: the four squares span the full screen width, no outer margins or rounding */
 .keyfacts{padding:0;background:#fff}
-.kf{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);width:100vw;margin:0 calc(50% - 50vw)}
+.kf{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);width:100vw;margin:0 calc(50% - 50vw)}   /* 5 boxes, lined up with the 5 navbar segments */
+.kf b small{display:block;margin-top:6px;font-size:clamp(11px,1.1vw,14px);font-weight:400;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
 .kf li{--ac:var(--navy);--aa:var(--yel);aspect-ratio:1;background:var(--yel);color:var(--deep)}
 .kf li:nth-child(even){--ac:var(--yel);--aa:var(--navy);background:var(--navy);color:#fff}
 /* left aligned: label at the top, number at the bottom */
@@ -221,9 +222,11 @@ details[open] summary{margin-bottom:8px}
 .kf a:hover .kf-go{transform:translate(2px,-2px)}
 @media (prefers-reduced-motion:reduce){.kf-go{transition:none}}
 @media (max-width:640px){
+  /* phones: 2 × 2 checkerboard, the 5th box spans the full width underneath */
   .kf{grid-template-columns:1fr 1fr}
   .kf li:nth-child(3){--ac:var(--yel);--aa:var(--navy);background:var(--navy);color:#fff}
-  .kf li:last-child{--ac:var(--navy);--aa:var(--yel);background:var(--yel);color:var(--deep)}
+  .kf li:nth-child(4){--ac:var(--navy);--aa:var(--yel);background:var(--yel);color:var(--deep)}
+  .kf li:nth-child(5){grid-column:1/-1;aspect-ratio:2/1;--ac:var(--yel);--aa:var(--navy);background:var(--navy);color:#fff}
 }
 
 /* leaders */
@@ -490,6 +493,7 @@ details[open] summary{margin-bottom:8px}
     <li><a href="#participants"><b>16</b><span>participants</span><svg class="kf-go" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6"/><path d="M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5"/></svg></a></li>
     <li><a href="#speakers"><b>09</b><span>speakers</span><svg class="kf-go" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6"/><path d="M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5"/></svg></a></li>
     <li><a href="#places"><b>07</b><span>visits</span><svg class="kf-go" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6"/><path d="M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5"/></svg></a></li>
+    <li><a href="#about"><b>06<small>research centres</small></b><span>TCG CREST</span><svg class="kf-go" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6"/><path d="M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5"/></svg></a></li>
   </ul>
 </div></section><section class="quote"><div class="wrap"><blockquote><p>The future is not some place we are going, but one we are creating. The paths are not to be found, but made. And the activity of making them changes both the maker and the destination.</p><footer>John Sachar</footer></blockquote></div></section><section class="sec" id="about"><div class="wrap">
   <div class="about-grid">
