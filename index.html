@@ -919,7 +919,8 @@ details[open] summary{margin-bottom:8px}
     if (!calm && all.length) {
       var phase = 0;
       (function loop(){
-        if (all.some(function(c){ return c.visible; })) { phase = 1 - phase; all.forEach(function(c){ c.set(phase); }); }
+        // the loop only hints at the shape (dots drift ~45% of the way); the complete icon forms only on hover
+        if (all.some(function(c){ return c.visible; })) { phase = 1 - phase; all.forEach(function(c){ c.set(phase * .45); }); }
         setTimeout(loop, phase ? 2600 + 2600 : 2600 + 1600);   // tween time + hold
       })();
     }
