@@ -81,13 +81,14 @@ details[open] summary::after{content:"\2212"}
 details[open] summary{margin-bottom:8px}
 
 /* hero */
-/* responsive layered hero (changemakers-responsive-assets (1)): copy left + layered art right; stacked below 768px.
-   Layers shift with the pointer on laptop and with scroll on mobile; tree, hills, campus and visitors share one depth. */
-.hero{position:relative;background:#ba2717 url(img/hero/red-paper.webp) center 38%/cover;color:#fff;overflow:hidden}
+/* hero from changemakers-png-layers 2: red paper (rotated 90° to landscape) behind everything; 4 full-canvas layers
+   (clouds, head + trees, building, people) stacked at one origin. Copy left + art right; stacked below 768px.
+   Clouds move more; head, building and people move together so the building-shaped opening stays covered. */
+.hero{position:relative;background:#ba2717 url(img/hero/red-paper.webp) center/cover;color:#fff;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(16px,3vw,48px);padding-top:clamp(88px,9vw,120px);padding-bottom:clamp(32px,5vw,72px)}
-.hero-art{position:relative;width:100%;overflow:hidden;aspect-ratio:1120/1200;-webkit-mask-image:linear-gradient(90deg,transparent 1.5%,#000 19%,#000 83%,transparent 97.5%),linear-gradient(180deg,#000 85%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 1.5%,#000 19%,#000 83%,transparent 97.5%),linear-gradient(180deg,#000 85%,transparent);mask-composite:intersect}
+.hero-art{position:relative;width:100%;overflow:hidden;aspect-ratio:1120/1200;-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}
 .hero-layers{position:absolute;width:97.875%;aspect-ratio:1260/1785;left:1.0714%;top:-7.0833%}
-.hero-layers img{position:absolute;display:block;height:auto;pointer-events:none;transform:translate(calc(var(--motion-x,0px) * var(--depth)),calc(var(--motion-y,0px) * var(--depth)))}
+.hero-layers img{position:absolute;inset:0;width:100%;display:block;height:auto;pointer-events:none;transform:translate(calc(var(--motion-x,0px) * var(--depth)),calc(var(--motion-y,0px) * var(--depth)))}
 @media (prefers-reduced-motion:reduce){.hero-layers img{transform:none}}
 @media (max-width:767px){
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:84px;padding-bottom:32px}
@@ -426,18 +427,10 @@ details[open] summary{margin-bottom:8px}
   </div>
   <div class="hero-art" role="img" aria-label="Paper-cut portrait above a wooded landscape, the TCG CREST campus and three visitors.">
     <div class="hero-layers">
-      <img src="img/hero/layers/03-cloud-left.webp" alt="" width="261" height="297" style="left:0%;top:23.2493%;width:20.7143%;--depth:9">
-      <img src="img/hero/layers/04-cloud-right.webp" alt="" width="545" height="433" style="left:56.746%;top:32.2689%;width:43.254%;--depth:13">
-      <img src="img/hero/layers/05-paper-profile.webp" alt="" width="649" height="953" fetchpriority="high" style="left:31.5873%;top:7.619%;width:51.5079%;--depth:6">
-      <img src="img/hero/layers/06-distant-hill.webp" alt="" width="253" height="162" style="left:79.9206%;top:53.8375%;width:20.0794%;--depth:5">
-      <img src="img/hero/layers/07-woodland.webp" alt="" width="1260" height="911" style="left:0%;top:22.8011%;width:100%;--depth:4">
-      <img src="img/hero/layers/08-foreground-hills.webp" alt="" width="1260" height="941" style="left:0%;top:47.2829%;width:100%;--depth:2">
-      <img src="img/hero/layers/09-red-tree.webp" alt="" width="241" height="233" style="left:12.7778%;top:48.9636%;width:19.127%;--depth:2">
-      <img src="img/hero/layers/10-campus-and-steps.webp" alt="" width="715" height="517" style="left:15.4762%;top:41.6807%;width:56.746%;--depth:2">
-      <img src="img/hero/layers/11-cast-shadows.webp" alt="" width="277" height="58" style="left:39.8413%;top:72.493%;width:21.9841%;--depth:2">
-      <img src="img/hero/layers/12-visitor-left.webp" alt="" width="44" height="135" style="left:45.2381%;top:65.4342%;width:3.4921%;--depth:2">
-      <img src="img/hero/layers/13-visitor-centre.webp" alt="" width="45" height="125" style="left:49.6825%;top:66.2745%;width:3.5714%;--depth:2">
-      <img src="img/hero/layers/14-visitor-right.webp" alt="" width="43" height="134" style="left:53.9683%;top:65.7143%;width:3.4127%;--depth:2">
+      <img src="img/hero/art/02-clouds.webp" alt="" width="1260" height="1785" style="--depth:9">
+      <img src="img/hero/art/03-head-and-trees.webp" alt="" width="1260" height="1785" fetchpriority="high" style="--depth:2">
+      <img src="img/hero/art/04-building.webp" alt="" width="1260" height="1785" style="--depth:2">
+      <img src="img/hero/art/05-people.webp" alt="" width="1260" height="1785" style="--depth:2">
     </div>
   </div>
   </div>
