@@ -119,7 +119,9 @@ details[open] summary{margin-bottom:8px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 
 /* quote */
-.quote{background:#00452A;color:#fff;padding:64px 0} /* deep green, as on the brochure's quote page */
+.quote{position:relative;background:#083C26;color:#fff;padding:72px 0 64px} /* deep green, as on the brochure's quote page */
+/* scalloped edge (img/scallop.svg — row of #083C26 circles) along the join with the number boxes; half of each circle bites up into the boxes */
+.quote::before{content:"";position:absolute;left:0;right:0;top:-13.78px;height:27.56px;background:url(img/scallop.svg) 0 0/1323px 27.56px repeat-x;pointer-events:none}
 .quote blockquote{margin:0 auto;max-width:860px;text-align:center}
 .quote p{font-size:clamp(20px,2.6vw,28px);font-weight:300;line-height:1.45;margin-bottom:16px}
 .quote p::before{content:"\201C";display:block;font-size:64px;line-height:.6;color:var(--yel);font-weight:600;margin-bottom:18px}
