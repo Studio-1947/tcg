@@ -88,11 +88,12 @@ details[open] summary{margin-bottom:8px}
 .hero{position:relative;background:#ba2717 url(img/hero/red-paper.webp) center/cover;color:#fff;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding-top:clamp(88px,9vw,120px);min-height:min(100vh,940px)}
 .hero-copy{padding-bottom:clamp(32px,5vw,72px)}
-.hero-head{align-self:end;justify-self:end;display:block;width:100%;max-width:620px;height:auto;max-height:calc(min(100vh,940px) - 100px);object-fit:contain;object-position:right bottom}
+/* bigger and cropped: the head overflows its column to the right and the shoulders run off the bottom edge (hero clips it) */
+.hero-head{align-self:end;justify-self:start;display:block;width:140%;max-width:none;height:auto;margin-bottom:-24%;pointer-events:none}
 @media (max-width:767px){
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:84px;min-height:0}
   .hero-copy{padding-bottom:0}
-  .hero-head{justify-self:center;max-width:min(88vw,420px);max-height:none}
+  .hero-head{width:125vw;margin-left:-4vw;margin-bottom:-30%}
 }
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:999px;margin-bottom:20px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--yel)}
