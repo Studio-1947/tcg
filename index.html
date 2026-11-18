@@ -849,8 +849,8 @@ details[open] summary{margin-bottom:8px}
       for (var i = pts.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
       return pts;
     }
-    $$('.rcard[data-icon]').forEach(function(card, n){
-      var idx = n % 6;
+    var all = [];
+    $$('.rcard[data-icon]').forEach(function(card){
       if (!ICONS[card.dataset.icon]) return;
       var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); card.prepend(cv);
       var g = cv.getContext('2d'), pts = sample(card.dataset.icon), dots = [], W = 0, H = 0, dpr = 1;
@@ -894,19 +894,22 @@ details[open] summary{margin-bottom:8px}
         if (!raf) raf = requestAnimationFrame(tick);
       }
       new ResizeObserver(layout).observe(card);
-      // endless loop: gather → hold → scatter → rest → … ; each card starts at its own offset; pauses off screen
-      var timer = 0, phase = 0, visible = false;
-      function loop(){
-        if (!visible) return;
-        phase = 1 - phase; go(phase);
-        timer = setTimeout(loop, phase ? 1200 + 2200 : 1200 + 1100);   // tween time + hold
-      }
-      if (!calm) new IntersectionObserver(function(es){
-        visible = es[0].isIntersecting;
-        clearTimeout(timer);
-        if (visible) timer = setTimeout(loop, 250 + idx * 420);
-      }).observe(card);
+      // all cards share one clock (see below): visible cards animate, hidden ones just jump to the current state
+      var api = { visible: false, set: function(v){
+        if (api.visible) go(v);
+        else { cancelAnimationFrame(raf); raf = 0; t = from = to = v; }
+      } };
+      if (!calm) new IntersectionObserver(function(es){ api.visible = es[0].isIntersecting; if (api.visible) draw(); }).observe(card);
+      all.push(api);
     });
+    // one shared loop: every card gathers and scatters at the same moment — gather → hold → scatter → rest → …
+    if (!calm && all.length) {
+      var phase = 0;
+      (function loop(){
+        if (all.some(function(c){ return c.visible; })) { phase = 1 - phase; all.forEach(function(c){ c.set(phase); }); }
+        setTimeout(loop, phase ? 1200 + 2200 : 1200 + 1100);   // tween time + hold
+      })();
+    }
   })();
 
 })();
