@@ -907,7 +907,8 @@ details[open] summary{margin-bottom:8px}
       card.addEventListener('pointerenter', enter); card.addEventListener('pointerleave', leave);
       card.addEventListener('focus', enter); card.addEventListener('blur', leave);
       // all cards share one clock (see below): visible cards animate, hidden ones just jump to the current state
-      var api = { visible: false, set: function(v){
+      // rhythm group: 1st, 3rd, 5th card of its grid = 0; 2nd, 4th, 6th = 1
+      var api = { visible: false, group: Array.prototype.indexOf.call(card.parentNode.querySelectorAll('.rcard'), card) % 2, set: function(v){
         phaseNow = v; if (hovered) return;
         if (api.visible) go(v);
         else { cancelAnimationFrame(raf); raf = 0; t = from = to = v; }
@@ -920,7 +921,8 @@ details[open] summary{margin-bottom:8px}
       var phase = 0;
       (function loop(){
         // the loop only hints at the shape (dots drift ~45% of the way); the complete icon forms only on hover
-        if (all.some(function(c){ return c.visible; })) { phase = 1 - phase; all.forEach(function(c){ c.set(phase * .45); }); }
+        // two rhythms: odd cards (1, 3, 5) and even cards (2, 4, 6) move in opposite beats
+        if (all.some(function(c){ return c.visible; })) { phase = 1 - phase; all.forEach(function(c){ c.set((c.group ? 1 - phase : phase) * .45); }); }
         setTimeout(loop, phase ? 2600 + 2600 : 2600 + 1600);   // tween time + hold
       })();
     }
