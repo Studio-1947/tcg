@@ -103,10 +103,6 @@ details[open] summary{margin-bottom:8px}
 .o-dates sup{font-size:.6em;vertical-align:.5em;line-height:0}
 .hero-sub{font-size:16px;max-width:44ch;opacity:.92;margin-bottom:26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.facts{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:560px;color:var(--ink)}
-.facts li{padding:18px 18px;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);box-shadow:0 14px 32px rgba(0,0,0,.16)}
-.facts b{font-size:32px;font-weight:600;color:var(--navy);line-height:1}
-.facts span{font-size:13px;color:var(--muted);margin-top:4px}
 
 /* quote */
 .quote{background:var(--navy);color:#fff;padding:64px 0}
@@ -155,29 +151,27 @@ details[open] summary{margin-bottom:8px}
 @media (max-width:640px){.cards3{grid-template-columns:1fr}}
 
 /* gallery */
-/* research infrastructure: brochure spread layout */
-.infra{display:grid;grid-template-columns:repeat(12,1fr);gap:16px 18px;align-items:start}
-.infra figure{position:relative;margin:0}
-.infra img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
-.i1{grid-area:1/1/2/4;aspect-ratio:4/3}
-.i2{grid-area:1/4/2/7;aspect-ratio:4/3}
-.i3{grid-area:1/8/2/10;aspect-ratio:1}
-.i4{grid-area:1/10/3/13;align-self:stretch;min-height:100%}
-.i5{grid-area:3/1/4/7;aspect-ratio:16/7}
-.infra-h{grid-area:2/1/3/13;position:relative;z-index:2;margin:-.12em 0 -.08em;font-size:clamp(56px,11.5vw,168px);font-weight:600;line-height:.86;letter-spacing:-.02em;color:#174C9C;filter:url(#torn)}
-.infra-t{grid-area:3/8/4/13;align-self:end;margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
-.blob{position:absolute;width:44px;height:38px;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;box-shadow:0 0 0 5px #fff;filter:url(#torn);z-index:1}
-.blob.y{background:#F7B52C}.blob.g{background:#2E6B4A}
-.blob.tl{left:-10px;top:-10px}.blob.tr{right:-10px;top:-10px}.blob.bl{left:-10px;bottom:-10px}.blob.br{right:-10px;bottom:-10px}
-@media (max-width:899px){
-  .infra{grid-template-columns:1fr 1fr;gap:14px}
-  .infra-h{grid-area:auto;grid-column:1/-1;order:-1;margin:0 0 8px;font-size:clamp(48px,15vw,96px)}
-  .i1,.i2,.i3{grid-area:auto;aspect-ratio:4/3}
-  .i4{grid-area:auto;aspect-ratio:4/3;min-height:0}
-  .i5{grid-area:auto;grid-column:1/-1;aspect-ratio:16/8}
-  .infra-t{grid-area:auto;grid-column:1/-1}
+/* research infrastructure: the exact artwork (img/research.svg), full-bleed so the right photo runs off the edge as designed */
+#infrastructure{padding:24px 0}
+.infra-art{display:block;width:100vw;max-width:none;height:auto;margin-left:calc(50% - 50vw)}
+.infra-t{display:none;margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
+@media (max-width:640px){.infra-t{display:block}} /* the artwork's own copy gets too small on phones */
+
+/* key facts: four square boxes in a row, joined, alternating yellow and blue */
+.keyfacts{padding:56px 0;background:#fff}
+.kf{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr);max-width:880px}
+.kf li{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--yel);color:var(--deep)}
+.kf li:nth-child(even){background:var(--navy);color:#fff}
+.kf li:first-child{border-radius:var(--r) 0 0 var(--r)}
+.kf li:last-child{border-radius:0 var(--r) var(--r) 0}
+.kf b{font-size:clamp(44px,6vw,72px);font-weight:600;line-height:1}
+.kf span{margin-top:8px;font-size:clamp(13px,1.4vw,16px);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){
+  .kf{grid-template-columns:1fr 1fr}
+  .kf li:first-child{border-radius:var(--r) 0 0 0}.kf li:nth-child(2){border-radius:0 var(--r) 0 0}
+  .kf li:nth-child(3){border-radius:0 0 0 var(--r);background:var(--navy);color:#fff}
+  .kf li:last-child{border-radius:0 0 var(--r) 0;background:var(--yel);color:var(--deep)}
 }
-@media (max-width:640px){.gallery{grid-auto-columns:82%}}
 
 /* leaders */
 .leaders{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px}
@@ -412,10 +406,6 @@ details[open] summary{margin-bottom:8px}
       <a class="btn btn-y" href="#schedule">See the schedule <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-o" href="#speakers">Meet the speakers</a>
     </div>
-    <ul class="facts">
-      <li><b>5</b><span>days</span></li><li><b>9</b><span>speakers</span></li>
-      <li><b>16</b><span>participants</span></li><li><b>7</b><span>places to visit</span></li>
-    </ul>
   </div>
   <div class="hero-art" role="img" aria-label="Paper-cut portrait above a wooded landscape, the TCG CREST campus and three visitors.">
     <div class="hero-layers">
@@ -434,7 +424,12 @@ details[open] summary{margin-bottom:8px}
     </div>
   </div>
   </div>
-</section><section class="quote"><div class="wrap"><blockquote><p>The future is not some place we are going, but one we are creating. The paths are not to be found, but made. And the activity of making them changes both the maker and the destination.</p><footer>John Sachar</footer></blockquote></div></section><section class="sec" id="about"><div class="wrap">
+</section><section class="keyfacts" aria-label="The programme in numbers"><div class="wrap">
+  <ul class="kf">
+    <li><b>5</b><span>days</span></li><li><b>9</b><span>speakers</span></li>
+    <li><b>16</b><span>participants</span></li><li><b>7</b><span>places to visit</span></li>
+  </ul>
+</div></section><section class="quote"><div class="wrap"><blockquote><p>The future is not some place we are going, but one we are creating. The paths are not to be found, but made. And the activity of making them changes both the maker and the destination.</p><footer>John Sachar</footer></blockquote></div></section><section class="sec" id="about"><div class="wrap">
   <div class="about-grid">
     <div>
       <p class="kicker">TCG CREST University</p>
@@ -448,17 +443,10 @@ details[open] summary{margin-bottom:8px}
     <button role="tab" aria-selected="true" aria-controls="pane-centres" id="tab-centres">Research centres</button>
     <button role="tab" aria-selected="false" aria-controls="pane-schools" id="tab-schools">Schools</button>
   </div><div class="cards3 pane" role="tabpanel" id="pane-centres" aria-labelledby="tab-centres"><article class="ccard"><div class="ccard-img"><img src="img/cquere.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">CQuERE</span><h3>Centre for Quantum Engineering, Research and Education</h3><p>CQuERE is a dedicated centre for cutting-edge research in the emerging field of quantum engineering. It aims to train future researchers for academia and industry, keeping in mind the pressing need to foster strong national and international collaborations between the two domains.</p><details><summary>Read more</summary><p>Our vision is to establish CQuERE as a world-class research centre in quantum science and technology by creating a stimulating research environment that combines experiment and theory and brings together researchers in this field from India and abroad.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/cquere.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">IAI</span><h3>Institute of Advancing Intelligence</h3><p>Focussed on AI &amp; Machine Learning (ML), Translational research in Mathematics (TRIM) and Cryptology, the centre is directed towards providing the best possible environment for learning and research in the quantitative, computational, technological and analytical streams.</p></div></article><article class="ccard"><div class="ccard-img"><img src="img/rise.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">RISE</span><h3>Research Institute for Sustainable Energy</h3><p>Next generation energy storage technology, mainly focusing on Na ion battery, light weight battery, solid state battery, battery works at sub zero temperature, lower in cost, supply chain independent and fast charging batteries.</p><details><summary>Read more</summary><p>We couple state of art spectroscopic, microscopic and scattering based characterisations coupled with electrochemistry to solve critical challenges of next generation battery.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/chinta.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">CHINTA</span><h3>Centre for High Impact Neuroscience and Translational Applications</h3><p>CHINTA (Bengali for “thought” or “idea”) is a translational neuroscience research centre established in early 2023, inspired by the vision of Dr. Purnendu Chatterjee and funded by TCG CREST, to address the major public health threat posed by neurodegenerative, neuropsychiatric and neurodevelopmental disorders, especially in India.</p><details><summary>Read more</summary><p>It studies brain disorders, a major public health threat in India, using patient-derived neural stem cells instead of animal models. By using cells from Indian patients, it aims to find population-specific mechanisms and build a cell repository for drug screening. It also promotes collaboration across the physical, computational, engineering and biomedical sciences.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/care.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">CARE</span><h3>Cancer related Advance Research and Education</h3><p>CARE is dedicated to driving transformative advancements in cancer research and care. With a specific focus on translational research and education, we aim to address global challenges in the management and treatment of cancer including India-centric cancers while delving into the nuances of etiology and personalized treatment responses.</p><details><summary>Read more</summary><p>Our multidisciplinary team of world-class researchers, clinicians, and educators is committed to unravelling the complexities of cancer, fostering groundbreaking discoveries, and improving patient outcomes.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/ftsi.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">FTSI</span><h3>Food Technology and Science Institute</h3><p>A state-of-art centre dedicated to pioneering research and education in the realm of food science. With the global population projected to reach 10 billion by 2050, the imperative of delivering high-quality nutrition sustainably for all seems to be an insurmountable challenge.</p><details><summary>Read more</summary><p>Our interdisciplinary team of world-class scientists and researchers is passionately dedicated to advancing this cause through cutting-edge research and innovative solutions, unlocking the hidden potential of natural treasures.</p></details></div></article></div><div class="cards3 pane" role="tabpanel" id="pane-schools" aria-labelledby="tab-schools" hidden><article class="ccard"><div class="ccard-img"><img src="img/shess.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">SHESS</span><h3>School of Health, Environment and Sustainability Studies</h3><p>An interdisciplinary school, integrating frugal healthtech innovation and health data-science to develop evidence-based data-driven climate-resilient public health policies.</p><details><summary>Read more</summary><p>It is focused at the intersection of science &amp; society to address the anthropological barriers, and enable democratisation and diffusion for at-scale sustainable improvement of population health.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/shss.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">SHSS</span><h3>School of Humanities and Social Sciences</h3><p>With its location in Kolkata, SHSS envisions revitalising the city’s legacy of interdisciplinary research, teaching and collaboration by bringing together established and emerging scholars from across India.</p><details><summary>Read more</summary><p>Moving beyond traditional disciplinary boundaries, it introduces thematic clusters that draw on qualitative approaches from History, Anthropology, Sociology, Political Science and Literary Studies. These clusters explore art, science, urban life, society, media and culture, creating fresh opportunities for scholarship, dialogue and collaborative inquiry.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/sns.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">SNS</span><h3>School of Natural Sciences</h3><p>The School of Natural Sciences advances fundamental and translational research with a strong emphasis on interdisciplinary learning and innovation.</p><details><summary>Read more</summary><p>The academic and research initiatives of the school span a wide spectrum of high-impact domains, including sustainable energy solutions, translational neuroscience, cutting-edge cancer research, emerging quantum technologies, and advancements in food science and technology. By fostering collaboration across these areas, we strive to address pressing global challenges and nurture future-ready scientific talent capable of driving progress in health, technology, and sustainability.</p></details></div></article><article class="ccard"><div class="ccard-img"><img src="img/smcs.jpg" alt="" loading="lazy"></div><div class="ccard-b"><span class="tag">SMCS</span><h3>School of Mathematics and Computer Sciences</h3><p>The School of Mathematics and Computer Sciences leads cutting-edge research and education in pure and applied mathematics, theoretical computer science, artificial intelligence, and data science, building strong foundations for the digital and computational frontiers of the future.</p><details><summary>Read more</summary><p>The school aims to cultivate highly skilled researchers with strong analytical and quantitative capabilities essential for modern science and technology in the areas of Cryptology, Translational Mathematics, and Artificial Intelligence and Machine Learning.</p></details></div></article></div></div></section><section class="sec" id="infrastructure"><div class="wrap">
-  <!-- layout copied from the brochure spread (pp. 12–13): photos around a huge torn-edge headline -->
-  <div class="infra">
-    <figure class="i1"><img src="img/infra1.jpg" alt="Bioreactors in a TCG CREST laboratory" loading="lazy"><span class="blob y tl" aria-hidden="true"></span></figure>
-    <figure class="i2"><img src="img/infra3.jpg" alt="Researchers at a glovebox" loading="lazy"><span class="blob g bl" aria-hidden="true"></span></figure>
-    <figure class="i3"><img src="img/infra4.jpg" alt="X-ray diffractometer" loading="lazy"><span class="blob y tl" aria-hidden="true"></span></figure>
-    <figure class="i4"><img src="img/infra5.jpg" alt="Researcher at an ultra-high vacuum system" loading="lazy"><span class="blob g br" aria-hidden="true"></span></figure>
-    <h2 class="infra-h">Research<br>infrastructure</h2>
-    <figure class="i5"><img src="img/infra2.jpg" alt="Co-localised AFM and Raman spectroscopy setup" loading="lazy"><span class="blob y tr" aria-hidden="true"></span></figure>
-    <p class="infra-t">It has highly advanced research infrastructure including Quantum Computer, 2-photon Microscopy, Raman Spectroscopy, XRD, Animal lab. etc. Together, TCG CREST University foster a culture of knowledge exchange through joint projects, faculty exchange and international collaborations making TCG CREST one of India&#x27;s most distinctive and research-driven universities.</p>
-  </div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="torn"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
+  <!-- exact artwork from ~/Downloads/asset.svg (embedded photos re-encoded to WebP) -->
+  <h2 class="sr">Research infrastructure</h2>
+  <img class="infra-art" src="img/research.svg" width="956" height="595" loading="lazy" alt="Research infrastructure: photos of bioreactors, researchers at a glovebox, an X-ray diffractometer, an ultra-high vacuum system and an AFM–Raman setup around the headline.">
+  <p class="infra-t">It has highly advanced research infrastructure including Quantum Computer, 2-photon Microscopy, Raman Spectroscopy, XRD, Animal lab. etc. Together, TCG CREST University foster a culture of knowledge exchange through joint projects, faculty exchange and international collaborations making TCG CREST one of India&#x27;s most distinctive and research-driven universities.</p>
 </div></section><section class="sec" id="leadership"><div class="wrap"><p class="kicker">Leadership</p><h2 class="h2">The people behind TCG CREST</h2><div class="leaders"><article class="leader"><figure><img src="img/founder.jpg" alt="Dr. Purnendu Chatterjee" loading="lazy"></figure><div class="leader-b">
       <h3>Dr. Purnendu Chatterjee</h3><p class="role">Founder and Chairman of TCG CREST</p><p>Dr. Purnendu Chatterjee is the Founder and Chairman of The Chatterjee Group (TCG) &amp; Chancellor of TCG CREST University. An alumnus of IIT Kharagpur and UC Berkely, and an early believer in the science &amp; technology uniqueness of India, Dr. Chatterjee has been at the forefront of industrialisation in West Bengal. TCG has compiled a highly successful investment record in India in a number of key areas, including: Financial Services, Pharmaceuticals, Life Sciences, Information Technology Services, Software, Engineering, Petrochemicals, Chemicals, and Real Estate. As one of the primary founders of the Indian School of Business, Dr. Chatterjee is passionately committed to promoting Entrepreneurship as the key to India’s economic development. He is a member of the College of Engineering Advisory Board at the University of California, Berkeley.</p><details><summary>Read more</summary><p>TCG CREST University is a non-profit venture of TCG group founded on the principle of “Wealth-to-Knowledge” cycle. Apart from the University in Kolkata, India, TCG CREST is also planning expansion to other cities of India and UK, Japan and other countries.</p></details></div></article><article class="leader"><figure><img src="img/vc.jpg" alt="Prof. Malabika Sarkar" loading="lazy"></figure><div class="leader-b">
       <h3>Prof. Malabika Sarkar</h3><p class="role">Mentor &amp; Vice-Chancellor of TCG CREST</p><p>She is leading shaping TCG CREST into a research-first university. She was Vice-Chancellor of Ashoka University, Delhi NCR, from 2019 to 2023 and Professor of English. As Principal Advisor and Professor of English at Ashoka University from 2015, she was additionally Ashoka’s first Dean of Faculty and Research (2016-2019) before becoming Vice-Chancellor in 2019. She was First Vice-Chancellor of Presidency University in Kolkata (2011-14), responsible for the transition of the institution from Presidency College (established as Hindu College in 1817) to Presidency University. She was earlier a Professor of English at Jadavpur University, a member of the University Council (1980-85), a panel member of NAAC, and member of other UGC committees.</p><details><summary>Read more</summary><p>An alumna of Cambridge University, later Visiting Fellow and Life Member of Clare Hall College, Cambridge, she was elected a Foundation Fellow at Clare Hall in 2025. Primarily a Miltonist, her academic field is Early Modern Literature and the History of Science, she was the Founder President of the Centre for Studies in Romantic Literature (CSRL) from 1994 to 2018. Her books include Cosmos and Character in Paradise Lost (New York: Palgrave Macmillan, 2012), Moneta’s Veil: Essays on Nineteenth Century Literature (Delhi: Pearson, 2009), The Bengal Club in History (Kolkata: The Bengal Club, 2006) apart from multiple authoritative and scholarly book chapters. She is an invited Fellow of the English Association (FEA), UK, and a member of the International Advisory Board of the journal European Romantic Review.</p></details></div></article></div></div></section><section class="sec sec-navy" id="shess"><div class="wrap">
