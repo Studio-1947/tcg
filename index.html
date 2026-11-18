@@ -171,6 +171,9 @@ details[open] summary{margin-bottom:8px}
 .rgrid+.rg-h{margin-top:clamp(40px,5vw,64px)}
 #pane-schools{grid-template-columns:repeat(2,minmax(0,1fr))}   /* the 4 schools as a 2 × 2 grid */
 @media (max-width:600px){#pane-schools{grid-template-columns:1fr}}
+#pane-centres{grid-template-columns:repeat(3,minmax(0,1fr))}   /* the 6 research centres as a 3 × 2 grid */
+@media (max-width:999px){#pane-centres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){#pane-centres{grid-template-columns:1fr}}
 .rcard{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(260px,25vw,350px);padding:clamp(20px,2.6vw,36px) clamp(16px,1.8vw,22px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:clamp(20px,2.2vw,30px);background:#fff;transition:border-color .25s,box-shadow .25s}
 .rcard canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 /* hover / focus: reversed — dark blue card, white dots (drawn by the script), white name, inverted arrow */
