@@ -677,10 +677,13 @@ details[open] summary{margin-bottom:8px}
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
-  // header shadow
-  var bar = $('#topbar');
-  var onScroll = function(){ bar.classList.toggle('scrolled', window.scrollY > 8); };
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // navbar: stays hidden over the hero and the 4 number boxes; slides in at the top once you scroll past the boxes
+  var bar = $('#topbar'), facts = $('.keyfacts');
+  var onScroll = function(){
+    var after = facts ? facts.getBoundingClientRect().bottom <= 0 : window.scrollY > 8;
+    bar.classList.toggle('scrolled', after);
+  };
+  window.addEventListener('scroll', onScroll, {passive:true}); window.addEventListener('resize', onScroll); onScroll();
 
   // mobile drawer
   var drawer = $('#drawer'), btn = $('#menuBtn');
