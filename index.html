@@ -164,10 +164,11 @@ details[open] summary{margin-bottom:8px}
 .kf{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);width:100vw;margin:0 calc(50% - 50vw)}
 .kf li{--ac:var(--navy);--aa:var(--yel);aspect-ratio:1;background:var(--yel);color:var(--deep)}
 .kf li:nth-child(even){--ac:var(--yel);--aa:var(--navy);background:var(--navy);color:#fff}
-.kf a{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:inherit;text-decoration:none;border-radius:inherit}
+/* left aligned: label at the top, number at the bottom */
+.kf a{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;padding:clamp(16px,2.2vw,32px);color:inherit;text-decoration:none;border-radius:inherit}
 .kf a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-.kf b{font-size:clamp(44px,6vw,72px);font-weight:600;line-height:1}
-.kf span{margin-top:8px;font-size:clamp(13px,1.4vw,16px);letter-spacing:.06em;text-transform:uppercase}
+.kf b{order:2;font-size:clamp(56px,9vw,140px);font-weight:600;line-height:.9}
+.kf span{order:1;padding-right:44px;font-size:clamp(13px,1.4vw,16px);letter-spacing:.06em;text-transform:uppercase}
 /* round ↗ arrow, top right of each box */
 .kf-go{position:absolute;top:clamp(10px,1.4vw,16px);right:clamp(10px,1.4vw,16px);width:clamp(26px,2.6vw,34px);height:auto;transition:transform .2s}
 .kf-go circle{fill:var(--ac);stroke:none}
