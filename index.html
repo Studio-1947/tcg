@@ -84,19 +84,15 @@ details[open] summary::after{content:"\2212"}
 details[open] summary{margin-bottom:8px}
 
 /* hero */
-/* hero from changemakers-png-layers 2: red paper (rotated 90° to landscape) behind everything; 4 full-canvas layers
-   (clouds, head + trees, building, people) stacked at one origin. Copy left + art right; stacked below 768px.
-   Clouds move more; head, building and people move together so the building-shaped opening stays covered. */
+/* hero: just the red paper background, copy on the left and the collage head on the right, its shoulders resting on the bottom edge */
 .hero{position:relative;background:#ba2717 url(img/hero/red-paper.webp) center/cover;color:#fff;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(16px,3vw,48px);padding-top:clamp(88px,9vw,120px);padding-bottom:clamp(32px,5vw,72px)}
-.hero-art{position:relative;width:100%;overflow:hidden;aspect-ratio:1120/1200;-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}
-.hero-layers{position:absolute;width:97.875%;aspect-ratio:1260/1785;left:1.0714%;top:-7.0833%}
-.hero-layers img{position:absolute;inset:0;width:100%;display:block;height:auto;pointer-events:none;transform:translate(calc(var(--motion-x,0px) * var(--depth)),calc(var(--motion-y,0px) * var(--depth)))}
-@media (prefers-reduced-motion:reduce){.hero-layers img{transform:none}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding-top:clamp(88px,9vw,120px);min-height:min(100vh,940px)}
+.hero-copy{padding-bottom:clamp(32px,5vw,72px)}
+.hero-head{align-self:end;justify-self:end;display:block;width:100%;max-width:620px;height:auto;max-height:calc(min(100vh,940px) - 100px);object-fit:contain;object-position:right bottom}
 @media (max-width:767px){
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:84px;padding-bottom:32px}
-  .hero-art{max-width:32rem;justify-self:center;aspect-ratio:720/750}
-  .hero-layers{width:96.25%;left:1.9444%;top:-7.0667%}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:84px;min-height:0}
+  .hero-copy{padding-bottom:0}
+  .hero-head{justify-self:center;max-width:min(88vw,420px);max-height:none}
 }
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:999px;margin-bottom:20px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--yel)}
@@ -429,14 +425,9 @@ details[open] summary{margin-bottom:8px}
       <a class="btn btn-o" href="#speakers">Meet the speakers</a>
     </div>
   </div>
-  <div class="hero-art" role="img" aria-label="Paper-cut portrait above a wooded landscape, the TCG CREST campus and three visitors.">
-    <div class="hero-layers">
-      <img src="img/hero/art/02-clouds.webp" alt="" width="1260" height="1785" style="--depth:9">
-      <img src="img/hero/art/03-head-and-trees.webp" alt="" width="1260" height="1785" fetchpriority="high" style="--depth:2">
-      <img src="img/hero/art/04-building.webp" alt="" width="1260" height="1785" style="--depth:2">
-      <img src="img/hero/art/05-people.webp" alt="" width="1260" height="1785" style="--depth:2">
-    </div>
-  </div>
+  <img class="hero-head" src="img/hero/head.webp" width="1100" height="1310" fetchpriority="high" alt="Paper-collage profile of a head filled with science, city, nature and health motifs.">
+
+
   </div>
 </section><section class="keyfacts" aria-label="The programme in numbers"><div class="wrap">
   <ul class="kf">
@@ -769,35 +760,6 @@ details[open] summary{margin-bottom:8px}
     function sync(){ btns[0].disabled = row.scrollLeft < 4; btns[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4; }
     btns.forEach(function(b){ b.addEventListener('click', function(){ stepTo(+b.dataset.dir); }); });
     row.addEventListener('scroll', sync, {passive:true}); window.addEventListener('resize', sync); sync();
-  })();
-
-  // hero layers: pointer parallax on laptop, scroll parallax on mobile (from motion.js in the asset pack)
-  (function(){
-    var hero = $('.hero'), art = hero && $('.hero-art', hero); if (!art) return;
-    var calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 767px)');
-    var x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-    function c(v){ return Math.max(-1, Math.min(1, v)); }
-    function draw(){ var k = Math.min(1, art.clientWidth / 560); art.style.setProperty('--motion-x', x * k + 'px'); art.style.setProperty('--motion-y', y * k + 'px'); }
-    function tick(){
-      if (Math.abs(tx - x) + Math.abs(ty - y) < .01) { x = tx; y = ty; raf = 0; }
-      else { x += (tx - x) * .16; y += (ty - y) * .16; raf = requestAnimationFrame(tick); }
-      draw();
-    }
-    function aim(nx, ny){ if (calm.matches) return; tx = nx; ty = ny; if (!raf) raf = requestAnimationFrame(tick); }
-    function onScroll(){
-      if (!narrow.matches || calm.matches) return;
-      var r = art.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;
-      aim(0, c(1 - 2 * (r.top + r.height / 2) / innerHeight) * .65);
-    }
-    function reset(){ cancelAnimationFrame(raf); raf = 0; x = y = tx = ty = 0; draw(); onScroll(); }
-    hero.addEventListener('pointermove', function(e){
-      if (narrow.matches || e.pointerType === 'touch' || calm.matches) return;
-      var r = hero.getBoundingClientRect();
-      aim(c(2 * (e.clientX - r.left) / r.width - 1), c(2 * (e.clientY - r.top) / r.height - 1));
-    });
-    hero.addEventListener('pointerleave', function(){ if (!narrow.matches) aim(0, 0); });
-    addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);
-    narrow.addEventListener('change', reset); calm.addEventListener('change', reset); onScroll();
   })();
 
   // participants: 2 endless rows (cards 1–8 left→right, 9–16 right→left); copies are hidden from screen readers and keyboards
