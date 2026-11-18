@@ -219,21 +219,15 @@ details[open] summary{margin-bottom:8px}
 .note a{font-weight:600}
 
 /* speakers */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.chips button{border:1.5px solid #C7D3E3;background:#fff;color:var(--navy);font:inherit;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
-.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.speakers{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:12px max(20px,calc(50% - 170px)) 20px;margin:0 calc(50% - 50vw)}
-.speakers::-webkit-scrollbar{display:none}
-.speakers>.spk{flex:0 0 min(340px,78vw);scroll-snap-align:center;transform:scale(.9);opacity:.45;transition:transform .35s,opacity .35s;cursor:pointer}
-.speakers>.spk.on{transform:none;opacity:1}
-@media (prefers-reduced-motion:reduce){.speakers>.spk{transition:none}}
+.speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:899px){.speakers{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media (max-width:480px){.speakers{grid-template-columns:1fr}}
 /* single image card: photo, name + time over a shade, arrow opens the bio */
 .spk{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#E3E8EF}
-.spk[hidden]{display:none}
 .spk-photo{position:absolute;inset:0;margin:0}
 .spk-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .4s}
 .spk-photo::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,26,56,.88))}
-.spk.on:hover .spk-photo img{transform:scale(1.04)}
+.spk:hover .spk-photo img{transform:scale(1.04)}
 .spk-tile{position:absolute;left:0;right:0;bottom:0;padding:20px 80px 20px 20px;color:#fff;z-index:1}
 .spk .when{font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--yel);margin:0 0 6px}
 .spk h3{font-size:21px;font-weight:400;line-height:1.2}
@@ -245,9 +239,6 @@ details[open] summary{margin-bottom:8px}
 .spk .more-btn svg{position:absolute;right:18px;bottom:20px;width:44px;height:44px;padding:12px;border-radius:999px;background:var(--yel);color:var(--deep);transition:transform .2s}
 .spk .more-btn:hover svg{transform:translateX(3px)}
 .spk .more-btn:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
-.spk-nav{display:flex;gap:8px;justify-content:center;margin-top:4px}
-.spk-nav button{width:44px;height:44px;border-radius:999px;border:1.5px solid #C7D3E3;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
-.spk-nav button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 
 /* participants */
 .pcarousel{position:relative;height:clamp(440px,68vh,640px);margin:0 calc(50% - 50vw);width:100vw;outline:none;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
@@ -452,9 +443,6 @@ details[open] summary{margin-bottom:8px}
   <div class="daytabs" role="tablist" aria-label="Programme days"><button role="tab" id="dtab-mon" aria-controls="day-mon" aria-selected="true"><span>Day 01</span><b>Mon 23 Nov</b></button><button role="tab" id="dtab-tue" aria-controls="day-tue" aria-selected="false"><span>Day 02</span><b>Tue 24 Nov</b></button><button role="tab" id="dtab-wed" aria-controls="day-wed" aria-selected="false"><span>Day 03</span><b>Wed 25 Nov</b></button><button role="tab" id="dtab-thu" aria-controls="day-thu" aria-selected="false"><span>Day 04</span><b>Thu 26 Nov</b></button><button role="tab" id="dtab-fri" aria-controls="day-fri" aria-selected="false"><span>Day 05</span><b>Fri 27 Nov</b></button></div><div class="day" role="tabpanel" id="day-mon" aria-labelledby="dtab-mon"><div class="day-head"><p class="kicker">Day 01 · Mon 23 Nov</p><h3>India: an enigma</h3></div><div class="day-body"><div><ol class="timeline"><li><time>9:30 AM</time><div><b>Introduction and SHESS</b></div></li><li class="brk"><time>10:20 AM</time><span>Break</span></li><li><time>10:40 AM</time><div><b>India: a historical evolution</b><span class="who"><img src=img/p-projit-bihari-mukharji.jpg alt>Prof. Projit Bihari Mukharji</span></div></li><li><time>11:30 AM</time><div><b>Partition, refugees and a new Bengali identity</b><span class="who"><img src=img/p-sumallya-mukhopadhyay.jpg alt>Dr. Sumallya Mukhopadhyay</span></div></li><li><time>12:15 PM</time><div><b>Health diplomacy: the Indian experience</b><span class="who"><img src=img/p-rushali-saha.jpg alt>Ms. Rushali Saha</span></div></li><li class="brk"><time>1:00 PM</time><span>Lunch</span></li><li><time>1:50 PM</time><div><b>Discussion</b></div></li><li><time>2:30 PM</time><div><b>Setting the context: Sundarbans</b><span class="who"><img src=img/p-bibaswan-basu.jpg alt>Dr. Bibaswan Basu</span></div></li><li class="brk"><time>3:00 PM</time><span>Coffee</span></li><li><time>3:10 PM</time><div><b>Visit to TCG Centres</b></div></li></ol></div></div></div><div class="day" role="tabpanel" id="day-tue" aria-labelledby="dtab-tue" hidden><div class="day-head"><p class="kicker">Day 02 · Tue 24 Nov</p><h3>Sunderbans, the hungry tide</h3></div><div class="day-body has-img"><div><div class="trip"><div><span>Depart</span><b>6:30 AM</b></div><div class="trip-line" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/></svg></div><div><span>Return</span><b>~7:30 PM</b></div></div><p class="note">Full-day field visit to the Sundarbans. <a href="#place-the-sundarbans">Read about the Sundarbans</a></p></div><figure class="day-img"><img src="img/mangrove.jpg" alt="" loading="lazy"></figure></div></div><div class="day" role="tabpanel" id="day-wed" aria-labelledby="dtab-wed" hidden><div class="day-head"><p class="kicker">Day 03 · Wed 25 Nov</p><h3>Kolkata, a kaleidoscope</h3></div><div class="day-body"><div><ol class="timeline"><li><time>9:00 AM</time><div><b>Palimpsest City: Kolkata&#x27;s pasts and futures</b><span class="who"><img src=img/p-jayanta-sengupta.jpg alt>Prof. Jayanta Sengupta</span></div></li><li><time>9:45 AM</time><div><b>Art, labour and life in Indian folk traditions</b><span class="who"><img src=img/p-sneha-bhattacharyya.jpg alt>Ms. Sneha Bhattacharyya</span></div></li><li class="brk"><time>10:25 AM</time><span>Coffee</span></li><li><time>10:40 AM</time><div><b>Chau dance performance</b></div></li><li><time>11:20 AM</time><div><b>Discussion</b></div></li><li><time>12:00 PM</time><div><b>Quantum research at CQuERE, TCG CREST</b><span class="who"><img src=img/p-srinivasa-prasannaa.jpg alt>Dr. Srinivasa Prasannaa</span></div></li><li class="brk"><time>12:45 PM</time><span>Lunch</span></li><li><time>1:30 PM</time><div><b>Kolkata visit, till 6:30 PM</b></div></li></ol></div></div></div><div class="day" role="tabpanel" id="day-thu" aria-labelledby="dtab-thu" hidden><div class="day-head"><p class="kicker">Day 04 · Thu 26 Nov</p><h3>IIT, a nation&#x27;s aspiration</h3></div><div class="day-body has-img"><div><div class="trip"><div><span>Depart</span><b>7:15 AM</b></div><div class="trip-line" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/></svg></div><div><span>Return</span><b>8:00 PM</b></div></div><ol class="timeline"><li><time></time><div><b>Frontiers of healthtech research at IIT Kgp</b><span class="who">Prof. Suman Chakraborty and team</span></div></li><li><time></time><div><b>Visit to research laboratories</b></div></li></ol><p class="note">Full-day visit to IIT Kharagpur. <a href="#place-iit-kharagpur">Read about IIT Kharagpur</a></p></div><figure class="day-img"><img src="img/iit2.jpg" alt="" loading="lazy"></figure></div></div><div class="day" role="tabpanel" id="day-fri" aria-labelledby="dtab-fri" hidden><div class="day-head"><p class="kicker">Day 05 · Fri 27 Nov</p><h3>TCG sums it all up</h3></div><div class="day-body has-img"><div><ol class="timeline"><li><time>9:00 AM</time><div><b>A perspective on fragile geography</b><span class="who"><img src=img/p-dipayan-dey.jpg alt>Dr. Dipayan Dey</span></div></li><li><time>9:50 AM</time><div><b>Energy and sustainability</b><span class="who"><img src=img/p-abhik-banerjee.jpg alt>Dr. Abhik Banerjee</span></div></li><li class="brk"><time>10:30 AM</time><span>Coffee</span></li><li><time>10:45 AM</time><div><b>Workshop</b></div></li><li><time>11:35 AM</time><div><b>Workshop, collaborations and projects</b></div></li><li class="brk"><time>12:30 PM</time><span>Lunch</span></li><li><time>1:00 PM</time><div><b>Drawing a close</b><span class="who"><img src=img/p-anirban-chakraborty.jpg alt>Dr. Anirban Chakraborty</span></div></li><li><time>1:15 PM</time><div><b>Certification ceremony</b><span class="who"><img src=img/p-malabika-sarkar.jpg alt>Prof. Malabika Sarkar</span></div></li><li><time>1:45 PM</time><div><b>Kolkata tour</b></div></li></ol></div><figure class="day-img"><img src="img/victoria2.jpg" alt="" loading="lazy"></figure></div></div></div></section><section class="sec sec-pale" id="speakers"><div class="wrap">
   <div class="split-head"><div><p class="kicker">Speakers</p><h2 class="h2">Voices across <span class="hl">five days</span></h2></div>
   <p class="lead">Researchers, practitioners and changemakers sharing their work with us across five days in Kolkata and the Sundarbans.</p></div>
-  <div class="chips" role="group" aria-label="Filter speakers by day">
-    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="mon">Mon 23</button><button aria-pressed="false" data-f="wed">Wed 25</button><button aria-pressed="false" data-f="fri">Fri 27</button>
-  </div>
   <div class="speakers"><article class="spk" data-day="mon">
       <figure class="spk-photo"><img src="img/p-projit-bihari-mukharji.jpg" alt="Prof. Projit Bihari Mukharji" loading="lazy"><span class="acc" aria-hidden="true"><i></i></span></figure>
       <div class="spk-tile"><p class="when">Mon 23 Nov · 10:40 AM</p><h3>Prof. Projit Bihari Mukharji</h3><p class="role">Dean, School of Humanities and Social Sciences, TCG CREST</p></div>
@@ -518,7 +506,7 @@ details[open] summary{margin-bottom:8px}
         <button class="more-btn" data-open="spk-abhik-banerjee">Talk & bio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       <template id="spk-abhik-banerjee"><div class="dlg-head"><img src="img/p-abhik-banerjee.jpg" alt=""><div><p class="when">Fri 27 Nov · 9:50 AM</p><h3>Dr. Abhik Banerjee</h3><p class="role">Team Leader and Associate Professor, RISE, TCG CREST</p></div></div>
         <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Energy &amp; Sustainability</h4><p>The transition towards a sustainable future requires innovative energy technologies, efficient storage solutions, and responsible utilization of natural resources. This talk will explore the evolving energy landscape, highlighting the role of renewable energy, advanced battery technologies, and sustainable materials in enabling a low-carbon economy. It will discuss key scientific and technological challenges in energy storage, alongside emerging opportunities for innovation, emphasising how research, technology development, and industrial translation can accelerate the global transition towards clean and sustainable energy.</p></div><h4 class="lbl">About the speaker</h4><p>Dr. Abhik Banerjee is the Team Leader and Associate Professor at the Research Institute of Sustainable Energy (RISE), TCG CREST. With over 15 years of experience, his research focuses on next-generation batteries, including solid-state, sodium-ion, silicon-based, and lithium/sodium metal anode technologies. His expertise spans materials design, chemical synthesis, advanced characterization, and understanding structure-property-performance relationships to develop safer, higher-energy-density, and faster-charging batteries.</p></template>
-    </article></div><div class="spk-nav"><button type="button" data-dir="-1" aria-label="Previous speaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Next speaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></section><section class="sec" id="participants"><div class="wrap">
+    </article></div></div></section><section class="sec" id="participants"><div class="wrap">
   <div class="split-head"><div><p class="kicker">Changemaker course · 23 to 27 November</p><h2 class="h2">Meet the <span class="hl">participants</span></h2></div>
   <p class="lead">Students and young professionals from around the world. Tap anyone to read their story.</p></div>
   <div class="people"><button class="pcard" data-open="p-sam-mccolgan" aria-label="Sam McColgan, Founder, Cadoc Capital. Read bio">
@@ -687,32 +675,6 @@ details[open] summary{margin-bottom:8px}
   tabs($('.tabs'));
   tabs($('.daytabs'));
 
-  // speaker filter
-  var chips = $$('.chips button'), spk = $$('.spk');
-  chips.forEach(function(c){ c.addEventListener('click', function(){
-    var f = c.dataset.f;
-    chips.forEach(function(x){ x.setAttribute('aria-pressed', x===c); });
-    spk.forEach(function(s){ s.hidden = !(f==='all' || s.dataset.day===f); });
-    row.scrollLeft = 0; focusSpk();
-  }); });
-
-  // speakers row: the centred card is the focused one
-  var row = $('.speakers'), smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  function shown(){ return spk.filter(function(s){ return !s.hidden; }); }
-  function centre(s){ row.scrollTo({left: s.offsetLeft - row.offsetLeft - (row.clientWidth - s.offsetWidth) / 2, behavior: smooth}); }
-  function focusSpk(){
-    var mid = row.scrollLeft + row.clientWidth / 2, best = null, bd = 1e9;
-    shown().forEach(function(s){ var d = Math.abs(s.offsetLeft - row.offsetLeft + s.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = s; } });
-    spk.forEach(function(s){ s.classList.toggle('on', s === best); });
-  }
-  var ft = 0;
-  row.addEventListener('scroll', function(){ if (!ft) ft = requestAnimationFrame(function(){ ft = 0; focusSpk(); }); }, {passive:true});
-  spk.forEach(function(s){ s.addEventListener('click', function(e){ if (!s.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); centre(s); } }, true); });
-  $$('.spk-nav button').forEach(function(b){ b.addEventListener('click', function(){
-    var list = shown(), i = list.indexOf($('.spk.on')) + (+b.dataset.dir);
-    if (list[i]) centre(list[i]);
-  }); });
-  window.addEventListener('resize', focusSpk); focusSpk();
 
   // dialog
   var dlg = $('#dlg'), body = $('#dlgC'), last = null;
