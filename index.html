@@ -28,7 +28,10 @@ section[id],article[id]{scroll-margin-top:calc(var(--bar) + 8px)}
 
 /* header */
 /* transparent over the hero; after the first scroll a clear frosted-glass pill */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:none;color:#fff}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:none;color:#fff;transition:opacity .3s,transform .3s}
+/* hidden while the page is at the top; slides in as the glass pill after the first scroll (still shows if tabbed into) */
+.topbar:not(.scrolled):not(:focus-within){opacity:0;transform:translateY(-100%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.topbar{transition:none}}
 .topbar-in{transition:height .3s,margin .3s,background-color .3s,border-color .3s,box-shadow .3s,border-radius .3s,padding .3s;border:1px solid transparent}
 .topbar.scrolled .topbar-in{height:54px;margin-top:8px;padding:0 8px 0 14px;width:calc(100% - 24px);max-width:calc(var(--wrap) - 24px);border-radius:999px;background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(0,26,56,.14);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px)}
 .topbar:not(.scrolled) .topbar-in{text-shadow:0 1px 10px rgba(90,10,4,.55)}
