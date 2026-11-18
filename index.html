@@ -176,7 +176,8 @@ details[open] summary{margin-bottom:8px}
 /* glass thumbnail cards (like the participants): illustration on top, name + round ↗ below, frosted glass over soft glows */
 #about{background:radial-gradient(45% 40% at 8% 60%,#FDE3E3,transparent 70%),radial-gradient(40% 40% at 92% 70%,#E1EEFC,transparent 70%),radial-gradient(45% 40% at 50% 100%,#FFF1D6,transparent 70%),#F6F7FA}
 .rcard{position:relative;container-type:inline-size;display:flex;flex-direction:column;gap:12px;padding:10px 10px 16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:1px solid rgba(255,255,255,.9);border-radius:22px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 #fff,0 10px 28px rgba(0,38,81,.08);transition:transform .25s,box-shadow .25s}
-.rcard:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 16px 34px rgba(0,38,81,.14)}
+.rcard:hover{transform:translateY(-3px)}
+#pane-centres .rcard,#pane-centres .rcard:hover{box-shadow:none}   /* research centres: no shadow */
 .rcard:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 /* research centres: no picture — only the centre's vector icon, centred in the top area of the glass card */
 .rc-thumb{position:relative;isolation:isolate;display:block;aspect-ratio:16/10}
@@ -185,7 +186,7 @@ details[open] summary{margin-bottom:8px}
 #pane-centres .rcard:nth-of-type(4n+2){--f1:#F7AFAF;--f2:#FCD58A}
 #pane-centres .rcard:nth-of-type(4n+3){--f1:#A9E4C8;--f2:#9CC8F5}
 #pane-centres .rcard:nth-of-type(4n+4){--f1:#FCD98A;--f2:#F5B3C8}
-.rc-thumb::before{content:"";position:absolute;inset:6% 18%;z-index:-1;border-radius:50%;background:radial-gradient(circle at 38% 40%,var(--f1),transparent 62%),radial-gradient(circle at 64% 62%,var(--f2),transparent 62%);filter:blur(22px);animation:fluid 10s ease-in-out infinite alternate}
+.rc-thumb::before{content:"";position:absolute;inset:-10% -6%;z-index:-1;background:radial-gradient(60% 70% at 38% 45%,var(--f1),transparent 70%),radial-gradient(60% 70% at 64% 58%,var(--f2),transparent 70%);opacity:.75;filter:blur(26px);animation:fluid 10s ease-in-out infinite alternate}   /* a soft wash, no circle edge */
 @media (prefers-reduced-motion:reduce){.rc-thumb::before{animation:none}}
 .rc-badge{position:absolute;left:50%;top:50%;width:clamp(64px,30cqw,104px);transform:translate(-50%,-50%);transition:transform .3s}
 .rc-badge svg{display:block;width:100%;height:auto;fill:none;stroke:var(--navy);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
