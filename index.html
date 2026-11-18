@@ -294,7 +294,12 @@ details[open] summary{margin-bottom:8px}
 .pphoto .acc{display:none}
 .pphoto img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
 .pinfo{display:flex;flex-direction:column;padding:2px 6px 6px}
-.pinfo small{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pinfo small{display:none} /* "Participant 01" labels removed from the cards */
+/* round ↗ arrow in the top-right corner of every participant card (same arrow as the speakers and number boxes) */
+.pcard::after{content:"";position:absolute;top:18px;right:18px;z-index:2;width:28px;height:28px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5' fill='none' stroke='%23fff' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;transition:transform .2s}
+.pcard:hover::after{transform:translate(2px,-2px)}
+@media (max-width:700px){.pcard::after{top:14px;right:14px;width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){.pcard::after{transition:none}}
 .pinfo b{font-size:18px;font-weight:600;line-height:1.2;margin:4px 0;color:var(--navy)}
 .pinfo span{font-size:13px;color:var(--muted);line-height:1.35}
 @media (max-width:999px){.people{grid-template-columns:repeat(3,1fr)}}
