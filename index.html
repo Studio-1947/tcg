@@ -17,7 +17,7 @@ h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.01em}
 /* max weight on this site is semibold */
 h1,h2,h3,h4,h5,h6,b,strong,th,dt{font-weight:600}
 p{margin:0 0 1em}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg:where(:not(.leaflet-zoom-animated)){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--yel);color:var(--ink);padding:8px 14px;border-radius:8px;z-index:100;font-weight:600}
@@ -331,7 +331,8 @@ details[open] summary{margin-bottom:8px}
 .timeline li:has(> time:empty){grid-template-columns:minmax(0,1fr)}
 .timeline li > time:empty{display:none}
 .timeline time{font-size:14px;font-weight:600;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
-.timeline li > div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+/* speaker sits in a fixed-width column, so every photo lines up under the one above it, name after the photo */
+.timeline li > div{display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:center;gap:8px 24px}
 .timeline b{font-size:17px;font-weight:600;color:var(--ink);line-height:1.35}
 .who{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-weight:500}
 .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;background:var(--pale)}
@@ -339,11 +340,11 @@ details[open] summary{margin-bottom:8px}
 .timeline li.brk time{color:#8A5A00}
 .timeline li.brk span{font-size:14px;font-weight:600;color:#8A5A00}
 /* half-width timelines (days with a photo) and phones: speaker drops under the title */
-.has-img .timeline li > div{flex-direction:column;align-items:flex-start}
+.has-img .timeline li > div{grid-template-columns:minmax(0,1fr)}
 @media (max-width:600px){
   .day{padding:18px 14px;border-radius:18px}
   .timeline li{grid-template-columns:1fr;gap:4px;padding:12px 8px}
-  .timeline li > div{flex-direction:column;align-items:flex-start}
+  .timeline li > div{grid-template-columns:minmax(0,1fr)}
   .timeline li.brk{grid-template-columns:auto 1fr;gap:12px}
 }
 .day-body.has-img{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
@@ -426,52 +427,100 @@ details[open] summary{margin-bottom:8px}
 @media (max-width:700px){.pfilter{display:flex;margin-bottom:18px}.pfilter button{padding:8px 14px;font-size:14px}}
 
 /* places */
+/* places map: a real map (Leaflet + OpenStreetMap tiles, softened), numbered pins, the two day-trip drives along the roads; list of places beside it */
 .pmap{margin:0 0 36px;background:#fff;border-radius:22px;padding:12px;box-shadow:0 1px 0 var(--line)}
-.pmap-scroll{overflow-x:auto;border-radius:14px}
-.pmap svg{display:block;width:100%;height:auto;min-width:640px;font-family:inherit}
+.pmap-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.pmap-stage{position:relative;border-radius:14px;overflow:hidden;background:#EEF2F6}
+.pmap-map{height:clamp(380px,46vw,540px);font:inherit}
+.pmap-view{position:absolute;z-index:500;top:12px;left:56px;display:inline-flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(0,38,81,.16)}
+.pmap-view button{border:0;background:transparent;font:inherit;font-weight:600;font-size:14px;color:var(--navy);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap}
+.pmap-view button[aria-pressed=true]{background:var(--navy);color:#fff}
+.pmap-view button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+/* 2D / 3D switch (top right). The 3D map (MapLibre + OpenFreeMap buildings) sits over the 2D one and only loads when first chosen */
+.pmap-map{isolation:isolate}
+.pmap-stage .pmap-3d{position:absolute;inset:0;z-index:1;background:#EEF2F6}   /* .pmap-stage prefix: beats maplibre's own .maplibregl-map{position:relative} */
+.pmap-3d[hidden]{display:none}
+.pmap-ctl{position:absolute;z-index:500;top:12px;right:12px;display:flex;gap:8px}
+.pmap-dim{display:inline-flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(0,38,81,.16)}
+.pmap-dim button{border:0;background:transparent;font:inherit;font-weight:600;font-size:14px;color:var(--navy);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px;min-width:48px}
+.pmap-dim button[aria-pressed=true]{background:var(--yel);color:var(--deep)}
+.pmap-dim button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.pmap-dim button[disabled]{opacity:.4;cursor:not-allowed}
+.pmap-hint{position:absolute;z-index:500;left:50%;bottom:34px;transform:translateX(-50%);margin:0;background:rgba(0,38,81,.86);color:#fff;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.pmap-hint[hidden]{display:none}
+.pmap .maplibregl-popup-content{border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,38,81,.2);font-family:inherit;line-height:1.35}
+.pmap .maplibregl-popup-close-button{font-size:18px;padding:2px 8px;color:var(--muted)}
+.pmap-3d .pm-tag{background:var(--yel);color:var(--deep);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
+.pmap-3d .pm-pin,.pmap-3d .pm-base{border:0;padding:0;cursor:pointer}
+.pmap-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:clamp(380px,46vw,540px);overflow:auto}
+.pmap-list a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;transition:background-color .15s}
+.pmap-list a:hover,.pmap-list a.on{background:var(--pale)}
+.pmap-list a:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+.pm-num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(198,0,3,.25)}
+.pm-txt{display:flex;flex-direction:column;min-width:0}
+.pm-txt b{font-size:15px;font-weight:600;color:var(--navy);line-height:1.25}
+.pm-txt small{font-size:12.5px;color:var(--muted)}
 .pmap figcaption{font-size:14px;color:var(--muted);padding:12px 8px 4px}
-.m-sea{fill:#DCE8F5}.m-delta{fill:#E2EFE5}
-.m-water{font-size:11px;font-weight:600;letter-spacing:.2em;fill:#7D98B8}
-.m-river{fill:none;stroke:#A9C4E2;stroke-width:4;stroke-linecap:round}
-.m-route{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-dasharray:2 8;stroke-linecap:round}
-.m-lead{fill:none;stroke:#9FB0C6;stroke-width:1.5;stroke-dasharray:4 5}
-.m-tag rect{fill:var(--yel)}.m-tag text{font-size:12px;font-weight:600;fill:var(--deep)}
-.m-hub{fill:var(--navy)}.m-hub-ring{fill:rgba(0,60,123,.12)}
-.m-name{font-size:15px;font-weight:600;fill:var(--navy)}.m-hubname{font-size:18px;font-weight:600}
-.m-sub{font-size:12px;font-weight:500;fill:var(--muted)}
-.m-kick{font-size:11px;font-weight:600;letter-spacing:.16em;fill:var(--red)}
-.m-inset{fill:#F6F8FB;stroke:var(--line)}
-.m-pin{cursor:pointer}.m-halo{fill:transparent;transition:fill .15s}
-.m-pin:hover .m-halo,.m-pin:focus-visible .m-halo{fill:rgba(255,180,25,.35)}
-.m-pin:focus{outline:none}.m-pin:focus-visible .m-name{text-decoration:underline}
-.places{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding:4px 2px 16px;scrollbar-width:thin;overscroll-behavior-x:contain}
-.places > .place{flex:0 0 min(960px,88%);scroll-snap-align:start}
-.places-nav{display:flex;gap:8px;justify-content:flex-end;margin:-16px 0 16px}
-.places-nav button{width:44px;height:44px;border-radius:999px;border:1.5px solid #C7D3E3;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
-.places-nav button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
-.places-nav button:disabled{opacity:.35;cursor:default;background:#fff;color:var(--navy);border-color:#C7D3E3}
-.place{display:grid;grid-template-columns:1.05fr 1fr;background:#fff;border-radius:22px;overflow:hidden}
-.place figure{margin:0;position:relative;min-height:340px}
+/* OSM tiles toned down so the pins and routes lead (the site-wide svg rule skips Leaflet's route layer, see line 20) */
+.pmap .pm-tiles{filter:saturate(.35) brightness(1.04) contrast(.92)}
+/* map markers, route labels, popups */
+.pm-pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:600;line-height:1;font-family:inherit;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.25)}
+.pm-base{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--yel);color:var(--deep);box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.3)}
+.pm-base svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.leaflet-container .pm-tag{background:var(--yel);color:var(--deep);border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;line-height:1.2;font-family:inherit;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.leaflet-container .pm-tag::before{display:none}
+.leaflet-container .pm-tip{font-family:inherit;font-weight:600;color:var(--navy)}
+.pmap .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 10px 30px rgba(0,38,81,.2)}
+.pmap .leaflet-popup-content{margin:12px 16px;font-family:inherit;line-height:1.35}
+.pm-pop small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pm-pop b{display:block;font-size:16px;color:var(--navy);margin:2px 0}
+.pm-pop span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.pm-pop a{font-weight:600;font-size:13px}
+/* narrow maps: the switches drop under the Day trips / In Kolkata buttons */
+@media (max-width:760px),(min-width:900px) and (max-width:960px){.pmap-ctl{top:62px}}
+@media (max-width:899px){.pmap-grid{grid-template-columns:1fr}.pmap-map{height:400px}.pmap-list{max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+@media (max-width:520px){.pmap{padding:8px;border-radius:18px}.pmap-map{height:360px}.pmap-view button{padding:8px 12px;font-size:13px}}
+/* places: numbered tabs (01-07, same numbers as the map pins) above one feature panel —
+   wide photo with the name over it, then the facts in a side column and the text beside them */
+.ptabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 14px;margin:0 0 4px;scroll-margin-top:calc(var(--bar) + 16px)}
+.ptabs::-webkit-scrollbar{display:none}
+@media (min-width:900px){.ptabs{flex-wrap:wrap;overflow:visible}}   /* desktop: all seven tabs visible, wrapping if needed */
+.ptabs.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}   /* phones: fade hints at more tabs */
+.ptabs button{flex:none;display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer;transition:background-color .15s,border-color .15s}
+.ptabs button:hover{border-color:#B9C7DA}
+.ptabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ptabs button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.place{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.place figure{margin:0;position:relative;aspect-ratio:21/9;background:var(--pale)}
 .place figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pnum{position:absolute;left:16px;top:16px;background:var(--yel);color:var(--deep);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:8px}
-.place-b{padding:32px}
-.place h3{font-size:clamp(26px,3vw,34px);font-weight:600;color:var(--navy);margin-bottom:12px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.place-cap{position:absolute;inset:auto 0 0 0;padding:clamp(48px,8vw,96px) clamp(20px,3vw,36px) clamp(18px,2.4vw,28px);background:linear-gradient(180deg,rgba(0,20,45,0) 0%,rgba(0,20,45,.55) 45%,rgba(0,20,45,.82) 100%);color:#fff}
+.place h3{font-size:clamp(28px,3.6vw,44px);font-weight:600;line-height:1.1;color:#fff;margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
 .chip-s{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--navy);background:var(--pale);padding:6px 10px;border-radius:999px}
 .chip-s svg{width:15px;height:15px;color:var(--red)}
-.pstats{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pstats li{border-top:3px solid var(--red);padding-top:8px;display:flex;flex-direction:column}
-.pstats b{font-size:20px;font-weight:600;color:var(--navy);line-height:1.15}
-.pstats span{font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
-.place-b p{font-size:15px;color:var(--muted)}
+.place-cap .chip-s{background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.place-cap .chip-s svg{color:var(--yel)}
+.place-b{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:clamp(22px,3vw,36px)}
+.place-b:not(:has(.pstats)){grid-template-columns:minmax(0,1fr)}
+.pstats{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.pstats li{border-left:3px solid var(--red);padding:2px 0 2px 14px;display:flex;flex-direction:column}
+.pstats b{font-size:22px;font-weight:600;color:var(--navy);line-height:1.15}
+.pstats span{font-size:13px;color:var(--muted);line-height:1.35;margin-top:2px}
+.place-txt{max-width:70ch}
+.place-txt p{font-size:15.5px;line-height:1.7;color:var(--muted)}
 .lbl{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:18px 0 8px}
-@media (max-width:899px){.place{grid-template-columns:1fr}.place.rev figure{order:0}.place figure{min-height:0;aspect-ratio:16/10}.place-b{padding:22px 20px}}
+@media (max-width:899px){.place figure{aspect-ratio:16/10}.place-b{grid-template-columns:minmax(0,1fr)}.pstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 16px}}
+@media (max-width:520px){.place figure{aspect-ratio:4/5}.place h3{font-size:28px}.ptabs{margin:0 -20px 4px;padding:2px 20px 14px}}
 
 /* partners */
 .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .logos li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:150px;padding:24px 18px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;transition:border-color .2s,box-shadow .2s}
 .logos li:hover{border-color:var(--yel);box-shadow:0 10px 26px rgba(0,38,81,.08)}
-.logos img{max-height:64px;max-width:100%;width:auto;object-fit:contain}
+.logos img{height:56px;max-width:min(100%,200px);width:auto;object-fit:contain}
+.logos img.logo-seal{height:68px}
+/* partners without an official logo file: a navy monogram in the same slot, name below */
+.logo-mono{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;font-size:18px;font-weight:600;letter-spacing:.04em}
+.logos li .logo-w{font-size:17px}
 .logo-w{font-size:20px;font-weight:600;color:var(--navy);line-height:1.15}
 .logos small{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:899px){.logos{grid-template-columns:repeat(2,1fr)}}
@@ -641,7 +690,7 @@ details[open] summary{margin-bottom:8px}
       <h3>Prof. Malabika Sarkar</h3><p class="role">Mentor &amp; Vice-Chancellor of TCG CREST</p><p>She is leading shaping TCG CREST into a research-first university. She was Vice-Chancellor of Ashoka University, Delhi NCR, from 2019 to 2023 and Professor of English. As Principal Advisor and Professor of English at Ashoka University from 2015, she was additionally Ashoka’s first Dean of Faculty and Research (2016-2019) before becoming Vice-Chancellor in 2019. She was First Vice-Chancellor of Presidency University in Kolkata (2011-14), responsible for the transition of the institution from Presidency College (established as Hindu College in 1817) to Presidency University. She was earlier a Professor of English at Jadavpur University, a member of the University Council (1980-85), a panel member of NAAC, and member of other UGC committees.</p><details><summary>Read more</summary><p>An alumna of Cambridge University, later Visiting Fellow and Life Member of Clare Hall College, Cambridge, she was elected a Foundation Fellow at Clare Hall in 2025. Primarily a Miltonist, her academic field is Early Modern Literature and the History of Science, she was the Founder President of the Centre for Studies in Romantic Literature (CSRL) from 1994 to 2018. Her books include Cosmos and Character in Paradise Lost (New York: Palgrave Macmillan, 2012), Moneta’s Veil: Essays on Nineteenth Century Literature (Delhi: Pearson, 2009), The Bengal Club in History (Kolkata: The Bengal Club, 2006) apart from multiple authoritative and scholarly book chapters. She is an invited Fellow of the English Association (FEA), UK, and a member of the International Advisory Board of the journal European Romantic Review.</p></details></div></article></div></div></section><section class="shess" id="shess"><figure class="sh-photo"><img src="img/shess-field.webp" alt="A community health worker screening a woman outside her home" width="900" height="1189" loading="lazy"></figure><div class="sh-page"><p class="sh-run">About SHESS</p><h2 class="sh-h">SHESS</h2><p class="sh-intro">SHESS is an interdisciplinary school at TCG CREST University with a goal to drive sustainable, equitable, at-scale improvement of population health in India and the global south, through driving a Health Systems Transformation (HST) agenda. Guided by a One Health approach, which recognises the interdependence of human health, animal health and the ecosystems they share, SHESS studies health alongside climate change and sustainability. SHESS is influencing the HST agenda through an integrated approach seamlessly connecting four areas:</p><ul class="sh-areas"><li><span class="sh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a4.5 4.5 0 0 1 9-3 4.5 4.5 0 0 1 9 3c-2 4.6-9 9-9 9zM6 12h3l1.5-2.5 2 5L14 12h4"/></svg></span><span>Frugal healthtech innovation</span></li><li><span class="sh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-4 3 3 5-6"/></svg></span><span>Health data-science and disease modelling</span></li><li><span class="sh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15zM5 19l9-9"/></svg></span><span>Climate &amp; Environment sciences</span></li><li><span class="sh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.3 3.3 0 0 1 0 6.3M18 14.6c2.2.6 3.6 2.4 4 5"/></svg></span><span>Data-driven, citizen-centric public health policy-making</span></li></ul><div class="sh-panel"><p>Focused on implementation and outcome measurement, SHESS designs policies and programs that work through transfer of agency to last-mile health workers, thus creating permanent community capacity. SHESS is supported by two collaborations: IIT Kharagpur (for Centre of Excellence in Medtech), and Foundation for Innovations in Health (for field immersion, ethnographic understanding and a grounded link to health-system practice).</p><p>Its research trajectories include Cancer (screening to immunobiology), Water, Anti-microbial Resistance, Neglected diseases &amp; Digital twins. The school offers PhD and accepts students for internships and research assistantship. The academic activities include delivery of curated short-term interdisciplinary certificate courses in frontier areas.</p><p>SHESS is conscious of the immorality of health inequity, and its adverse impact on generational poverty and ill-health. SHESS is open to fostering collaborations, learn best practices and co-create policies that will sustain the well-being of people, communities and the environment.</p></div></div></section><section class="sec" id="schedule"><div class="wrap">
   <div class="split-head"><div><p class="kicker">Programme schedule</p><h2 class="h2">Five days, <span class="hl">23 to 27 November</span></h2></div>
   <p class="lead">Tap a day to see its sessions. Times are local (IST).</p></div>
-  <div class="daytabs" role="tablist" aria-label="Programme days"><button role="tab" id="dtab-mon" aria-controls="day-mon" aria-selected="true"><span>Day 01</span><b>Mon 23 Nov</b></button><button role="tab" id="dtab-tue" aria-controls="day-tue" aria-selected="false"><span>Day 02</span><b>Tue 24 Nov</b></button><button role="tab" id="dtab-wed" aria-controls="day-wed" aria-selected="false"><span>Day 03</span><b>Wed 25 Nov</b></button><button role="tab" id="dtab-thu" aria-controls="day-thu" aria-selected="false"><span>Day 04</span><b>Thu 26 Nov</b></button><button role="tab" id="dtab-fri" aria-controls="day-fri" aria-selected="false"><span>Day 05</span><b>Fri 27 Nov</b></button></div><div class="day" role="tabpanel" id="day-mon" aria-labelledby="dtab-mon"><div class="day-head"><p class="kicker">Day 01 · Mon 23 Nov</p><h3>India: an enigma</h3></div><div class="day-body"><div><ol class="timeline"><li><time>9:30 AM</time><div><b>Introduction and SHESS</b></div></li><li class="brk"><time>10:20 AM</time><span>Break</span></li><li><time>10:40 AM</time><div><b>India: a historical evolution</b><span class="who"><img src=img/p-projit-bihari-mukharji.jpg alt>Prof. Projit Bihari Mukharji</span></div></li><li><time>11:30 AM</time><div><b>Partition, refugees and a new Bengali identity</b><span class="who"><img src=img/p-sumallya-mukhopadhyay.jpg alt>Dr. Sumallya Mukhopadhyay</span></div></li><li><time>12:15 PM</time><div><b>Health diplomacy: the Indian experience</b><span class="who"><img src=img/p-rushali-saha.jpg alt>Ms. Rushali Saha</span></div></li><li class="brk"><time>1:00 PM</time><span>Lunch</span></li><li><time>1:50 PM</time><div><b>Discussion</b></div></li><li><time>2:30 PM</time><div><b>Setting the context: Sundarbans</b><span class="who"><img src=img/p-bibaswan-basu.jpg alt>Dr. Bibaswan Basu</span></div></li><li class="brk"><time>3:00 PM</time><span>Coffee</span></li><li><time>3:10 PM</time><div><b>Visit to TCG Centres</b></div></li></ol></div></div></div><div class="day" role="tabpanel" id="day-tue" aria-labelledby="dtab-tue" hidden><div class="day-head"><p class="kicker">Day 02 · Tue 24 Nov</p><h3>Sunderbans, the hungry tide</h3></div><div class="day-body has-img"><div><div class="trip"><div><span>Depart</span><b>6:30 AM</b></div><div class="trip-line" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/></svg></div><div><span>Return</span><b>~7:30 PM</b></div></div><p class="note">Full-day field visit to the Sundarbans. <a href="#place-the-sundarbans">Read about the Sundarbans</a></p></div><figure class="day-img"><img src="img/mangrove.jpg" alt="" loading="lazy"></figure></div></div><div class="day" role="tabpanel" id="day-wed" aria-labelledby="dtab-wed" hidden><div class="day-head"><p class="kicker">Day 03 · Wed 25 Nov</p><h3>Kolkata, a kaleidoscope</h3></div><div class="day-body"><div><ol class="timeline"><li><time>9:00 AM</time><div><b>Palimpsest City: Kolkata&#x27;s pasts and futures</b><span class="who"><img src=img/p-jayanta-sengupta.jpg alt>Prof. Jayanta Sengupta</span></div></li><li><time>9:45 AM</time><div><b>Art, labour and life in Indian folk traditions</b><span class="who"><img src=img/p-sneha-bhattacharyya.jpg alt>Ms. Sneha Bhattacharyya</span></div></li><li class="brk"><time>10:25 AM</time><span>Coffee</span></li><li><time>10:40 AM</time><div><b>Chau dance performance</b></div></li><li><time>11:20 AM</time><div><b>Discussion</b></div></li><li><time>12:00 PM</time><div><b>Quantum research at CQuERE, TCG CREST</b><span class="who"><img src=img/p-srinivasa-prasannaa.jpg alt>Dr. Srinivasa Prasannaa</span></div></li><li class="brk"><time>12:45 PM</time><span>Lunch</span></li><li><time>1:30 PM</time><div><b>Kolkata visit, till 6:30 PM</b></div></li></ol></div></div></div><div class="day" role="tabpanel" id="day-thu" aria-labelledby="dtab-thu" hidden><div class="day-head"><p class="kicker">Day 04 · Thu 26 Nov</p><h3>IIT, a nation&#x27;s aspiration</h3></div><div class="day-body has-img"><div><div class="trip"><div><span>Depart</span><b>7:15 AM</b></div><div class="trip-line" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/></svg></div><div><span>Return</span><b>8:00 PM</b></div></div><ol class="timeline"><li><time></time><div><b>Frontiers of healthtech research at IIT Kgp</b><span class="who">Prof. Suman Chakraborty and team</span></div></li><li><time></time><div><b>Visit to research laboratories</b></div></li></ol><p class="note">Full-day visit to IIT Kharagpur. <a href="#place-iit-kharagpur">Read about IIT Kharagpur</a></p></div><figure class="day-img"><img src="img/iit2.jpg" alt="" loading="lazy"></figure></div></div><div class="day" role="tabpanel" id="day-fri" aria-labelledby="dtab-fri" hidden><div class="day-head"><p class="kicker">Day 05 · Fri 27 Nov</p><h3>TCG sums it all up</h3></div><div class="day-body has-img"><div><ol class="timeline"><li><time>9:00 AM</time><div><b>A perspective on fragile geography</b><span class="who"><img src=img/p-dipayan-dey.jpg alt>Dr. Dipayan Dey</span></div></li><li><time>9:50 AM</time><div><b>Energy and sustainability</b><span class="who"><img src=img/p-abhik-banerjee.jpg alt>Dr. Abhik Banerjee</span></div></li><li class="brk"><time>10:30 AM</time><span>Coffee</span></li><li><time>10:45 AM</time><div><b>Workshop</b></div></li><li><time>11:35 AM</time><div><b>Workshop, collaborations and projects</b></div></li><li class="brk"><time>12:30 PM</time><span>Lunch</span></li><li><time>1:00 PM</time><div><b>Drawing a close</b><span class="who"><img src=img/p-anirban-chakraborty.jpg alt>Dr. Anirban Chakraborty</span></div></li><li><time>1:15 PM</time><div><b>Certification ceremony</b><span class="who"><img src=img/p-malabika-sarkar.jpg alt>Prof. Malabika Sarkar</span></div></li><li><time>1:45 PM</time><div><b>Kolkata tour</b></div></li></ol></div><figure class="day-img"><img src="img/victoria2.jpg" alt="" loading="lazy"></figure></div></div></div></section><section class="sec sec-pale" id="speakers"><div class="wrap">
+  <div class="daytabs" role="tablist" aria-label="Programme days"><button role="tab" id="dtab-mon" aria-controls="day-mon" aria-selected="true"><span>Day 01</span><b>Mon 23 Nov</b></button><button role="tab" id="dtab-tue" aria-controls="day-tue" aria-selected="false"><span>Day 02</span><b>Tue 24 Nov</b></button><button role="tab" id="dtab-wed" aria-controls="day-wed" aria-selected="false"><span>Day 03</span><b>Wed 25 Nov</b></button><button role="tab" id="dtab-thu" aria-controls="day-thu" aria-selected="false"><span>Day 04</span><b>Thu 26 Nov</b></button><button role="tab" id="dtab-fri" aria-controls="day-fri" aria-selected="false"><span>Day 05</span><b>Fri 27 Nov</b></button></div><div class="day" role="tabpanel" id="day-mon" aria-labelledby="dtab-mon"><div class="day-head"><p class="kicker">Day 01 · Mon 23 Nov</p><h3>India: an enigma</h3></div><div class="day-body"><div><ol class="timeline"><li><time>9:30 AM</time><div><b>Introduction and SHESS</b></div></li><li class="brk"><time>10:20 AM</time><span>Break</span></li><li><time>10:40 AM</time><div><b>India: a historical evolution</b><span class="who"><img src=img/p-projit-bihari-mukharji.jpg alt>Prof. Projit Bihari Mukharji</span></div></li><li><time>11:30 AM</time><div><b>Partition, refugees and a new Bengali identity</b><span class="who"><img src=img/p-sumallya-mukhopadhyay.jpg alt>Dr. Sumallya Mukhopadhyay</span></div></li><li><time>12:15 PM</time><div><b>Health diplomacy: the Indian experience</b><span class="who"><img src=img/p-rushali-saha.jpg alt>Ms. Rushali Saha</span></div></li><li class="brk"><time>1:00 PM</time><span>Lunch</span></li><li><time>1:50 PM</time><div><b>Discussion</b></div></li><li><time>2:30 PM</time><div><b>Setting the context: Sundarbans</b><span class="who"><img src=img/p-bibaswan-basu-face.jpg alt>Dr. Bibaswan Basu</span></div></li><li class="brk"><time>3:00 PM</time><span>Coffee</span></li><li><time>3:10 PM</time><div><b>Visit to TCG Centres</b></div></li></ol></div></div></div><div class="day" role="tabpanel" id="day-tue" aria-labelledby="dtab-tue" hidden><div class="day-head"><p class="kicker">Day 02 · Tue 24 Nov</p><h3>Sunderbans, the hungry tide</h3></div><div class="day-body has-img"><div><div class="trip"><div><span>Depart</span><b>6:30 AM</b></div><div class="trip-line" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/></svg></div><div><span>Return</span><b>~7:30 PM</b></div></div><p class="note">Full-day field visit to the Sundarbans. <a href="#place-the-sundarbans">Read about the Sundarbans</a></p></div><figure class="day-img"><img src="img/mangrove.jpg" alt="" loading="lazy"></figure></div></div><div class="day" role="tabpanel" id="day-wed" aria-labelledby="dtab-wed" hidden><div class="day-head"><p class="kicker">Day 03 · Wed 25 Nov</p><h3>Kolkata, a kaleidoscope</h3></div><div class="day-body"><div><ol class="timeline"><li><time>9:00 AM</time><div><b>Palimpsest City: Kolkata&#x27;s pasts and futures</b><span class="who"><img src=img/p-jayanta-sengupta.jpg alt>Prof. Jayanta Sengupta</span></div></li><li><time>9:45 AM</time><div><b>Art, labour and life in Indian folk traditions</b><span class="who"><img src=img/p-sneha-bhattacharyya.jpg alt>Ms. Sneha Bhattacharyya</span></div></li><li class="brk"><time>10:25 AM</time><span>Coffee</span></li><li><time>10:40 AM</time><div><b>Chau dance performance</b></div></li><li><time>11:20 AM</time><div><b>Discussion</b></div></li><li><time>12:00 PM</time><div><b>Quantum research at CQuERE, TCG CREST</b><span class="who"><img src=img/p-srinivasa-prasannaa.jpg alt>Dr. Srinivasa Prasannaa</span></div></li><li class="brk"><time>12:45 PM</time><span>Lunch</span></li><li><time>1:30 PM</time><div><b>Kolkata visit, till 6:30 PM</b></div></li></ol></div></div></div><div class="day" role="tabpanel" id="day-thu" aria-labelledby="dtab-thu" hidden><div class="day-head"><p class="kicker">Day 04 · Thu 26 Nov</p><h3>IIT, a nation&#x27;s aspiration</h3></div><div class="day-body has-img"><div><div class="trip"><div><span>Depart</span><b>7:15 AM</b></div><div class="trip-line" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/></svg></div><div><span>Return</span><b>8:00 PM</b></div></div><ol class="timeline"><li><time></time><div><b>Frontiers of healthtech research at IIT Kgp</b><span class="who">Prof. Suman Chakraborty and team</span></div></li><li><time></time><div><b>Visit to research laboratories</b></div></li></ol><p class="note">Full-day visit to IIT Kharagpur. <a href="#place-iit-kharagpur">Read about IIT Kharagpur</a></p></div><figure class="day-img"><img src="img/iit2.jpg" alt="" loading="lazy"></figure></div></div><div class="day" role="tabpanel" id="day-fri" aria-labelledby="dtab-fri" hidden><div class="day-head"><p class="kicker">Day 05 · Fri 27 Nov</p><h3>TCG sums it all up</h3></div><div class="day-body has-img"><div><ol class="timeline"><li><time>9:00 AM</time><div><b>A perspective on fragile geography</b><span class="who"><img src=img/p-dipayan-dey.jpg alt>Dr. Dipayan Dey</span></div></li><li><time>9:50 AM</time><div><b>Energy and sustainability</b><span class="who"><img src=img/p-abhik-banerjee.jpg alt>Dr. Abhik Banerjee</span></div></li><li class="brk"><time>10:30 AM</time><span>Coffee</span></li><li><time>10:45 AM</time><div><b>Workshop</b></div></li><li><time>11:35 AM</time><div><b>Workshop, collaborations and projects</b></div></li><li class="brk"><time>12:30 PM</time><span>Lunch</span></li><li><time>1:00 PM</time><div><b>Drawing a close</b><span class="who"><img src=img/p-anirban-chakraborty.jpg alt>Dr. Anirban Chakraborty</span></div></li><li><time>1:15 PM</time><div><b>Certification ceremony</b><span class="who"><img src=img/p-malabika-sarkar.jpg alt>Prof. Malabika Sarkar</span></div></li><li><time>1:45 PM</time><div><b>Kolkata tour</b></div></li></ol></div><figure class="day-img"><img src="img/victoria2.jpg" alt="" loading="lazy"></figure></div></div></div></section><section class="sec sec-pale" id="speakers"><div class="wrap">
   <div class="split-head"><div><p class="kicker">Speakers</p><h2 class="h2">Voices across <span class="hl">five days</span></h2></div>
   <p class="lead">Researchers, practitioners and changemakers sharing their work with us across five days in Kolkata and the Sundarbans.</p></div>
   <div class="speakers"><article class="spk" data-day="mon">
@@ -707,68 +756,40 @@ details[open] summary{margin-bottom:8px}
         <button class="more-btn" data-open="spk-abhik-banerjee">Talk & bio <svg class="ico-go" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6"/><path d="M3.83 8.17 8.17 3.83M3.67 3.33h4.5v4.5"/></svg></button></div>
       <template id="spk-abhik-banerjee"><div class="dlg-head"><img src="img/p-abhik-banerjee.jpg" alt=""><div><p class="when">Fri 27 Nov · 9:50 AM</p><h3>Dr. Abhik Banerjee</h3><p class="role">Team Leader and Associate Professor, RISE, TCG CREST</p></div></div>
         <div class="dlg-talk"><span class="tag tag-r">The talk</span><h4>Energy &amp; Sustainability</h4><p>The transition towards a sustainable future requires innovative energy technologies, efficient storage solutions, and responsible utilization of natural resources. This talk will explore the evolving energy landscape, highlighting the role of renewable energy, advanced battery technologies, and sustainable materials in enabling a low-carbon economy. It will discuss key scientific and technological challenges in energy storage, alongside emerging opportunities for innovation, emphasising how research, technology development, and industrial translation can accelerate the global transition towards clean and sustainable energy.</p></div><h4 class="lbl">About the speaker</h4><p>Dr. Abhik Banerjee is the Team Leader and Associate Professor at the Research Institute of Sustainable Energy (RISE), TCG CREST. With over 15 years of experience, his research focuses on next-generation batteries, including solid-state, sodium-ion, silicon-based, and lithium/sodium metal anode technologies. His expertise spans materials design, chemical synthesis, advanced characterization, and understanding structure-property-performance relationships to develop safer, higher-energy-density, and faster-charging batteries.</p></template>
-    </article></div></div></section><section class="sec sec-pale" id="places"><div class="wrap"><div class="split-head"><div><p class="kicker">Places you will visit</p><h2 class="h2">From the delta to <span class="hl">College Street</span></h2></div><p class="lead">Seven places across Kolkata, Kharagpur and the Sundarbans.</p></div><figure class="pmap" aria-labelledby="pmap-cap">
-<div class="pmap-scroll"><svg viewBox="0 0 860 500" role="img" aria-labelledby="pmap-t pmap-d">
-<title id="pmap-t">Map of the places you will visit</title>
-<desc id="pmap-d">Kolkata is the base. Day trips go south-east to the Sundarbans on Tuesday 24 November and west to IIT Kharagpur on Thursday 26 November. Presidency University, College Street, the Indian Museum, Victoria Memorial and Eco Park are in Kolkata.</desc>
-<defs><pattern id="pmap-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#E3EAF3" stroke-width="1"/></pattern></defs>
-<rect width="860" height="500" fill="url(#pmap-grid)"/>
-<path class="m-sea" d="M0 452 C120 440 220 462 330 448 S540 436 640 452 S800 470 860 456 V500 H0Z"/>
-<text x="430" y="486" class="m-water" text-anchor="middle">BAY OF BENGAL</text>
-<path class="m-delta" d="M640 300 C690 270 760 268 820 286 C852 300 860 340 856 380 C850 420 800 446 740 448 C690 448 652 430 640 400 C630 370 622 330 640 300Z"/>
-<path class="m-river" d="M574 0 C566 40 552 80 544 118 C537 152 538 190 526 230 C512 272 505 320 492 360 C480 400 470 430 466 452"/>
-<text x="508" y="300" class="m-water" transform="rotate(68 508 300)">HOOGHLY</text>
-<path class="m-route" d="M592 115 C470 100 250 110 110 170"/>
-<path class="m-route" d="M592 115 C680 160 740 230 777 340"/>
-<g class="m-tag" transform="translate(358 114)"><rect x="-58" y="-14" width="116" height="26" rx="13"/><text text-anchor="middle" y="4">Thu 26 · day trip</text></g>
-<g class="m-tag" transform="translate(718 210)"><rect x="-58" y="-14" width="116" height="26" rx="13"/><text text-anchor="middle" y="4">Tue 24 · day trip</text></g>
-<path class="m-lead" d="M580 128 L344 244"/>
-<circle cx="592" cy="115" r="22" class="m-hub-ring"/>
-<circle cx="592" cy="115" r="10" class="m-hub"/>
-<text x="618" y="104" class="m-name m-hubname">Kolkata</text><text x="618" y="122" class="m-sub">Base · TCG CREST, Salt Lake</text>
-<a href="#place-iit-kharagpur" class="m-pin"><circle cx="110" cy="170" r="15" class="m-halo"/><circle cx="110" cy="170" r="9" style="fill:var(--red)"/><text x="110" y="204" text-anchor="middle"><tspan class="m-name">IIT Kharagpur</tspan><tspan x="110" dy="16" class="m-sub">Kharagpur · Place 01</tspan></text></a>
-<a href="#place-the-sundarbans" class="m-pin"><circle cx="777" cy="340" r="15" class="m-halo"/><circle cx="777" cy="340" r="9" style="fill:#1F6B3A"/><text x="761" y="345" text-anchor="end"><tspan class="m-name">The Sundarbans</tspan><tspan x="761" dy="16" class="m-sub">Place 02</tspan></text></a>
-<g transform="translate(24 244)">
-<rect width="320" height="190" rx="16" class="m-inset"/>
-<path class="m-river" d="M26 190 C30 150 20 112 28 76 C34 46 28 22 32 0"/>
-<text x="46" y="26" class="m-kick">KOLKATA</text>
-<a href="#place-presidency-university" class="m-pin"><circle cx="72" cy="72" r="12.5" class="m-halo"/><circle cx="72" cy="72" r="6.5" style="fill:var(--red)"/><text x="86" y="77"><tspan class="m-name">Presidency University</tspan><tspan dx="6" class="m-sub">Place 03</tspan></text></a>
-<a href="#place-college-street-book-market" class="m-pin"><circle cx="78" cy="100" r="12.5" class="m-halo"/><circle cx="78" cy="100" r="6.5" style="fill:var(--red)"/><text x="92" y="105"><tspan class="m-name">College Street</tspan><tspan dx="6" class="m-sub">Place 04</tspan></text></a>
-<a href="#place-indian-museum" class="m-pin"><circle cx="64" cy="134" r="12.5" class="m-halo"/><circle cx="64" cy="134" r="6.5" style="fill:var(--red)"/><text x="78" y="139"><tspan class="m-name">Indian Museum</tspan><tspan dx="6" class="m-sub">Place 06</tspan></text></a>
-<a href="#place-victoria-memorial" class="m-pin"><circle cx="56" cy="164" r="12.5" class="m-halo"/><circle cx="56" cy="164" r="6.5" style="fill:var(--red)"/><text x="70" y="169"><tspan class="m-name">Victoria Memorial</tspan><tspan dx="6" class="m-sub">Place 05</tspan></text></a>
-<a href="#place-eco-park" class="m-pin"><circle cx="292" cy="30" r="12.5" class="m-halo"/><circle cx="292" cy="30" r="6.5" style="fill:var(--red)"/><text x="276" y="35" text-anchor="end"><tspan class="m-name">Eco Park</tspan><tspan dx="6" class="m-sub">Place 07</tspan></text></a>
-<circle cx="280" cy="102" r="6" class="m-hub"/><text x="280" y="126" text-anchor="middle" class="m-sub">TCG CREST</text>
-</g>
-</svg></div>
-<figcaption id="pmap-cap">Kolkata is home base. Two day trips, south-east into the Sundarbans and west to Kharagpur. Tap a pin to jump to the place.</figcaption>
-</figure><div class="places-nav"><button type="button" data-dir="-1" aria-label="Previous place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Next place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="places" tabindex="0" aria-label="Places, scroll sideways"><article class="place" id="place-iit-kharagpur">
-      <figure><img src="img/iit.jpg" alt="IIT Kharagpur" loading="lazy"><span class="pnum">Place 01</span></figure>
-      <div class="place-b"><h3>IIT Kharagpur</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kharagpur, West Bengal</span><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Thu 26 Nov</span></div>
-        <ul class="pstats"><li><b>1951</b><span>Established</span></li><li><b>2,100 acres</b><span>Residential campus</span></li><li><b>17,000+</b><span>Students</span></li></ul><p>Established in 1951, IIT Kharagpur is the first of India&#x27;s Indian Institutes of Technology and remains the largest. Over 75 years, it has helped build India&#x27;s science, engineering and industry, and its alumni lead institutions and companies worldwide. The fully residential 2,100-acre campus is home to more than 17,000 students and over 900 faculty members. Teaching and research span 19 academic departments, 13 schools of excellence, and more than 25 central research units. Disciplines span engineering, science, management, law, architecture, humanities and medicine.</p><details><summary>Read more</summary><p>IIT Kharagpur is the first IIT to enter medical education. Its School of Medical Science and Technology has trained doctors and engineers in medical research since 2001. The Dr B C Roy Institute of Medical Science and Research, with the Dr Syama Prasad Mookerjee Superspeciality Hospital beside the campus, brings clinical care, medical education and engineering research together. Today, as an Institute of Eminence, IIT Kharagpur focuses on research that reaches people: affordable healthcare and medical devices, digital health, sustainable and green energy, AI and advanced manufacturing. It works with hospitals, industry, startups, and government to scale laboratory ideas.</p></details></div></article><article class="place rev" id="place-the-sundarbans">
-      <figure><img src="img/tiger.jpg" alt="The Sundarbans" loading="lazy"><span class="pnum">Place 02</span></figure>
-      <div class="place-b"><h3>The Sundarbans</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>South 24 Parganas, West Bengal</span><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Tue 24 Nov</span></div>
-        <ul class="pstats"><li><b>10,200 km²</b><span>Mangrove forest, India and Bangladesh</span></li><li><b>102</b><span>Islands in the Indian Sundarbans</span></li><li><b>1987</b><span>UNESCO World Heritage Site</span></li><li><b>4.5 million</b><span>People</span></li><li><b>54</b><span>Inhabited islands</span></li><li><b>4</b><span>Major cyclones, 2019 to 2021</span></li></ul><p>The Sundarbans, the world&#x27;s largest contiguous mangrove forest, spreads across India and Bangladesh on the delta formed by the Ganges, Brahmaputra and Meghna rivers along the Bay of Bengal. Roughly 60% of the forest lies in Bangladesh and 40% in India. Sundarbans National Park, the core of the Sundarbans Tiger Reserve, was inscribed as a UNESCO World Heritage Site in 1987. The Indian Sundarbans extends over about 9,800 sq. km., including 5,400 sq. km. of inhabited and non-forest land along its northern fringes, and in 1989 the Government of India declared the entire 9,630 sq. km. region the Sundarbans Biosphere Reserve.</p><details><summary>Read more</summary><p>The Indian Sundarbans lies within the North and South 24 Parganas districts, bounded by the Muriganga River to the west and the Harinbhanga and Raimangal rivers to the east. A dense network of rivers, tidal channels and creeks divides it into 102 islands, about 54 of them inhabited and home to around 4.5 million people. Globally renowned for its biodiversity, it is the world&#x27;s only mangrove habitat with the tiger as its native predator, and the largest home of the endangered Royal Bengal Tiger (Panthera tigris), making it an ecosystem of exceptional ecological and conservation significance.</p><h4 class="lbl">Living with the tide</h4><p>The Sundarbans has a history of enduring storm surges and cyclones due to its unique geographical positioning. Major cyclones in recent years include Fani (2019), Bulbul (2019), Amphan (2020), and Yaas (2021), causing unprecedented devastation in the delta region. The recent impact of climate change has heightened the frequency of these devastating events, leading to recurring tidal flooding, rise in sea levels, coastal inundation, increased exposure to storm surges, coastal erosion, and rising salinity in ground and surface waters. The cumulative impact of these climate changes has resulted in extreme poverty, consequent livelihood-linked migration and significant threats to human health in the region.</p><p>The communities of the Sundarbans are highly vulnerable and heavily dependent on the ecosystem for their livelihoods and sustenance. Millions of people rely on its natural resources, particularly through fishing, honey collection, and the gathering of fuelwood and timber, making their livelihoods intrinsically linked to the health and ecological stability of the mangrove ecosystem. The people here spend their lives in choosing between starvation and the threat of violent encounters with wildlife.</p></details></div></article><article class="place" id="place-presidency-university">
-      <figure><img src="img/presidency.jpg" alt="Presidency University" loading="lazy"><span class="pnum">Place 03</span></figure>
-      <div class="place-b"><h3>Presidency University</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>College Street, Kolkata</span></div>
-        <ul class="pstats"><li><b>1817</b><span>Founded as Hindoo College</span></li><li><b>1857</b><span>Joined Calcutta University</span></li><li><b>2010</b><span>Became a university</span></li></ul><p>Presidency University holds a unique place in history. It was one of the first institutions of Western-style higher education in Asia. In 1817, a group of enlightened Indians and Englishmen set up the Hindoo College. The British Government took it over in 1855 and renamed it the College of the Bengal Presidency, and in 1857 it was placed under the newly founded Calcutta University. Over the next hundred years and more, Presidency College remained Bengal&#x27;s pre-eminent centre of higher learning. Although it was a Constituent College of Calcutta University, it preserved a tradition of research matched by few universities in India, which gave its undergraduate teaching a unique dimension. The formal establishment of Presidency University in July 2010 allows it to refashion its venerable traditions and continuing strengths into a leading institution of the future.</p></div></article><article class="place rev" id="place-college-street-book-market">
-      <figure><img src="img/collegest.jpg" alt="College Street Book Market" loading="lazy"><span class="pnum">Place 04</span></figure>
-      <div class="place-b"><h3>College Street Book Market</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Boi Para, Kolkata</span></div>
-        <ul class="pstats"><li><b>1817</b><span>Origins</span></li><li><b>Largest</b><span>Secondhand book market</span></li><li><b>Heritage</b><span>Protected site</span></li></ul><p>College Street, famously known as Boi Para (&quot;Book Neighborhood&quot;), is India&#x27;s largest book market and the largest secondhand book market in the world. Its history dates back to 1817 with the establishment of Hindu College and the School Book Society by visionaries like David Hare, which laid the foundation for the area&#x27;s development into Bengal&#x27;s premier academic and publishing hub. As landmark institutions like the University of Calcutta and Presidency College grew along the stretch, pioneering bookstores and thousands of makeshift wooden pavement stalls emerged, creating a dense literary ecosystem where virtually any printed book could be found. Beyond commerce, the neighborhood became the cradle of the Bengal Renaissance and Kolkata&#x27;s intellectual culture, centered around the iconic Indian Coffee House, where generations of legendary artists, writers, and scholars gathered for intense debates (adda), ultimately earning the street its official status as a protected heritage site.</p></div></article><article class="place" id="place-victoria-memorial">
-      <figure><img src="img/victoria.jpg" alt="Victoria Memorial" loading="lazy"><span class="pnum">Place 05</span></figure>
-      <div class="place-b"><h3>Victoria Memorial</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Maidan, Kolkata</span></div>
-        <ul class="pstats"><li><b>1921</b><span>Completed</span></li><li><b>57 acres</b><span>Gardens</span></li><li><b>No. 1</b><span>Most-visited museum in India</span></li></ul><p>Conceived in 1901 by Viceroy Lord Curzon following the death of Queen Victoria, the Victoria Memorial Hall in Kolkata is a grand monument built using white Makrana marble and designed by architect Sir William Emerson in a fusion of Indo-Saracenic and Italian Renaissance styles. The foundation stone was laid in 1906 by the Prince of Wales (later King George V), and construction was completed in 1921, opening the majestic structure to the public as a symbol of the British Empire in India. Today, it stands as one of the country&#x27;s most iconic landmarks. Currently the most-visited museum in India and the country&#x27;s largest museum of modern Indian history, it operates under India&#x27;s Ministry of Culture as a premier museum housing a vast collection of colonial and postcolonial artifacts, paintings, and historical galleries amidst its expansive (57-acre) gardens.</p></div></article><article class="place rev" id="place-indian-museum">
-      <figure><img src="img/museum.jpg" alt="Indian Museum" loading="lazy"><span class="pnum">Place 06</span></figure>
-      <div class="place-b"><h3>Indian Museum</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Park Street, Kolkata</span></div>
-        <ul class="pstats"><li><b>1814</b><span>Founded</span></li><li><b>9th</b><span>Oldest museum in the world</span></li><li><b>No. 1</b><span>Largest museum in Asia</span></li></ul><p>Founded on 2 February 1814 by the Asiatic Society of Bengal, the Indian Museum on Jawaharlal Nehru Road is the oldest and largest multipurpose museum in India and the wider Asia-Pacific region, and the ninth oldest museum in the world. It began as a small collection of natural history specimens and artefacts, with the Danish botanist Nathaniel Wallich as its first curator, who gave many botanical specimens from his own collection. Today it runs under the Government of India’s Ministry of Culture. Its galleries span art, archaeology, anthropology, geology and natural history. Visitors are greeted in the entrance foyer by majestic sculptures from the Mauryan period, and the collection holds rare antiques, armour and ornaments, fossils, skeletons, an Egyptian mummy, Buddhist relics and fine Mughal miniature paintings. The natural history wing has dedicated botanical, insect, mammal and bird galleries, and the Geological Survey of India is still headquartered in the museum’s buildings.</p></div></article><article class="place" id="place-eco-park">
-      <figure><img src="img/ecopark.jpg" alt="Eco Park" loading="lazy"><span class="pnum">Place 07</span></figure>
-      <div class="place-b"><h3>Eco Park</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>New Town, Rajarhat</span></div>
-        <ul class="pstats"><li><b>480 acres</b><span>Park</span></li><li><b>100 acres</b><span>Water body</span></li><li><b>1</b><span>Island</span></li></ul><p>The site spreads across 194 hectares (480 acres) and includes a 42-hectare (100-acre) water body with an island. The Central Business District (CBD) lies to the east of the site, and one of the largest convention centres in the country, the Biswa Bangla Convention Centre, has been built to its north. The master plan for the Eco-Park was prepared with the intent to balance its role as a city-level recreational open space with the need for the park to help mitigate some of the adverse impacts of urbanization on the surrounding area. The Eco-Park has been developed to re-establish a healthy, self-sustaining ecosystem.</p></div></article></div></div></section><section class="sec" id="partners"><div class="wrap">
+    </article></div></div></section><section class="sec sec-pale" id="places"><div class="wrap"><div class="split-head"><div><p class="kicker">Places you will visit</p><h2 class="h2">From the delta to <span class="hl">College Street</span></h2></div><p class="lead">Seven places across Kolkata, Kharagpur and the Sundarbans.</p></div><figure class="pmap" aria-labelledby="pmap-cap"><div class="pmap-grid"><div class="pmap-stage"><div class="pmap-map" id="pmap-map" role="region" aria-label="Map of the places you will visit"></div><div class="pmap-3d" id="pmap-3d" role="region" aria-label="3D map of the places you will visit" hidden></div><div class="pmap-ctl"><div class="pmap-dim" role="group" aria-label="Map perspective"><button type="button" aria-pressed="true" data-dim="2d">2D</button><button type="button" aria-pressed="false" data-dim="3d">3D</button></div><div class="pmap-dim pmap-layer" role="group" aria-label="Map imagery"><button type="button" aria-pressed="true" data-layer="sat">Satellite</button><button type="button" aria-pressed="false" data-layer="map">Map</button></div></div><p class="pmap-hint" hidden>Pick a place to see its streets in 3D</p><div class="pmap-view" role="group" aria-label="Map view"><button type="button" aria-pressed="true" data-view="trips">Day trips</button><button type="button" aria-pressed="false" data-view="city">In Kolkata</button></div></div><ol class="pmap-list" aria-label="Places"><li><a href="#place-iit-kharagpur" data-pin="iit-kharagpur"><span class="pm-num">01</span><span class="pm-txt"><b>IIT Kharagpur</b><small>Kharagpur · Thu 26 Nov · day trip</small></span></a></li><li><a href="#place-the-sundarbans" data-pin="the-sundarbans"><span class="pm-num">02</span><span class="pm-txt"><b>The Sundarbans</b><small>South 24 Parganas · Tue 24 Nov · day trip</small></span></a></li><li><a href="#place-presidency-university" data-pin="presidency-university"><span class="pm-num">03</span><span class="pm-txt"><b>Presidency University</b><small>College Street · Kolkata</small></span></a></li><li><a href="#place-college-street-book-market" data-pin="college-street-book-market"><span class="pm-num">04</span><span class="pm-txt"><b>College Street Book Market</b><small>Boi Para · Kolkata</small></span></a></li><li><a href="#place-victoria-memorial" data-pin="victoria-memorial"><span class="pm-num">05</span><span class="pm-txt"><b>Victoria Memorial</b><small>Maidan · Kolkata</small></span></a></li><li><a href="#place-indian-museum" data-pin="indian-museum"><span class="pm-num">06</span><span class="pm-txt"><b>Indian Museum</b><small>Park Street · Kolkata</small></span></a></li><li><a href="#place-eco-park" data-pin="eco-park"><span class="pm-num">07</span><span class="pm-txt"><b>Eco Park</b><small>New Town · Kolkata</small></span></a></li></ol></div><figcaption id="pmap-cap">Kolkata (TCG CREST, Salt Lake) is home base. Day trips go west to IIT Kharagpur (about 140 km by road) and south-east to the Sundarbans (about 100 km). Pick a place to find it on the map.</figcaption></figure><div class="ptabs" id="ptabs" role="tablist" aria-label="Places"><button role="tab" id="ptab-iit-kharagpur" aria-controls="place-iit-kharagpur" aria-selected="true"><span class="pt-name">IIT Kharagpur</span></button><button role="tab" id="ptab-the-sundarbans" aria-controls="place-the-sundarbans" aria-selected="false"><span class="pt-name">The Sundarbans</span></button><button role="tab" id="ptab-presidency-university" aria-controls="place-presidency-university" aria-selected="false"><span class="pt-name">Presidency University</span></button><button role="tab" id="ptab-college-street-book-market" aria-controls="place-college-street-book-market" aria-selected="false"><span class="pt-name">College Street Book Market</span></button><button role="tab" id="ptab-victoria-memorial" aria-controls="place-victoria-memorial" aria-selected="false"><span class="pt-name">Victoria Memorial</span></button><button role="tab" id="ptab-indian-museum" aria-controls="place-indian-museum" aria-selected="false"><span class="pt-name">Indian Museum</span></button><button role="tab" id="ptab-eco-park" aria-controls="place-eco-park" aria-selected="false"><span class="pt-name">Eco Park</span></button></div><div class="places"><article class="place" id="place-iit-kharagpur" role="tabpanel" aria-labelledby="ptab-iit-kharagpur">
+      <figure><img src="img/iit.jpg" alt="IIT Kharagpur" loading="lazy"><figcaption class="place-cap"><h3>IIT Kharagpur</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kharagpur, West Bengal</span><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Thu 26 Nov</span></div></figcaption></figure>
+      <div class="place-b"><ul class="pstats"><li><b>1951</b><span>Established</span></li><li><b>2,100 acres</b><span>Residential campus</span></li><li><b>17,000+</b><span>Students</span></li></ul><div class="place-txt"><p>Established in 1951, IIT Kharagpur is the first of India&#x27;s Indian Institutes of Technology and remains the largest. Over 75 years, it has helped build India&#x27;s science, engineering and industry, and its alumni lead institutions and companies worldwide. The fully residential 2,100-acre campus is home to more than 17,000 students and over 900 faculty members. Teaching and research span 19 academic departments, 13 schools of excellence, and more than 25 central research units. Disciplines span engineering, science, management, law, architecture, humanities and medicine.</p><details><summary>Read more</summary><p>IIT Kharagpur is the first IIT to enter medical education. Its School of Medical Science and Technology has trained doctors and engineers in medical research since 2001. The Dr B C Roy Institute of Medical Science and Research, with the Dr Syama Prasad Mookerjee Superspeciality Hospital beside the campus, brings clinical care, medical education and engineering research together. Today, as an Institute of Eminence, IIT Kharagpur focuses on research that reaches people: affordable healthcare and medical devices, digital health, sustainable and green energy, AI and advanced manufacturing. It works with hospitals, industry, startups, and government to scale laboratory ideas.</p></details></div></div>
+    </article>
+    <article class="place" id="place-the-sundarbans" role="tabpanel" aria-labelledby="ptab-the-sundarbans" hidden>
+      <figure><img src="img/tiger.jpg" alt="The Sundarbans" loading="lazy"><figcaption class="place-cap"><h3>The Sundarbans</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>South 24 Parganas, West Bengal</span><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Tue 24 Nov</span></div></figcaption></figure>
+      <div class="place-b"><ul class="pstats"><li><b>10,200 km²</b><span>Mangrove forest, India and Bangladesh</span></li><li><b>102</b><span>Islands in the Indian Sundarbans</span></li><li><b>1987</b><span>UNESCO World Heritage Site</span></li><li><b>4.5 million</b><span>People</span></li><li><b>54</b><span>Inhabited islands</span></li><li><b>4</b><span>Major cyclones, 2019 to 2021</span></li></ul><div class="place-txt"><p>The Sundarbans, the world&#x27;s largest contiguous mangrove forest, spreads across India and Bangladesh on the delta formed by the Ganges, Brahmaputra and Meghna rivers along the Bay of Bengal. Roughly 60% of the forest lies in Bangladesh and 40% in India. Sundarbans National Park, the core of the Sundarbans Tiger Reserve, was inscribed as a UNESCO World Heritage Site in 1987. The Indian Sundarbans extends over about 9,800 sq. km., including 5,400 sq. km. of inhabited and non-forest land along its northern fringes, and in 1989 the Government of India declared the entire 9,630 sq. km. region the Sundarbans Biosphere Reserve.</p><details><summary>Read more</summary><p>The Indian Sundarbans lies within the North and South 24 Parganas districts, bounded by the Muriganga River to the west and the Harinbhanga and Raimangal rivers to the east. A dense network of rivers, tidal channels and creeks divides it into 102 islands, about 54 of them inhabited and home to around 4.5 million people. Globally renowned for its biodiversity, it is the world&#x27;s only mangrove habitat with the tiger as its native predator, and the largest home of the endangered Royal Bengal Tiger (Panthera tigris), making it an ecosystem of exceptional ecological and conservation significance.</p><h4 class="lbl">Living with the tide</h4><p>The Sundarbans has a history of enduring storm surges and cyclones due to its unique geographical positioning. Major cyclones in recent years include Fani (2019), Bulbul (2019), Amphan (2020), and Yaas (2021), causing unprecedented devastation in the delta region. The recent impact of climate change has heightened the frequency of these devastating events, leading to recurring tidal flooding, rise in sea levels, coastal inundation, increased exposure to storm surges, coastal erosion, and rising salinity in ground and surface waters. The cumulative impact of these climate changes has resulted in extreme poverty, consequent livelihood-linked migration and significant threats to human health in the region.</p><p>The communities of the Sundarbans are highly vulnerable and heavily dependent on the ecosystem for their livelihoods and sustenance. Millions of people rely on its natural resources, particularly through fishing, honey collection, and the gathering of fuelwood and timber, making their livelihoods intrinsically linked to the health and ecological stability of the mangrove ecosystem. The people here spend their lives in choosing between starvation and the threat of violent encounters with wildlife.</p></details></div></div>
+    </article>
+    <article class="place" id="place-presidency-university" role="tabpanel" aria-labelledby="ptab-presidency-university" hidden>
+      <figure><img src="img/presidency.jpg" alt="Presidency University" loading="lazy"><figcaption class="place-cap"><h3>Presidency University</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>College Street, Kolkata</span></div></figcaption></figure>
+      <div class="place-b"><ul class="pstats"><li><b>1817</b><span>Founded as Hindoo College</span></li><li><b>1857</b><span>Joined Calcutta University</span></li><li><b>2010</b><span>Became a university</span></li></ul><div class="place-txt"><p>Presidency University holds a unique place in history. It was one of the first institutions of Western-style higher education in Asia. In 1817, a group of enlightened Indians and Englishmen set up the Hindoo College. The British Government took it over in 1855 and renamed it the College of the Bengal Presidency, and in 1857 it was placed under the newly founded Calcutta University. Over the next hundred years and more, Presidency College remained Bengal&#x27;s pre-eminent centre of higher learning. Although it was a Constituent College of Calcutta University, it preserved a tradition of research matched by few universities in India, which gave its undergraduate teaching a unique dimension. The formal establishment of Presidency University in July 2010 allows it to refashion its venerable traditions and continuing strengths into a leading institution of the future.</p></div></div>
+    </article>
+    <article class="place" id="place-college-street-book-market" role="tabpanel" aria-labelledby="ptab-college-street-book-market" hidden>
+      <figure><img src="img/collegest.jpg" alt="College Street Book Market" loading="lazy"><figcaption class="place-cap"><h3>College Street Book Market</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Boi Para, Kolkata</span></div></figcaption></figure>
+      <div class="place-b"><ul class="pstats"><li><b>1817</b><span>Origins</span></li><li><b>Largest</b><span>Secondhand book market</span></li><li><b>Heritage</b><span>Protected site</span></li></ul><div class="place-txt"><p>College Street, famously known as Boi Para (&quot;Book Neighborhood&quot;), is India&#x27;s largest book market and the largest secondhand book market in the world. Its history dates back to 1817 with the establishment of Hindu College and the School Book Society by visionaries like David Hare, which laid the foundation for the area&#x27;s development into Bengal&#x27;s premier academic and publishing hub. As landmark institutions like the University of Calcutta and Presidency College grew along the stretch, pioneering bookstores and thousands of makeshift wooden pavement stalls emerged, creating a dense literary ecosystem where virtually any printed book could be found. Beyond commerce, the neighborhood became the cradle of the Bengal Renaissance and Kolkata&#x27;s intellectual culture, centered around the iconic Indian Coffee House, where generations of legendary artists, writers, and scholars gathered for intense debates (adda), ultimately earning the street its official status as a protected heritage site.</p></div></div>
+    </article>
+    <article class="place" id="place-victoria-memorial" role="tabpanel" aria-labelledby="ptab-victoria-memorial" hidden>
+      <figure><img src="img/victoria.jpg" alt="Victoria Memorial" loading="lazy"><figcaption class="place-cap"><h3>Victoria Memorial</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Maidan, Kolkata</span></div></figcaption></figure>
+      <div class="place-b"><ul class="pstats"><li><b>1921</b><span>Completed</span></li><li><b>57 acres</b><span>Gardens</span></li><li><b>No. 1</b><span>Most-visited museum in India</span></li></ul><div class="place-txt"><p>Conceived in 1901 by Viceroy Lord Curzon following the death of Queen Victoria, the Victoria Memorial Hall in Kolkata is a grand monument built using white Makrana marble and designed by architect Sir William Emerson in a fusion of Indo-Saracenic and Italian Renaissance styles. The foundation stone was laid in 1906 by the Prince of Wales (later King George V), and construction was completed in 1921, opening the majestic structure to the public as a symbol of the British Empire in India. Today, it stands as one of the country&#x27;s most iconic landmarks. Currently the most-visited museum in India and the country&#x27;s largest museum of modern Indian history, it operates under India&#x27;s Ministry of Culture as a premier museum housing a vast collection of colonial and postcolonial artifacts, paintings, and historical galleries amidst its expansive (57-acre) gardens.</p></div></div>
+    </article>
+    <article class="place" id="place-indian-museum" role="tabpanel" aria-labelledby="ptab-indian-museum" hidden>
+      <figure><img src="img/museum.jpg" alt="Indian Museum" loading="lazy"><figcaption class="place-cap"><h3>Indian Museum</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Park Street, Kolkata</span></div></figcaption></figure>
+      <div class="place-b"><ul class="pstats"><li><b>1814</b><span>Founded</span></li><li><b>9th</b><span>Oldest museum in the world</span></li><li><b>No. 1</b><span>Largest museum in Asia</span></li></ul><div class="place-txt"><p>Founded on 2 February 1814 by the Asiatic Society of Bengal, the Indian Museum on Jawaharlal Nehru Road is the oldest and largest multipurpose museum in India and the wider Asia-Pacific region, and the ninth oldest museum in the world. It began as a small collection of natural history specimens and artefacts, with the Danish botanist Nathaniel Wallich as its first curator, who gave many botanical specimens from his own collection. Today it runs under the Government of India’s Ministry of Culture. Its galleries span art, archaeology, anthropology, geology and natural history. Visitors are greeted in the entrance foyer by majestic sculptures from the Mauryan period, and the collection holds rare antiques, armour and ornaments, fossils, skeletons, an Egyptian mummy, Buddhist relics and fine Mughal miniature paintings. The natural history wing has dedicated botanical, insect, mammal and bird galleries, and the Geological Survey of India is still headquartered in the museum’s buildings.</p></div></div>
+    </article>
+    <article class="place" id="place-eco-park" role="tabpanel" aria-labelledby="ptab-eco-park" hidden>
+      <figure><img src="img/ecopark.jpg" alt="Eco Park" loading="lazy"><figcaption class="place-cap"><h3>Eco Park</h3><div class="meta"><span class="chip-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>New Town, Rajarhat</span></div></figcaption></figure>
+      <div class="place-b"><ul class="pstats"><li><b>480 acres</b><span>Park</span></li><li><b>100 acres</b><span>Water body</span></li><li><b>1</b><span>Island</span></li></ul><div class="place-txt"><p>The site spreads across 194 hectares (480 acres) and includes a 42-hectare (100-acre) water body with an island. The Central Business District (CBD) lies to the east of the site, and one of the largest convention centres in the country, the Biswa Bangla Convention Centre, has been built to its north. The master plan for the Eco-Park was prepared with the intent to balance its role as a city-level recreational open space with the need for the park to help mitigate some of the adverse impacts of urbanization on the surrounding area. The Eco-Park has been developed to re-establish a healthy, self-sustaining ecosystem.</p></div></div>
+    </article></div></div></section><section class="sec" id="partners"><div class="wrap">
   <div class="split-head"><div><p class="kicker">Partners</p><h2 class="h2">Partners <span class="hl">logo</span></h2></div><p class="lead">The institutions that make the OST Changemakers Programme possible.</p></div>
   <ul class="logos">
-    <li><span class="logo-w">tcg crest</span><small>Host university</small></li>
-    <li><span class="logo-w">SHESS</span><small>Programme partner</small></li>
-    <li><span class="logo-w">IIT Kharagpur</span><small>Academic partner</small></li>
-    <li><span class="logo-w">Foundation for Innovations in Health</span><small>Field partner</small></li>
+    <li><img src="img/partners/tcg-crest.webp" width="768" height="271" alt="TCG CREST" loading="lazy"><small>Host university</small></li>
+    <li><span class="logo-mono" aria-hidden="true">SH</span><span class="logo-w">SHESS</span><small>Programme partner</small></li>
+    <li><img class="logo-seal" src="img/partners/iit-kharagpur.svg" width="268" height="300" alt="IIT Kharagpur" loading="lazy"><span class="logo-w">IIT Kharagpur</span><small>Academic partner</small></li>
+    <li><img class="logo-seal" src="img/partners/fih.png" width="57" height="67" alt="Foundation for Innovations in Health logo" loading="lazy"><span class="logo-w">Foundation for Innovations in Health</span><small>Field partner</small></li>
   </ul>
 </div></section><section class="org" id="organisers"><div class="org-art" aria-hidden="true"></div><div class="wrap org-in">
   <p class="kicker k-y">The organisers</p><h2 class="h2">TCG CREST &amp; SHESS</h2><p>TCG CREST (Centres of Research and Education in Science and Technology) is a research institute and Deemed to be University in Kolkata, guided by its motto “Inventing Harmonious Future”. Its School of Health, Environment and Sustainability Studies (SHESS) brings together frugal healthtech innovation and health data science to build evidence-based, climate-resilient public health policy, working where science meets society.</p><p>The OST Changemakers Course brings students and young professionals from around the world to Kolkata and the Sundarbans from 23 to 27 November 2026. Together with researchers, practitioners and local communities, they explore how ideas turn into action on health, climate and society.</p>
@@ -868,20 +889,23 @@ details[open] summary{margin-bottom:8px}
     if(/^day-/.test(h)){ var b = document.getElementById('dtab-'+h.slice(4)); if(b){ b.click(); document.getElementById('schedule').scrollIntoView(); } }
   }
   window.addEventListener('hashchange', fromHash); fromHash();
-  // places: horizontal row with prev/next
+  // places: numbered tabs show one place at a time. Any link to #place-… (map popups, schedule notes) opens that tab.
   (function(){
-    var row = $('.places'); if (!row) return;
-    var btns = $$('.places-nav button');
-    var cards = $$('.place', row);
-    function stepTo(dir){
-      var x = row.scrollLeft, target = null;
-      cards.forEach(function(c){ var l = c.offsetLeft - row.offsetLeft; if (dir > 0 ? l > x + 4 && target === null : l < x - 4) target = l; });
-      if (target === null) target = dir > 0 ? row.scrollWidth : 0;
-      row.scrollTo({left: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    var list = $('.ptabs'); if (!list) return;
+    var sel = tabs(list);
+    function more(){ list.classList.toggle('more', list.scrollLeft + list.clientWidth < list.scrollWidth - 4); }
+    list.addEventListener('scroll', more, {passive: true}); window.addEventListener('resize', more); more();
+    function open(slug, scroll){
+      var t = document.getElementById('ptab-' + slug); if (!t) return false;
+      sel(t);
+      if (scroll) list.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      return true;
     }
-    function sync(){ btns[0].disabled = row.scrollLeft < 4; btns[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4; }
-    btns.forEach(function(b){ b.addEventListener('click', function(){ stepTo(+b.dataset.dir); }); });
-    row.addEventListener('scroll', sync, {passive:true}); window.addEventListener('resize', sync); sync();
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#place-"]'); if (!a) return;
+      if (open(a.getAttribute('href').slice(7), true)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+    });
+    if (/^#place-/.test(location.hash)) open(location.hash.slice(7), true);
   })();
 
   // participants: filter the grid by affiliation (Oxford, Stanford, Taejae, Other)
@@ -1007,6 +1031,222 @@ details[open] summary{margin-bottom:8px}
     }
   })();
 
+  // places map. 2D: Leaflet + OpenStreetMap tiles, loaded when the map nears the screen.
+  // 3D: MapLibre + OpenFreeMap vector tiles (3D buildings), loaded only the first time someone picks 3D.
+  // Without either (offline, blocked, no WebGL) the list still works as plain links to each place.
+  (function(){
+    var el = $('#pmap-map'), el3 = $('#pmap-3d'); if (!el) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var touch = matchMedia('(pointer: coarse)').matches;
+    var BASE = [22.5763, 88.4335];   // TCG CREST, Sector V, Salt Lake
+    var P = {
+      'iit-kharagpur':              {n:'01', name:'IIT Kharagpur', at:[22.3149, 87.3105], sub:'Kharagpur · Thu 26 Nov', trip:true},
+      'the-sundarbans':             {n:'02', name:'The Sundarbans', at:[22.1650, 88.8050], sub:'South 24 Parganas · Tue 24 Nov', trip:true},
+      'presidency-university':      {n:'03', name:'Presidency University', at:[22.5755, 88.3622], sub:'College Street, Kolkata'},
+      'college-street-book-market': {n:'04', name:'College Street Book Market', at:[22.5733, 88.3633], sub:'Boi Para, Kolkata'},
+      'victoria-memorial':          {n:'05', name:'Victoria Memorial', at:[22.5448, 88.3426], sub:'Maidan, Kolkata'},
+      'indian-museum':              {n:'06', name:'Indian Museum', at:[22.5579, 88.3511], sub:'Park Street, Kolkata'},
+      'eco-park':                   {n:'07', name:'Eco Park', at:[22.6046, 88.4677], sub:'New Town, Rajarhat'}
+    };
+    // driving routes from TCG CREST (OpenStreetMap road data via OSRM, simplified)
+    var ROUTES = [
+      {label:'Thu 26 · day trip', path:[[22.5763,88.4336],[22.5854,88.4221],[22.5797,88.398],[22.5861,88.3628],[22.5786,88.3607],[22.5857,88.3443],[22.5818,88.3327],[22.5989,88.3088],[22.6134,88.2715],[22.5983,88.2271],[22.5836,88.2134],[22.5675,88.1606],[22.5296,88.1472],[22.5084,88.1339],[22.4782,88.0991],[22.4776,88.0287],[22.4722,88.0138],[22.4707,87.9652],[22.4514,87.8975],[22.4313,87.8727],[22.4392,87.8474],[22.4061,87.7358],[22.4104,87.7119],[22.3989,87.6989],[22.4062,87.6681],[22.3913,87.5805],[22.3978,87.4808],[22.39,87.4649],[22.3826,87.4092],[22.3873,87.3772],[22.3689,87.3404],[22.3473,87.334],[22.3318,87.3383],[22.3232,87.3062],[22.3149,87.3102]]},
+      {label:'Tue 24 · day trip', path:[[22.5763,88.4336],[22.5812,88.4299],[22.5772,88.4233],[22.5552,88.4118],[22.5473,88.3998],[22.5278,88.3951],[22.5059,88.4013],[22.4754,88.3885],[22.4592,88.3958],[22.4488,88.3907],[22.4358,88.3946],[22.4231,88.4066],[22.3727,88.4211],[22.3485,88.438],[22.336,88.4716],[22.3449,88.5827],[22.316,88.6438],[22.3126,88.6693],[22.3059,88.6737],[22.3012,88.6873],[22.3042,88.6963],[22.289,88.695],[22.2818,88.6849],[22.2731,88.6841],[22.2443,88.6901],[22.2085,88.7087],[22.2046,88.7162],[22.1913,88.7118],[22.1842,88.7151],[22.1711,88.7273],[22.1691,88.7394],[22.1788,88.7494],[22.1687,88.7946],[22.1788,88.7982],[22.1841,88.8081],[22.1694,88.8361],[22.1572,88.8258],[22.1651,88.8048]]}
+    ];
+
+    var links = $$('.pmap-list a'), vb = $$('.pmap-view button'), db = $$('.pmap-dim:not(.pmap-layer) button'), hint = $('.pmap-hint');
+    var mode = '2d', layer = 'sat', m2 = null, m3 = null, last = null;
+    var lb = $$('.pmap-layer button');
+    // satellite imagery (Esri World Imagery, no key) + its transparent place-name layer
+    var SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+    var SAT_LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+    var SAT_ATTR = 'Imagery &copy; Esri, Maxar, Earthstar Geographics';
+    var ALL = [BASE].concat(Object.keys(P).map(function(k){ return P[k].at; }));
+    var CITY = [BASE, P['presidency-university'].at, P['victoria-memorial'].at, P['indian-museum'].at, P['eco-park'].at, P['college-street-book-market'].at];
+
+    function popHtml(id){ var p = P[id]; return '<div class="pm-pop"><small>Place ' + p.n + '</small><b>' + p.name + '</b><span>' + p.sub + '</span><a href="#place-' + id + '">Read about it &rarr;</a></div>'; }
+    var BASE_POP = '<div class="pm-pop"><small>Home base</small><b>TCG CREST</b><span>Sector V, Salt Lake, Kolkata</span></div>';
+    var BASE_ICON = '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>';
+    function mark(id){ links.forEach(function(a){ a.classList.toggle('on', !!id && a.dataset.pin === id); }); }
+    function pressed(list, attr, v){ list.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset[attr] === v); }); }
+    function asset(tag, url, sri, done, fail){
+      var n = document.createElement(tag); n.crossOrigin = ''; n.integrity = sri;
+      if (tag === 'link') { n.rel = 'stylesheet'; n.href = url; } else { n.src = url; n.onload = done; n.onerror = fail; }
+      document.head.appendChild(n);
+    }
+
+    // ---------- 2D ----------
+    function build2d(){
+      var L = window.L; if (!L) return;
+      var map = L.map(el, {scrollWheelZoom:false, dragging:!touch, tap:false, zoomSnap:1});   // whole zoom levels only: fractional ones leave hairline seams between tiles
+      var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom:18, className:'pm-tiles',
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      });
+      var sat = L.layerGroup([
+        L.tileLayer(SAT, {maxZoom:18, maxNativeZoom:18, attribution:SAT_ATTR}),
+        L.tileLayer(SAT_LABELS, {maxZoom:18, maxNativeZoom:18})
+      ]);
+      function base(v){ if (v === 'sat') { map.removeLayer(osm); sat.addTo(map); } else { map.removeLayer(sat); osm.addTo(map); } }
+      base(layer);
+      ROUTES.forEach(function(r){
+        L.polyline(r.path, {color:'#fff', weight:7, opacity:.9, interactive:false}).addTo(map);
+        L.polyline(r.path, {color:'#003C7B', weight:3.5, dashArray:'2 9', lineCap:'round', interactive:false}).addTo(map);
+        L.tooltip({permanent:true, direction:'center', className:'pm-tag', interactive:false})
+          .setLatLng(r.path[Math.floor(r.path.length * .55)]).setContent(r.label).addTo(map);
+      });
+      L.marker(BASE, {
+        icon: L.divIcon({className:'', html:'<span class="pm-base">' + BASE_ICON + '</span>', iconSize:[38,38], iconAnchor:[19,19]}),
+        title:'Base: TCG CREST, Salt Lake', alt:'Base: TCG CREST, Salt Lake', zIndexOffset:1000
+      }).addTo(map).bindPopup(BASE_POP);
+      var marks = {};
+      Object.keys(P).forEach(function(id){
+        var p = P[id];
+        marks[id] = L.marker(p.at, {
+          icon: L.divIcon({className:'', html:'<span class="pm-pin">' + p.n + '</span>', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]}),
+          title:p.name, alt:p.name, riseOnHover:true
+        }).addTo(map)
+          .bindTooltip(p.name, {direction:'top', offset:[0,-14], className:'pm-tip'})
+          .bindPopup(popHtml(id))
+          .on('popupopen', function(){ last = id; mark(id); })
+          .on('popupclose', function(){ mark(null); });
+      });
+      var pad = {padding:[48, 48]}, opt = calm ? {animate:false} : {duration:.8};
+      map.fitBounds(ALL, pad);
+      m2 = {
+        view: function(v){ map.closePopup(); var bb = v === 'city' ? CITY : ALL; if (calm) map.fitBounds(bb, pad); else map.flyToBounds(bb, Object.assign({}, pad, opt)); },
+        fly: function(id){ var p = P[id]; map.once('moveend', function(){ marks[id].openPopup(); }); if (calm) map.setView(p.at, p.trip ? 11 : 15); else map.flyTo(p.at, p.trip ? 11 : 15, opt); },
+        get: function(){ var c = map.getCenter(); return {at:[c.lat, c.lng], z:map.getZoom()}; },
+        set: function(v){ map.setView(v.at, Math.round(v.z), {animate:false}); },
+        resize: function(){ map.invalidateSize(); },
+        base: base
+      };
+    }
+
+    // ---------- 3D ----------
+    function build3d(done){
+      var ml = window.maplibregl, map;
+      try {
+        map = new ml.Map({
+          container: el3, style: 'https://tiles.openfreemap.org/styles/liberty',
+          center: [BASE[1], BASE[0]], zoom: 15, pitch: 60, bearing: -20, maxPitch: 75,
+          cooperativeGestures: true, attributionControl: {compact: true}
+        });
+      } catch (e) { return done(false); }
+      map.on('error', function(){});   // a missing tile or glyph should not break the page
+      map.addControl(new ml.NavigationControl({visualizePitch: true}), 'top-left');
+      var pops = {}, popBase = new ml.Popup({offset: 22, maxWidth: '260px'}).setHTML(BASE_POP);
+      function el_(cls, html, label){ var n = document.createElement('button'); n.type = 'button'; n.className = cls; n.innerHTML = html; if (label) n.setAttribute('aria-label', label); return n; }
+      new ml.Marker({element: el_('pm-base', BASE_ICON, 'Base: TCG CREST, Salt Lake')}).setLngLat([BASE[1], BASE[0]]).setPopup(popBase).addTo(map);
+      Object.keys(P).forEach(function(id){
+        var p = P[id];
+        pops[id] = new ml.Popup({offset: 18, maxWidth: '260px'}).setHTML(popHtml(id));
+        pops[id].on('open', function(){ last = id; mark(id); }).on('close', function(){ mark(null); });
+        new ml.Marker({element: el_('pm-pin', p.n, p.name)}).setLngLat([p.at[1], p.at[0]]).setPopup(pops[id]).addTo(map);
+      });
+      ROUTES.forEach(function(r){
+        var t = document.createElement('span'); t.className = 'pm-tag'; t.textContent = r.label;
+        var mid = r.path[Math.floor(r.path.length * .55)];
+        new ml.Marker({element: t}).setLngLat([mid[1], mid[0]]).addTo(map);
+      });
+      function base(v){
+        if (map.getLayer('sat')) map.setLayoutProperty('sat', 'visibility', v === 'sat' ? 'visible' : 'none');
+        // over the photo, see-through buildings so the real rooftops show; solid on the drawn map
+        if (map.getLayer('building-3d')) map.setPaintProperty('building-3d', 'fill-extrusion-opacity', v === 'sat' ? .55 : .92);
+      }
+      map.on('load', function(){
+        // satellite imagery under the buildings and labels (it covers the drawn land, water and roads)
+        map.addSource('sat', {type: 'raster', tiles: [SAT], tileSize: 256, maxzoom: 18, attribution: SAT_ATTR});
+        map.addLayer({id: 'sat', type: 'raster', source: 'sat', paint: {'raster-fade-duration': 150}}, map.getLayer('building') ? 'building' : undefined);
+        base(layer);
+        // warm, slightly stronger buildings so the 3D reads against the pale ground
+        if (map.getLayer('building-3d')) {
+          map.setPaintProperty('building-3d', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'render_height'], 0, '#E8DFD1', 30, '#D9CBB6', 80, '#C9B79C']);
+
+        }
+        ROUTES.forEach(function(r, i){
+          map.addSource('trip' + i, {type: 'geojson', data: {type: 'Feature', geometry: {type: 'LineString', coordinates: r.path.map(function(q){ return [q[1], q[0]]; })}}});
+          map.addLayer({id: 'trip' + i + '-casing', type: 'line', source: 'trip' + i, layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#fff', 'line-width': 7, 'line-opacity': .9}});
+          map.addLayer({id: 'trip' + i, type: 'line', source: 'trip' + i, layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#003C7B', 'line-width': 3.5, 'line-dasharray': [.2, 2.4]}});
+        });
+      });
+      function bounds(list){ var b = new ml.LngLatBounds(); list.forEach(function(q){ b.extend([q[1], q[0]]); }); return b; }
+      function go(o){ if (calm) map.jumpTo(o); else map.flyTo(Object.assign({duration: 2400, essential: false}, o)); }
+      m3 = {
+        view: function(v){
+          Object.keys(pops).forEach(function(k){ pops[k].remove(); });
+          var cam = map.cameraForBounds(bounds(v === 'city' ? CITY : ALL), {padding: 60});
+          go({center: cam.center, zoom: cam.zoom - .6, pitch: v === 'city' ? 50 : 40, bearing: -15});   // -.6: the fit ignores the tilt, so pull back to keep every pin in frame
+        },
+        fly: function(id){
+          var p = P[id];
+          Object.keys(pops).forEach(function(k){ pops[k].remove(); });
+          map.once('moveend', function(){ if (!pops[id].isOpen()) pops[id].setLngLat([p.at[1], p.at[0]]).addTo(map); });
+          go({center: [p.at[1], p.at[0]], zoom: p.trip ? 13.5 : 16.4, pitch: 62, bearing: -25, offset: [0, 70]});   // pin a little below centre so its popup clears the buttons
+        },
+        get: function(){ var c = map.getCenter(); return {at: [c.lat, c.lng], z: map.getZoom() + 1}; },
+        set: function(v){ map.jumpTo({center: [v.at[1], v.at[0]], zoom: v.z - 1}); },
+        resize: function(){ map.resize(); },
+        base: base
+      };
+      done(true);
+    }
+
+    function active(){ return mode === '3d' ? m3 : m2; }
+
+    function setDim(next){
+      if (next === mode) return;
+      if (next === '3d' && !m3) {
+        db.forEach(function(b){ b.disabled = true; });
+        asset('link', 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css', 'sha384-K282sW/zFjTkrjR/+yr1H+gCukuy4OEYrkXRybV88g7pk+kZZYpNV6SAV59NcgFg');
+        asset('script', 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js', 'sha384-KKgyz2mG25bKJ1O2PyqTJPlAF8Kw2BpDmsLTNBXslICOBvhTAyF5F0XhLWF2ZovY',
+          function(){ el3.hidden = false; build3d(function(ok){ db.forEach(function(b){ b.disabled = false; }); if (ok) show3d(true); else fail3d(); }); },
+          fail3d);
+        return;
+      }
+      if (next === '3d') show3d(false); else show2d();
+    }
+    function show3d(first){
+      mode = '3d'; el3.hidden = false; el.inert = true; el3.inert = false; pressed(db, 'dim', '3d');
+      m3.resize();
+      if (last) m3.fly(last); else if (first) pressed(vb, 'view', '');   // first 3D view opens on TCG CREST, tilted
+      if (hint) hint.hidden = !!last;
+    }
+    function show2d(){
+      if (m3 && m2) m2.set(m3.get());
+      mode = '2d'; el3.hidden = true; el.inert = false; pressed(db, 'dim', '2d'); if (hint) hint.hidden = true;
+      if (m2) m2.resize();
+    }
+    function fail3d(){
+      el3.hidden = true; db.forEach(function(b){ b.disabled = b.dataset.dim === '3d'; });
+      var b3 = db.filter(function(b){ return b.dataset.dim === '3d'; })[0]; if (b3) b3.title = '3D needs WebGL, which this browser does not offer';
+      pressed(db, 'dim', '2d');
+    }
+
+    db.forEach(function(b){ b.addEventListener('click', function(){ setDim(b.dataset.dim); }); });
+    lb.forEach(function(b){ b.addEventListener('click', function(){ layer = b.dataset.layer; pressed(lb, 'layer', layer); if (m2) m2.base(layer); if (m3) m3.base(layer); }); });
+    vb.forEach(function(b){ b.addEventListener('click', function(){ var m = active(); if (!m) return; pressed(vb, 'view', b.dataset.view); m.view(b.dataset.view); if (hint) hint.hidden = true; }); });
+    // the list flies to the pin (instead of jumping to the card); the popup links on to the card
+    links.forEach(function(a){
+      a.addEventListener('click', function(e){
+        var id = a.dataset.pin, m = active(); if (!P[id] || !m) return;
+        e.preventDefault(); last = id; pressed(vb, 'view', ''); if (hint) hint.hidden = true;
+        m.fly(id);
+        if (matchMedia('(max-width: 899px)').matches) el.scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'});
+      });
+    });
+
+    var started = false;
+    function start(){
+      if (started) return; started = true;
+      asset('link', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb');
+      asset('script', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO', build2d, function(){});
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ if (es.some(function(x){ return x.isIntersecting; })) { io.disconnect(); start(); } }, {rootMargin: '600px 0px'});
+      io.observe(el);
+    } else start();
+  })();
   // hero: layers lean toward the pointer (mouse / pen only; off for reduced motion)
   (function(){
     var hero = $('.hero');
