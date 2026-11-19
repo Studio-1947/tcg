@@ -550,6 +550,10 @@ details[open] summary{margin-bottom:8px}
 .logos img:not(.logo-seal){box-sizing:border-box;padding:10px 0}   /* wide wordmark: same slot, drawn ~56px tall */
 .logos li > .logo-mono{width:64px;height:64px;margin:6px 0 12px}
 .logos small{margin-top:auto}
+.logos{grid-template-columns:repeat(5,1fr)}
+.logos li.logo-wide{grid-column:span 2}
+/* programme partners: the hero's logo strip, in navy; fills the card width inside the shared 76px logo slot */
+.logos img.logo-strip{width:100%;max-width:420px;padding:0}
 @media (max-width:899px){.logos{grid-template-columns:repeat(2,1fr)}}
 
 /* organisers + footer */
@@ -868,7 +872,7 @@ details[open] summary{margin-bottom:8px}
   <div class="split-head"><div><p class="kicker">Partners</p><h2 class="h2">Partners <span class="hl">logo</span></h2></div><p class="lead">The institutions that make the OST Changemakers Programme possible.</p></div>
   <ul class="logos">
     <li><img src="img/partners/tcg-crest.webp" width="768" height="271" alt="TCG CREST" loading="lazy"><span class="logo-w">TCG CREST</span><small>Host university</small></li>
-    <li><span class="logo-mono" aria-hidden="true">SH</span><span class="logo-w">SHESS</span><small>Programme partner</small></li>
+    <li class="logo-wide"><img class="logo-strip" src="img/partners/programme-partners.png" width="559" height="62" alt="University of Oxford, Stanford University, Taejae University and TCG CREST" loading="lazy"><span class="logo-w">Oxford | Stanford | Taejae | TCG CREST</span><small>Programme partners</small></li>
     <li><img class="logo-seal" src="img/partners/iit-kharagpur.svg" width="268" height="300" alt="IIT Kharagpur" loading="lazy"><span class="logo-w">IIT Kharagpur</span><small>Academic partner</small></li>
     <li><img class="logo-seal" src="img/partners/fih.png" width="57" height="67" alt="Foundation for Innovations in Health logo" loading="lazy"><span class="logo-w">Foundation for Innovations in Health</span><small>Field partner</small></li>
   </ul>
@@ -1126,6 +1130,10 @@ details[open] summary{margin-bottom:8px}
   (function(){
     var el = $('#pmap-map'), el3 = $('#pmap-3d'); if (!el) return;
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Nothing in the map may scroll the page. Leaflet focuses the map box on every press and then calls
+    // scrollTo() to put the page back; with the site's html{scroll-behavior:smooth} that put-back animates,
+    // so the page glides up and down. Focusing the map box never scrolls now. (3D popups: see focusAfterOpen.)
+    el.focus = function(){ HTMLElement.prototype.focus.call(el, {preventScroll: true}); };
     var touch = matchMedia('(pointer: coarse)').matches;
     var BASE = [22.5763, 88.4335];   // TCG CREST, Sector V, Salt Lake
     var P = {
@@ -1226,12 +1234,12 @@ details[open] summary{margin-bottom:8px}
       } catch (e) { return done(false); }
       map.on('error', function(){});   // a missing tile or glyph should not break the page
       map.addControl(new ml.NavigationControl({visualizePitch: true}), 'top-left');
-      var pops = {}, popBase = new ml.Popup({offset: 22, maxWidth: '260px'}).setHTML(BASE_POP);
+      var pops = {}, popBase = new ml.Popup({offset: 22, maxWidth: '260px', focusAfterOpen: false}).setHTML(BASE_POP);
       function el_(cls, html, label){ var n = document.createElement('button'); n.type = 'button'; n.className = cls; n.innerHTML = html; if (label) n.setAttribute('aria-label', label); return n; }
       new ml.Marker({element: el_('pm-base', BASE_ICON, 'Base: TCG CREST, Salt Lake')}).setLngLat([BASE[1], BASE[0]]).setPopup(popBase).addTo(map);
       Object.keys(P).forEach(function(id){
         var p = P[id];
-        pops[id] = new ml.Popup({offset: 18, maxWidth: '260px'}).setHTML(popHtml(id));
+        pops[id] = new ml.Popup({offset: 18, maxWidth: '260px', focusAfterOpen: false}).setHTML(popHtml(id));
         pops[id].on('open', function(){ last = id; mark(id); }).on('close', function(){ mark(null); });
         new ml.Marker({element: el_('pm-pin', p.n, p.name)}).setLngLat([p.at[1], p.at[0]]).setPopup(pops[id]).addTo(map);
       });
