@@ -915,6 +915,7 @@ details[open] summary{margin-bottom:8px}
 
   // tabs (generic)
   function tabs(list, onSel){
+    if(!list) return function(){};   // no such tab strip on the page (without this, every tab on the page got a second, broken handler)
     var bs = $$('[role=tab]', list);
     function sel(b, focus){
       bs.forEach(function(x){ var on = x===b; x.setAttribute('aria-selected', on); x.tabIndex = on?0:-1; var p = document.getElementById(x.getAttribute('aria-controls')); if(p) p.hidden = !on; });
@@ -1176,6 +1177,12 @@ details[open] summary{margin-bottom:8px}
     function build2d(){
       var L = window.L; if (!L) return;
       var map = L.map(el, {scrollWheelZoom:false, dragging:!touch, tap:false, zoomSnap:1});   // whole zoom levels only: fractional ones leave hairline seams between tiles
+      // popups keep clear of the switches over the map (two rows of them on phones): Leaflet pans the map
+      // until the popup sits below them. One shared point, re-measured whenever the map changes size.
+      var padTL = L.point(12, 64), ctl = el.parentNode.querySelector('.pmap-ctl');
+      function syncPad(){ if (!ctl) return; var c = ctl.getBoundingClientRect(), m = el.getBoundingClientRect(); if (c.height) padTL.y = Math.max(64, Math.round(c.bottom - m.top + 10)); }
+      new ResizeObserver(syncPad).observe(el); syncPad();
+      var POP = {autoPanPaddingTopLeft: padTL, autoPanPaddingBottomRight: L.point(12, 28)};
       var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom:18, className:'pm-tiles',
         attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -1197,7 +1204,7 @@ details[open] summary{margin-bottom:8px}
       L.marker(BASE, {
         icon: L.divIcon({className:'', html:'<span class="pm-base">' + BASE_ICON + '</span>', iconSize:[38,38], iconAnchor:[19,19]}),
         title:'Base: TCG CREST, Salt Lake', alt:'Base: TCG CREST, Salt Lake', zIndexOffset:1000
-      }).addTo(map).bindPopup(BASE_POP);
+      }).addTo(map).bindPopup(BASE_POP, POP);
       var marks = {};
       Object.keys(P).forEach(function(id){
         var p = P[id];
@@ -1206,7 +1213,7 @@ details[open] summary{margin-bottom:8px}
           title:p.name, alt:p.name, riseOnHover:true
         }).addTo(map)
           .bindTooltip(p.name, {direction:'top', offset:[0,-14], className:'pm-tip'})
-          .bindPopup(popHtml(id))
+          .bindPopup(popHtml(id), POP)
           .on('popupopen', function(){ last = id; mark(id); })
           .on('popupclose', function(){ mark(null); });
       });
@@ -1362,4 +1369,101 @@ details[open] summary{margin-bottom:8px}
   })();
 })();
 </script>
+<!-- GSAP + ScrollTrigger: small entrance animations for sections and interactions.
+     If either file fails to load, or the visitor prefers reduced motion, nothing is hidden or animated. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script>(function(){
+  var g = window.gsap, ST = window.ScrollTrigger;
+  if (!g || !ST || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  g.registerPlugin(ST);
+  var EASE = 'power3.out';
+  var q = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  // elements with CSS transitions on transform/opacity would lag behind every GSAP frame,
+  // so transitions are paused while GSAP moves them and every inline style is removed afterwards
+  var CLEAR = 'opacity,visibility,transform,transition';
+
+  // ---------- hero: plays once on load ----------
+  var hero = g.timeline({defaults: {ease: EASE, duration: .9}});
+  hero.from('.hero-logos', {autoAlpha: 0, y: -12, duration: .6, clearProps: CLEAR})
+      .from('.hero h1', {autoAlpha: 0, y: 26, clearProps: CLEAR}, '-=.3')
+      .from('.hero-sub', {autoAlpha: 0, y: 18, clearProps: CLEAR}, '-=.6')
+      .from('.hero-head', {autoAlpha: 0, y: 40, scale: .96, transformOrigin: '50% 100%', duration: 1.2, clearProps: CLEAR}, '-=.9')
+      .from('.hero-cloud', {autoAlpha: 0, duration: 1.4, clearProps: 'opacity,visibility'}, '-=1');   // clouds: fade only (their float uses transform)
+
+  // ---------- sections: each group rises in, staggered, the first time it scrolls into view ----------
+  function reveal(sel, from, stagger){
+    var els = q(sel).filter(function(el){ return !el.closest('.hero'); });
+    if (!els.length) return;
+    g.set(els, Object.assign({autoAlpha: 0, transition: 'none'}, from));
+    ST.batch(els, {
+      start: 'top 90%', once: true, interval: .08,
+      onEnter: function(batch){ g.to(batch, {autoAlpha: 1, x: 0, y: 0, scale: 1, duration: .8, ease: EASE, stagger: stagger || .07, overwrite: true, clearProps: CLEAR}); }
+    });
+  }
+  // headings and intros
+  reveal('.sec .kicker, .sec .h2, .split-head .lead, .rg-h, .sh-run, .sh-h, .sh-intro, .org-in > *', {y: 22});
+  // cards and blocks
+  reveal('.kf li', {y: 30}, .08);
+  reveal('.mini-stats li', {y: 24}, .08);
+  reveal('.about-photo, .sh-photo, .infra-art', {y: 30, scale: .98});
+  reveal('.rgrid .rcard', {y: 28}, .06);
+  reveal('.pfilter, .daytabs, .ptabs', {y: 16});
+  reveal('.pcard', {y: 28}, .05);
+  reveal('.leader', {y: 32}, .12);
+  reveal('.sh-areas li', {x: -20}, .08);
+  reveal('.sh-panel', {y: 30});
+  reveal('.day, .pmap, .places', {y: 30});
+  reveal('.spk', {y: 30}, .07);
+  reveal('.logos li', {y: 24}, .08);
+  // late layout changes (images, the map) move things down: re-measure once everything has loaded
+  addEventListener('load', function(){ ST.refresh(); });
+
+  // ---------- interactions ----------
+  // a tab panel (schedule day, place) that just became visible slides in; its rows follow
+  var shown = new MutationObserver(function(ms){
+    ms.forEach(function(m){
+      var p = m.target; if (p.hidden) return;
+      g.fromTo(p, {autoAlpha: 0, y: 14}, {autoAlpha: 1, y: 0, duration: .45, ease: EASE, overwrite: true, clearProps: CLEAR});
+      var rows = q('.timeline > li', p);
+      if (rows.length) g.fromTo(rows, {autoAlpha: 0, x: -12}, {autoAlpha: 1, x: 0, duration: .4, ease: EASE, stagger: .035, delay: .08, clearProps: CLEAR});
+      var img = p.querySelector('figure img');
+      if (img) g.fromTo(img, {scale: 1.06}, {scale: 1, duration: .9, ease: EASE, clearProps: 'transform'});
+    });
+  });
+  q('[role=tabpanel]').forEach(function(p){ shown.observe(p, {attributes: true, attributeFilter: ['hidden']}); });
+
+  // participant filter: the cards left in the grid settle back in
+  q('.pfilter button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var cards = q('.pcard').filter(function(c){ return !c.hidden; });
+      g.fromTo(cards, {autoAlpha: 0, y: 16, scale: .97, transition: 'none'}, {autoAlpha: 1, y: 0, scale: 1, duration: .5, ease: EASE, stagger: .035, overwrite: true, clearProps: CLEAR});
+    });
+  });
+
+  // pill buttons: a short press bounce
+  q('.pfilter button, .daytabs button, .ptabs button, .pmap-dim button, .pmap-view button').forEach(function(b){
+    b.addEventListener('click', function(){ g.fromTo(b, {scale: .94}, {scale: 1, duration: .45, ease: 'back.out(3)', overwrite: true, clearProps: 'transform'}); });
+  });
+
+  // map list: the number pops when its place is picked
+  q('.pmap-list a').forEach(function(a){
+    a.addEventListener('click', function(){ var n = a.querySelector('.pm-num'); if (n) g.fromTo(n, {scale: .6}, {scale: 1, duration: .55, ease: 'back.out(3)', overwrite: true, clearProps: 'transform'}); });
+  });
+
+  // details popup (participants, speakers, centres): rises in, its content follows
+  var dlg = document.getElementById('dlg');
+  if (dlg) new MutationObserver(function(){
+    if (!dlg.open) return;
+    var phone = matchMedia('(max-width:640px)').matches;
+    g.fromTo(dlg, {autoAlpha: 0, y: phone ? 80 : 24, scale: phone ? 1 : .97}, {autoAlpha: 1, y: 0, scale: 1, duration: .45, ease: EASE, clearProps: CLEAR});
+    g.fromTo(q('#dlgC > *'), {autoAlpha: 0, y: 12}, {autoAlpha: 1, y: 0, duration: .45, ease: EASE, stagger: .06, delay: .1, clearProps: CLEAR});
+  }).observe(dlg, {attributes: true, attributeFilter: ['open']});
+
+  // "Read more" (leader bios, place cards): the extra text fades in
+  document.addEventListener('toggle', function(e){
+    var d = e.target; if (!d.open || d.tagName !== 'DETAILS') return;
+    g.fromTo(q(':scope > :not(summary)', d), {autoAlpha: 0, y: 8}, {autoAlpha: 1, y: 0, duration: .4, ease: EASE, clearProps: CLEAR});
+  }, true);
+})();</script>
 </body></html>
